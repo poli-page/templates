@@ -13,6 +13,7 @@
   "files": [
     "README.md",
     "LICENSE",
+    "index.json",
     "getting-started/**",
     "playground/**",
     "showcase/**",
