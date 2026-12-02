@@ -4,6 +4,14 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.10.2
+
+- The npm package ships `index.json`, the catalog of collections and templates with their titles and descriptions, so tools can list the catalog from the installed package.
+
+### 0.10.1
+
+- The IRS Form W-9 showcase template ships its manifest and tailwind additions, and a check keeps every template's files in sync.
+
 ### 0.10.0
 
 - The Getting Started starter uses the redesigned Poli Page logo, and its `primary` colour is the new brand blue `#3979ca` (was `#4869a4`).
