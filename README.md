@@ -4,6 +4,10 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.10.3
+
+- The structure starters (`blank`, `header-main-footer` and its sidebar variants) no longer set `locale` in their mock data, so their preview follows the project's or template's locale (#7).
+
 ### 0.10.2
 
 - The npm package ships `index.json`, the catalog of collections and templates with their titles and descriptions, so tools can list the catalog from the installed package.
