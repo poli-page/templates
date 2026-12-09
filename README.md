@@ -4,6 +4,10 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.10.4
+
+- The getting-started `welcome` template greets the `name` sent in the render data ("Welcome, <name>"), and falls back to "Welcome to Poli Page" when it is absent. Its mock now sends `{ "name": "SDK Demo" }`, as the SDK demos do.
+
 ### 0.10.3
 
 - The structure starters (`blank`, `header-main-footer` and its sidebar variants) no longer set `locale` in their mock data, so their preview follows the project's or template's locale (#7).
