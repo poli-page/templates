@@ -13,8 +13,13 @@
       A WARM WELCOME
     </div>
     <h1 class="text-5xl font-bold">
-      Welcome to
-      <span class="text-primary">Poli Page</span>
+      @if (name) {
+        Welcome,
+        <span class="text-primary">{{ name }}</span>
+      } @else {
+        Welcome to
+        <span class="text-primary">Poli Page</span>
+      }
     </h1>
     <p class="italic text-muted">Your first PDF, generated in just a few seconds.</p>
     <section class="grid gap-10 py-10">
