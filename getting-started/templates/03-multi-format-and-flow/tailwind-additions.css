@@ -1,5 +1,5 @@
 @theme {
-  --font-inter: 'Inter', sans-serif;
+  --font-inter: "Inter", sans-serif;
 
   --color-primary: #3979ca;
   --color-surface: #dededf;
@@ -19,3 +19,39 @@
 html {
   font-size: 12px;
 }
+
+/*
+ * One scale per page format: spacing and type sizes are multiplied by
+ * --poli-scale, set from the format of each page. The templates keep plain
+ * Tailwind classes (text-lg, p-4) and stay in proportion on every format.
+ */
+@theme inline {
+  --spacing: calc(var(--poli-scale, 1) * 0.25rem);
+  --text-xs: calc(var(--poli-scale, 1) * 0.75rem);
+  --text-sm: calc(var(--poli-scale, 1) * 0.875rem);
+  --text-base: calc(var(--poli-scale, 1) * 1rem);
+  --text-lg: calc(var(--poli-scale, 1) * 1.125rem);
+  --text-xl: calc(var(--poli-scale, 1) * 1.25rem);
+  --text-2xl: calc(var(--poli-scale, 1) * 1.5rem);
+  --text-3xl: calc(var(--poli-scale, 1) * 1.875rem);
+  --text-4xl: calc(var(--poli-scale, 1) * 2.25rem);
+  --text-5xl: calc(var(--poli-scale, 1) * 3rem);
+}
+
+/* A4, Letter, Legal and Folio keep the base scale of 1. */
+[data-poli-format^="a3"] { --poli-scale: 1.4; }
+[data-poli-format^="tabloid"] { --poli-scale: 1.3; }
+[data-poli-format^="b4"] { --poli-scale: 1.2; }
+[data-poli-format^="b5"],
+[data-poli-format^="executive"] { --poli-scale: 0.9; }
+[data-poli-format^="a5"] { --poli-scale: 0.85; }
+[data-poli-format^="statement"] { --poli-scale: 0.8; }
+[data-poli-format^="a6"] { --poli-scale: 0.7; }
+
+/*
+ * any-portrait: and any-landscape: match every page of that orientation,
+ * whatever its format. Tailwind's own portrait: and landscape: read the
+ * screen, not the page.
+ */
+@custom-variant any-portrait (&:where([data-poli-format$="-portrait"] *));
+@custom-variant any-landscape (&:where([data-poli-format$="-landscape"] *));

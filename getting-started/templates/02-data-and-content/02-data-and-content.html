@@ -1,436 +1,265 @@
-<div class="flex flex-col p-8 text-lg gap-5 text-ink">
-  <header class="poli-header poli-first flex justify-between items-center">
-    <span class="bg-primary text-white rounded-2xl tracking-widest py-1 px-4">LESSON 02 · DATA & CONTENT</span>
-    <span class="text-muted text-xs">INTERMEDIATE · {{ poli.totalPages }} PAGES</span>
-  </header>
+<!--
+	Lesson 02: data and content.
+	Every OUTPUT panel is rendered live from 02-data-and-content.json, so
+	editing the data changes the lesson. Type and spacing follow the page
+	format through --poli-scale (see tailwind.css); on A6 portrait the
+	TEMPLATE and OUTPUT panels stack.
+-->
+@let chip = 'py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary';
+@let h2 = 'poli-title flex items-center gap-3 text-xl font-bold';
+@let pair = 'poli-avoid-break grid grid-cols-2 a6-portrait:grid-cols-1 gap-4';
+@let label = 'pb-1 text-xs tracking-widest';
+@let codeBox = 'p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap';
+@let outputBox = 'p-4 rounded-lg border-2 border-dashed border-primary';
+@let tryBox = 'poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft';
+@let badge = 'py-0.5 px-2 rounded-full text-sm font-semibold';
+@let subtotal = sum(items, 'amount');
+@let tax = subtotal * taxRate;
+@let total = subtotal + tax;
+<div class="flex flex-col font-inter text-base text-ink px-8 py-6">
+	<header class="poli-header poli-first flex items-center justify-between gap-4 pb-4">
+		<span class="py-1 px-3 rounded-full bg-primary text-sm tracking-widest text-white">LESSON 02 · DATA &amp; CONTENT</span>
+		<span class="text-xs text-muted">INTERMEDIATE · {{ poli.totalPages }} PAGES</span>
+	</header>
+	<header class="poli-header poli-not-first flex items-center justify-between gap-4 pb-3 mb-4 border-b-2 border-surface text-xs text-muted">
+		<span class="tracking-widest">DATA &amp; CONTENT</span>
+		<span>LESSON 02</span>
+	</header>
 
-  <header
-    class="poli-header poli-not-first flex justify-between border-b-2 border-surface items-center text-muted text-xs"
-  >
-    <span class="tracking-widest py-1 px-4">DATA & CONTENT</span>
-    <span>LESSON 02</span>
-  </header>
+	<main class="flex-1 flex flex-col gap-8">
+		<section class="flex flex-col gap-3">
+			<h1 class="text-5xl font-bold">Data &amp; <span class="text-primary">Content</span></h1>
+			<p>The template holds the structure, the data fills it in. Everything in the OUTPUT panels below comes from <code>02-data-and-content.json</code>: change a value there and this page changes with it.</p>
+			<p>Open both files side by side in the editor: as you type <code poli-raw>{{</code>, the editor completes the names from the JSON.</p>
+		</section>
 
-  <main class="flex-1 flex flex-col gap-10 p-4">
-    <span class="grid gap-3">
-      <h1 class="text-5xl font-bold">
-        Data &
-        <span class="text-primary">Content</span>
-      </h1>
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">SCOPE</span> What you'll learn</h2>
+			<ul class="grid grid-cols-2 a6-portrait:grid-cols-1 gap-x-6 gap-y-1 pl-5 list-disc">
+				<li>Interpolation with <code poli-raw>{{ }}</code></li>
+				<li>Loops with <code>&#64;for</code></li>
+				<li>Conditions with <code>&#64;if</code> and <code>&#64;switch</code></li>
+				<li>Local variables with <code>&#64;let</code></li>
+				<li>Tables that run over several pages</li>
+				<li>Money, date and number helpers</li>
+			</ul>
+		</section>
 
-      <p>
-        This template is rendered from 02-data-and-content.json. All the content you see — the company name, the items
-        list, the totals — comes from that file. Templates author the
-        <strong>structure</strong>
-        ; data fills it in.
-      </p>
-      <p>
-        Open both files side by side in the editor. As you type
-        <code poli-raw>{{</code>
-        , the editor autocompletes from the JSON.
-      </p>
-    </span>
+		<!-- 1. Interpolation -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">1</span> Interpolation</h2>
+			<div class="{{ pair }}">
+				<div>
+					<p class="{{ label }} text-muted">TEMPLATE</p>
+					<pre class="{{ codeBox }}"><code poli-raw>{{ customer.name }}</code></pre>
+				</div>
+				<div>
+					<p class="{{ label }} text-primary">OUTPUT</p>
+					<div class="{{ outputBox }} font-bold">{{ customer.name }}</div>
+				</div>
+			</div>
+			<p class="text-muted">An expression reads the data, does arithmetic, compares values and calls helpers. Text is escaped: data can never inject HTML.</p>
+		</section>
 
-    <!-- Scope -->
-    <section class="flex flex-col gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">SCOPE</span>
-        <span>What you'll learn</span>
-      </div>
-      <span class="flex justify-between">
-        <ul class="list-disc pl-8">
-          <li>
-            Interpolation with
-            <code poli-raw>{{ ... }};</code>
-          </li>
-          <li>
-            Looping with
-            <code poli-raw>@for</code>
-          </li>
-          <li>
-            Conditionals with
-            <code poli-raw>@if / @else</code>
-          </li>
-        </ul>
-
-        <ul class="list-disc pl-4">
-          <li>
-            Local variables with
-            <code poli-raw>@let</code>
-          </li>
-          <li>
-            Format helpers:
-            <code>money</code>
-            ,
-            <code>date</code>
-            ,
-            <code>percent</code>
-            ,
-            <code>number</code>
-          </li>
-          <li>
-            Tables that paginate with
-            <code>poli-table-header</code>
-          </li>
-          <li>Showing/hiding blocks based on data</li>
-        </ul>
-      </span>
-    </section>
-
-    <!-- 1. Interpolation -->
-    <section class="flex flex-col gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">1</span>
-        <span>Interpolation</span>
-      </div>
-      <span class="flex justify-between gap-5">
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-          <div class="p-4 border-muted border-2 bg-surface rounded-lg">
-            <code poli-raw>{{ invoice.customer.name }}</code>
-          </div>
-        </div>
-
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-primary">OUTPUT</div>
-          <div class="p-4 border-primary border-dashed border-2 rounded-lg font-bold">Acme Corp</div>
-        </div>
-      </span>
-
-      <p class="text-muted text-base">
-        The expression in
-        <code poli-raw>{{ }}</code>
-        is JavaScript-like. You can call helpers, do arithmetic, chain property access — but the engine sandboxes
-        execution: no network, no filesystem, no eval.
-      </p>
-    </section>
-
-    <!-- 2. Looping with @for -->
-    <section class="flex flex-col gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">2</span>
-        <span>
-          Looping with
-          <code poli-raw>@for</code>
-        </span>
-      </div>
-      <p>Each row in the items table on page 3 is rendered by:</p>
-      <span class="flex justify-between gap-5">
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-          <div class="p-4 border-muted border-2 bg-surface rounded-lg">
-            <pre>
-<code poli-raw><span class="text-purple-600">@for</span> (item of invoice.items) {
-  &lt;tr&gt; {{ item.name }} &lt;/tr&gt;
+		<!-- 2. Loops -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">2</span> Loops with &#64;for</h2>
+			<div class="{{ pair }}">
+				<div>
+					<p class="{{ label }} text-muted">TEMPLATE</p>
+					<pre class="{{ codeBox }}"><code poli-raw>@for (item of items.slice(0, 3)) {
+  &lt;li&gt;{{ item.description }}&lt;/li&gt;
 }</code></pre>
-          </div>
-        </div>
+				</div>
+				<div>
+					<p class="{{ label }} text-primary">OUTPUT</p>
+					<ul class="{{ outputBox }} pl-8 list-disc">
+						@for (item of items.slice(0, 3); track item.description) {
+							<li>{{ item.description }}</li>
+						}
+					</ul>
+				</div>
+			</div>
+			<p class="text-muted">Inside the loop, <code>$index</code> counts from 0, <code>$first</code> and <code>$last</code> mark the ends, and <code>&#64;empty</code> renders when the list has no item. <code>track</code> is optional.</p>
+		</section>
 
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-primary">OUTPUT</div>
-          <div class="p-4 border-primary border-dashed border-2 rounded-lg font-bold">
-            <table class="w-full border border-muted p-4">
-              <thead class="poli-table-header border-b border-muted">
-                <tr>
-                  <th>Item Name</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (item of invoice.items) {
-                  <tr class="poli-title text-center">
-                    <td>{{ item.name }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </span>
-
-      <div class="w-full p-4 border-info border-2 bg-info-soft rounded-lg">
-        Note: Poli Page's
-        <code poli-raw>@for</code>
-        does not require a track expression — the engine renders once and doesn't need keys.
-      </div>
-      <div class="border-2 border-warning bg-warning-soft p-4 gap-1 grid rounded-lg">
-        <span class="text-warning flex items-center">
-          <poli-icon name="electric_bolt" class="w-4 h-4" />
-          <span>TRY THIS</span>
-        </span>
-        <p>
-          Open
-          <code>02-data-and-content.json</code>
-          , add a new line item to invoice.items, save. The table grows in real time.
-        </p>
-      </div>
-    </section>
-
-    <!-- 3. Conditionals and @if -->
-    <section class="flex flex-col gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">3</span>
-        <span>
-          Conditionals and
-          <code poli-raw>@if</code>
-        </span>
-      </div>
-      <p>Each row in the items table on page 3 is rendered by:</p>
-      <span class="flex justify-between gap-5">
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-          <div class="p-4 border-muted border-2 bg-surface rounded-lg">
-            <pre>
-<code poli-raw><span class="text-purple-600">@if</span> (discount) {
-  &lt;span class="..."&gt;
-    {{ formatPercent(discount) }}
-  &lt;/span&gt;
+		<!-- 3. Conditions -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">3</span> Conditions with &#64;if</h2>
+			<div class="{{ pair }}">
+				<div>
+					<p class="{{ label }} text-muted">TEMPLATE</p>
+					<pre class="{{ codeBox }}"><code poli-raw>@for (item of items) {
+  @if (item.discount > 0) {
+    {{ item.description }}
+    -{{ formatPercent(item.discount) }}
+  }
 }</code></pre>
-          </div>
-        </div>
+				</div>
+				<div>
+					<p class="{{ label }} text-primary">OUTPUT</p>
+					<div class="{{ outputBox }} flex flex-col gap-2">
+						@for (item of items; track item.description) {
+							@if (item.discount > 0) {
+								<span>{{ item.description }} <span class="{{ badge }} bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span></span>
+							}
+						}
+					</div>
+				</div>
+			</div>
+			<div class="{{ tryBox }}">
+				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+				<p>In the data file, set <code>"discount": 0.15</code> on another item: it joins the list, and gets its badge in the table further down.</p>
+			</div>
+		</section>
 
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-primary">OUTPUT</div>
-          <div class="p-4 border-primary border-dashed border-2 rounded-lg font-bold">
-            @if (discount) {
-              <span class="rounded-3xl px-3 py-2 bg-info-soft text-info">-{{ formatPercent(discount) }}</span>
-            }
-          </div>
-        </div>
-      </span>
-
-      <div class="border-2 border-warning bg-warning-soft p-4 gap-1 grid rounded-lg">
-        <span class="text-warning flex items-center">
-          <poli-icon name="electric_bolt" class="w-4 h-4" />
-          <span>TRY THIS</span>
-        </span>
-        <p>In the data file, set discount: 0.15 on an item that doesn't have one. Save — the badge appears.</p>
-      </div>
-    </section>
-
-    <!-- 4. Multi-branch with @else if -->
-    <section class="flex flex-col gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">4</span>
-        <span>
-          Multi-branch with
-          <code poli-raw>@else if</code>
-        </span>
-      </div>
-      <p>Each row in the items table on page 3 is rendered by:</p>
-      <span class="flex justify-between gap-5">
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-          <div class="p-4 border-muted border-2 bg-surface rounded-lg">
-            <pre>
-<code poli-raw><span class="text-purple-600">@if</span> (status === <span class="text-success font-bold">"paid"</span>) {
+		<!-- 4. Several branches -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">4</span> Several branches</h2>
+			<div class="{{ pair }}">
+				<div>
+					<p class="{{ label }} text-muted">TEMPLATE</p>
+					<pre class="{{ codeBox }}"><code poli-raw>@if (status === 'paid') {
   &lt;span&gt;Paid&lt;/span&gt;
-} <span class="text-purple-600">@else if</span> (status === <span class="text-success font-bold">"pending"</span>) {
+} @else if (status === 'pending') {
   &lt;span&gt;Pending&lt;/span&gt;
-} <span class="text-purple-600">@else</span> {
+} @else {
   &lt;span&gt;Overdue&lt;/span&gt;
-} </code></pre>
-          </div>
-        </div>
+}</code></pre>
+				</div>
+				<div>
+					<p class="{{ label }} text-primary">OUTPUT</p>
+					<div class="{{ outputBox }}">
+						@if (status === 'paid') {
+							<span class="{{ badge }} bg-success-soft text-success">Paid</span>
+						} @else if (status === 'pending') {
+							<span class="{{ badge }} bg-warning-soft text-warning">Pending</span>
+						} @else {
+							<span class="{{ badge }} bg-error-soft text-error">Overdue</span>
+						}
+					</div>
+				</div>
+			</div>
+			<p class="text-muted">The same choice with <code>&#64;switch (status)</code>, one <code>&#64;case ('paid')</code> per value and a <code>&#64;default</code> for the rest. Set <code>status</code> to <code>"paid"</code> in the data to see the badge change.</p>
+		</section>
 
-        <div class="w-full">
-          <div class="tracking-widest text-xs text-primary">OUTPUT</div>
-          <div class="p-4 border-primary border-dashed border-2 rounded-lg font-bold">
-            @if (status === 'paid') {
-              <span class="rounded-3xl px-3 py-2 bg-success-soft text-success">Paid</span>
-            } @else if (status === 'pending') {
-              <span class="rounded-3xl px-3 py-2 bg-warning-soft text-warning">Pending</span>
-            } @else {
-              <span class="rounded-3xl px-3 py-2 bg-error-soft text-error">Overdue</span>
-            }
-          </div>
-        </div>
-      </span>
+		<!-- 5. Local variables -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">5</span> Local variables with &#64;let</h2>
+			<div class="{{ pair }}">
+				<div>
+					<p class="{{ label }} text-muted">TEMPLATE</p>
+					<pre class="{{ codeBox }}"><code poli-raw>@let subtotal = sum(items, 'amount');
+@let tax = subtotal * taxRate;
+@let total = subtotal + tax;</code></pre>
+				</div>
+				<div>
+					<p class="{{ label }} text-primary">OUTPUT</p>
+					<div class="{{ outputBox }} grid grid-cols-[auto_1fr] gap-x-4">
+						<span class="text-muted">subtotal</span><span class="text-right">{{ formatMoney(subtotal, currency) }}</span>
+						<span class="text-muted">tax</span><span class="text-right">{{ formatMoney(tax, currency) }}</span>
+						<span class="text-muted">total</span><span class="text-right font-bold">{{ formatMoney(total, currency) }}</span>
+					</div>
+				</div>
+			</div>
+			<p class="text-muted">A <code>&#64;let</code> is visible in the block where it is declared. This template also keeps its repeated class lists in <code>&#64;let</code> variables: look at the top of the file.</p>
+		</section>
 
-      <div class="border-2 border-warning bg-warning-soft p-4 gap-1 grid rounded-lg">
-        <p>
-          No
-          <code poli-raw>@switch</code>
-          chain. Use
-          <code poli-raw>@if / @else if / @else</code>
-          for multi-branch logic.
-        </p>
-      </div>
-    </section>
+		<!-- 6. Table -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">6</span> A table over several pages</h2>
+			<p>When a table runs onto the next page, its header row repeats there: that's what <code>poli-table-header</code> on the <code>&lt;thead&gt;</code> does. Rows are never cut in half.</p>
+			<table class="w-full text-sm">
+				<thead class="poli-table-header bg-surface text-xs tracking-widest">
+					<tr>
+						<th class="py-2 px-3 text-left">DESCRIPTION</th>
+						<th class="py-2 px-3 text-right">QTY</th>
+						<th class="py-2 px-3 text-right">UNIT PRICE</th>
+						<th class="py-2 px-3 text-right">AMOUNT</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (item of items; track item.description) {
+						<tr class="border-b border-surface">
+							<td class="py-2 px-3">
+								{{ item.description }}
+								@if (item.discount > 0) {
+									<span class="{{ badge }} bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span>
+								}
+							</td>
+							<td class="py-2 px-3 text-right">{{ item.qty }}</td>
+							<td class="py-2 px-3 text-right">{{ formatMoney(item.unit, currency) }}</td>
+							<td class="py-2 px-3 text-right">{{ formatMoney(item.amount, currency) }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+			<div class="poli-avoid-break self-end flex flex-col gap-1 w-64 p-4 rounded-lg bg-surface">
+				<div class="flex justify-between"><span>Subtotal</span><span>{{ formatMoney(subtotal, currency) }}</span></div>
+				<div class="flex justify-between"><span>Tax ({{ formatPercent(taxRate) }})</span><span>{{ formatMoney(tax, currency) }}</span></div>
+				<div class="flex justify-between pt-2 mt-1 border-t-2 border-muted text-lg font-bold text-primary"><span>Total</span><span>{{ formatMoney(total, currency) }}</span></div>
+			</div>
+			<div class="{{ tryBox }}">
+				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+				<p>Copy a few items in the data file: the table grows, runs onto the next page with its header row, and the totals follow.</p>
+			</div>
+		</section>
 
-    <!-- 5. Local variables with @let -->
-    <section class="flex flex-col gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">5</span>
-        <span>
-          Local variables with
-          <code poli-raw>@let</code>
-        </span>
-      </div>
-      <p>Each row in the items table on page 3 is rendered by:</p>
-      <div class="w-full">
-        <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-        <div class="p-4 border-muted border-2 bg-surface rounded-lg">
-          <pre>
-<code poli-raw><span class="text-purple-600">@let</span> subtotal = item.quantity * item.unitPrice; 
-<span class="text-purple-600">@let</span> lineTotal = subtotal * (1 - (item.discount || 0));</code></pre>
-          <p class="text-muted">// scoped to its block — doesn't leak</p>
-        </div>
-      </div>
-    </section>
+		<!-- 7. Formatting helpers -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">7</span> Formatting helpers</h2>
+			<p>Money, dates, percentages and numbers follow the document's locale, <code>{{ poli.locale }}</code> here:</p>
+			<table class="poli-avoid-break w-full text-sm">
+				<thead class="bg-surface text-xs tracking-widest">
+					<tr>
+						<th class="py-2 px-3 text-left">EXPRESSION</th>
+						<th class="py-2 px-3 text-right">OUTPUT</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="border-b border-surface">
+						<td class="py-2 px-3"><code>formatMoney(1250, 'EUR')</code></td>
+						<td class="py-2 px-3 text-right">{{ formatMoney(1250, 'EUR') }}</td>
+					</tr>
+					<tr class="border-b border-surface">
+						<td class="py-2 px-3"><code>formatDate('2026-04-30', 'long')</code></td>
+						<td class="py-2 px-3 text-right">{{ formatDate('2026-04-30', 'long') }}</td>
+					</tr>
+					<tr class="border-b border-surface">
+						<td class="py-2 px-3"><code>formatPercent(0.175, 1)</code></td>
+						<td class="py-2 px-3 text-right">{{ formatPercent(0.175, 1) }}</td>
+					</tr>
+					<tr class="border-b border-surface">
+						<td class="py-2 px-3"><code>formatNumber(1234.5, 2)</code></td>
+						<td class="py-2 px-3 text-right">{{ formatNumber(1234.5, 2) }}</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="{{ tryBox }}">
+				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+				<p>Set <code>"locale": "fr-FR"</code> at the top of the data file: every amount and date in this lesson switches to French formatting.</p>
+			</div>
+		</section>
 
-    <!-- 6. The line items table -->
-    <section class="grid poli-break gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">6</span>
-        <span>The line items table</span>
-      </div>
-      <p>
-        Look at the bottom of this page versus the top of the next. The table starts here, but it's long enough to spill
-        over. The
-        <code>&lt;thead&gt;</code>
-        repeats automatically — that's
-        <code>poli-table-header.</code>
-      </p>
+		<!-- 8. Optional blocks -->
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">8</span> Blocks that depend on the data</h2>
+			<p>A block wrapped in <code>&#64;if</code> only shows when its data is there:</p>
+			<pre class="poli-avoid-break {{ codeBox }}"><code poli-raw>@if (notes) {
+  &lt;div class="..."&gt;{{ notes }}&lt;/div&gt;
+}</code></pre>
+			@if (notes) {
+				<div class="poli-avoid-break flex gap-2 p-4 rounded-lg border-2 border-info bg-info-soft">
+					<poli-icon name="info" class="size-5 shrink-0 text-info" />
+					<p>{{ notes }}</p>
+				</div>
+			}
+			<p class="text-muted">Delete <code>notes</code> from the data file: the blue box goes away. Next lesson: <code>03-multi-format-and-flow</code>.</p>
+		</section>
+	</main>
 
-      <table class="w-full">
-        <thead class="poli-table-header text-center bg-surface">
-          <tr class="h-15">
-            <th class="text-left pl-4">DESCRIPTION</th>
-            <th>QTY</th>
-            <th>UNIT</th>
-            <th class="text-right pr-4">TOTAL</th>
-          </tr>
-        </thead>
-        <tbody class="text-center">
-          @for (item of webInvoice.items) {
-            <tr class="h-15 border-b border-muted">
-              <td class="text-left pl-4">
-                {{ item.description }}
-                @if (item.discount && item.discount > 0) {
-                  <span class="rounded-3xl px-3 py-2 bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span>
-                }
-              </td>
-              <td>{{ item.qty }}</td>
-              <td>{{ formatMoney(item.unit, 'EUR') }}</td>
-              <td class="text-right pr-4">
-                {{ formatMoney(item.qty * item.unit, 'EUR') }}
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-      <div class="border-2 border-warning bg-warning-soft p-4 gap-1 grid rounded-lg">
-        <span class="text-warning flex items-center">
-          <poli-icon name="electric_bolt" class="w-4 h-4" />
-          <span>TRY THIS</span>
-        </span>
-        <p>
-          Without
-          <code>poli-table-header</code>
-          , page 4 would show data rows with no column titles. Remove the class and re-render to see.
-        </p>
-      </div>
-
-      <p class="italic text-muted">
-        The header above came from poli-table-header. The engine cloned it at the top of this page when the table
-        spilled over.
-      </p>
-    </section>
-
-    <!-- 7. Formatting helpers -->
-    <section class="grid gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">7</span>
-        <span>Formatting helpers</span>
-      </div>
-      <p>
-        Money, dates, percentages, and numbers respect the document locale (set in
-        <code>poli-page.json</code>
-        or via the SDK's locale):
-      </p>
-
-      <table class="w-full">
-        <thead class="poli-table-header text-left bg-surface">
-          <tr class="h-15">
-            <th class="pl-4">Helper</th>
-            <th>FR-FR</th>
-            <th class="text-right pr-4">EN-US</th>
-          </tr>
-        </thead>
-        <tbody class="text-left">
-          @for (item of helpers.items) {
-            <tr class="h-15 border-b border-muted">
-              <td class="pl-4">
-                <code>{{ item.function }}</code>
-              </td>
-              <td>{{ item.frOutput }}</td>
-              <td class="text-right pr-4">{{ item.enOutput }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 8. Last-page totals with poli-last -->
-    <section class="grid gap-5">
-      <div class="font-bold flex items-center gap-3 text-xl">
-        <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">8</span>
-        <span>
-          Last-page totals with
-          <code>poli-last</code>
-        </span>
-      </div>
-      <p>
-        The totals box below only appears on the
-        <strong>last</strong>
-        page of the document. That's done with
-        <code>poli-last</code>
-        . If the line items grew and pushed the totals to page 5, this box would move with them.
-      </p>
-
-      <div class="poli-last bg-surface rounded-lg p-4 grid gap-1">
-        <div class="flex justify-between">
-          <span>Subtotal</span>
-          <span>14 790,00 €</span>
-        </div>
-        <div class="flex justify-between">
-          <span>Tax (20%)</span>
-          <span>2 958,00 €</span>
-        </div>
-
-        <hr class="border-b-2 border-muted" />
-
-        <div class="flex justify-between text-xl text-primary font-bold">
-          <span>Tax (20%)</span>
-          <span>2 958,00 €</span>
-        </div>
-      </div>
-
-      <div class="border-2 border-warning bg-warning-soft p-4 gap-1 grid rounded-lg">
-        <span class="text-warning flex items-center">
-          <poli-icon name="electric_bolt" class="w-4 h-4" />
-          <span>TRY THIS</span>
-        </span>
-        <p>
-          Move the
-          <code>poli-last</code>
-          div to the first page and you'll see it still shows on the last. Now remove the
-          <code>poli-last</code>
-          - it now shows on the page you moved it to instead.
-        </p>
-      </div>
-
-      <p class="italic text-muted text-base">
-        Combined with
-        <code>poli-table-header</code>
-        , this is a common invoice pattern: header repeats per page, totals appear once at the end.
-      </p>
-    </section>
-  </main>
-  <footer class="poli-footer">
-    <div class="flex justify-between p-4 text-xs text-muted border-t-2 border-surface">
-      <span>{{ formatDateTime(poli.generatedAt, 'long', 'short') }}</span>
-      <poli-page-numbers />
-    </div>
-  </footer>
+	<footer class="poli-footer flex justify-between pt-3 mt-4 border-t-2 border-surface text-xs text-muted">
+		<span>Data &amp; Content</span>
+		<poli-page-numbers />
+	</footer>
 </div>
