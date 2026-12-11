@@ -95,7 +95,7 @@
     </section>
 
     <!-- Éléments de paie -->
-    <table class="w-full border-collapse border border-ledger leading-tight text-[length:--spacing(2.25)] [&_td]:border-x [&_td]:border-neutral-300">
+    <table class="w-full border-collapse border border-neutral-300 leading-tight text-[length:--spacing(2.25)] [&_td]:border-x [&_td]:border-neutral-200">
       <thead class="poli-table-header">
         <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-1.5">
           <th class="{{ th }} text-left">Éléments de paie</th>
@@ -108,10 +108,10 @@
           <th class="{{ th }} text-right">Charges pat.</th>
         </tr>
       </thead>
-      <tbody class="[&>tr>td]:py-px [&>tr>td]:px-1.5">
+      <tbody class="[&>tr>td]:py-px [&>tr>td]:px-1.5 [&>tr:nth-child(even)]:bg-ledger-faint">
         <!-- Rémunération -->
         @for (ligne of remuneration; track ligne.libelle) {
-          <tr class="{{ ligne.sousTotal ? 'font-semibold border-b border-neutral-300' : '' }}">
+          <tr class="{{ ligne.sousTotal ? 'font-semibold' : '' }}">
             <td>{{ ligne.libelle }}</td>
             <td class="{{ num }} {{ tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
             <td class="{{ num }} {{ tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
@@ -120,7 +120,7 @@
             <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
           </tr>
         }
-        <tr class="font-display font-bold border-t border-neutral-400 text-[length:--spacing(2.5)]">
+        <tr class="font-display font-bold text-[length:--spacing(2.5)]">
           <td>Salaire brut</td>
           <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
           <td class="{{ num }}">{{ formatNumber(brut, 2) }}</td>
@@ -132,7 +132,10 @@
           @let nouvelleRubrique = $index === 0 || ligne.rubrique !== cotisations[$index - 1].rubrique;
           @if (nouvelleRubrique && ligne.rubrique !== ligne.libelle) {
             <tr class="poli-title">
-              <td colspan="8" class="pt-1! font-medium">{{ ligne.rubrique }}</td>
+              <!-- One cell per column, not a colspan: the column rules run on unbroken -->
+              <td class="pt-1! font-medium">{{ ligne.rubrique }}</td>
+              <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td><td></td>
+              <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
             </tr>
           }
           <tr>
@@ -146,7 +149,7 @@
             <td class="{{ num }} text-neutral-600">{{ ligne.chargePatronale ? formatNumber(ligne.chargePatronale, 2) : '' }}</td>
           </tr>
         }
-        <tr class="font-display font-bold border-t border-neutral-400 text-[length:--spacing(2.5)]">
+        <tr class="font-display font-bold text-[length:--spacing(2.5)]">
           <td>Total des cotisations et contributions</td>
           <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td>
           <td class="{{ num }}">{{ formatNumber(totalSalarial, 2) }}</td>
@@ -179,7 +182,7 @@
           <td class="{{ num }}">{{ formatNumber(acompte.montant, 2) }}</td>
           <td></td><td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
         </tr>
-        <tr class="poli-avoid-break font-display font-bold text-[length:--spacing(3)] border-t border-neutral-900">
+        <tr class="poli-avoid-break font-display font-bold text-[length:--spacing(3)]">
           <td class="py-1!">Net à payer avant impôt sur le revenu</td>
           <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
           <td class="{{ num }} py-1!">{{ formatNumber(netAvantImpot, 2) }}</td>

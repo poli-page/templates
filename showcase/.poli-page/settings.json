@@ -2,6 +2,6 @@
   "editor.insertSpaces": true,
   "editor.detectIndentation": true,
   "editor.formatOnSave": false,
-  "preview.defaultZoomLevel": 75,
-  "preview.defaultPageFormat": "letter-portrait"
+  "preview.defaultZoomLevel": 100,
+  "preview.defaultPageFormat": "a6-portrait"
 }
