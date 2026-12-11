@@ -6,3 +6,15 @@
 	--color-accent: #e2725b;
 	--color-warm-gray: #f8f6f3;
 }
+
+/*
+ * A table cell of a column dropped on small formats (`a6-portrait:cell-dropped`):
+ * collapsed to zero width rather than hidden, so the column stays in the table
+ * structure. Important, so it wins over the row-level `[&>td]:px-4` paddings.
+ */
+@utility cell-dropped {
+	width: 0 !important;
+	padding: 0 !important;
+	border-width: 0 !important;
+	font-size: 0 !important;
+}

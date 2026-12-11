@@ -23,6 +23,10 @@
  *
  * The collection-level poli-page.json and tailwind.css remain the source
  * of truth; this script derives the per-template files from them.
+ *
+ * A CONFIG template entry is its description, or { description, suggestions }:
+ * `suggestions` are short things to try in the template (the editor and the
+ * playground show them to guide a first experiment).
  */
 
 import { promises as fs } from 'node:fs';
@@ -40,7 +44,16 @@ const CONFIG = {
 			title: 'Showcase',
 			description: 'Production-grade templates',
 			templates: {
-				invoice: 'Modern invoice with brand accent stripe',
+				invoice: {
+					description: 'Modern invoice with brand accent stripe',
+					suggestions: [
+						'Add lines to invoice.items: the table flows onto the next page and its header row repeats there.',
+						'Switch to A6 portrait: the table keeps the description and the amount, with the quantity and unit price on a second line.',
+						'Change taxRate to 0.2: the tax and the total due are recomputed from the lines.',
+						'Give a line a new group name: a group heading appears above it and never stays alone at the bottom of a page.',
+						'Set the locale to fr-FR and the currency to EUR: dates and amounts follow the French conventions.',
+					],
+				},
 				contract: 'Formal contract with signature block',
 				report: 'Multi-page business report',
 				certificate: 'A5 landscape achievement certificate',
@@ -142,10 +155,10 @@ function buildIndex() {
 		collections[name] = {
 			title: coll.title,
 			description: coll.description,
-			templates: Object.entries(coll.templates).map(([tName, desc]) => ({
-				name: tName,
-				description: desc,
-			})),
+			templates: Object.entries(coll.templates).map(([tName, entry]) => {
+				const { description, suggestions } = typeof entry === 'string' ? { description: entry } : entry;
+				return { name: tName, description, ...(suggestions && { suggestions }) };
+			}),
 		};
 	}
 	return {
