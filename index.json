@@ -302,7 +302,7 @@
     },
     "crazy": {
       "title": "Crazy",
-      "description": "Generative art and oddities, drawn by the engine alone",
+      "description": "Generative art and oddities that show how far Poli Page can go",
       "templates": [
         {
           "name": "pg-tournesol",
