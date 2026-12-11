@@ -94,7 +94,16 @@ const CONFIG = {
 						'Remove recipient.contact: the "Attn" line disappears from the ship-to block.',
 					],
 				},
-				'pay-slip': 'French-style monthly pay slip',
+				'pay-slip': {
+					description: 'US pay statement with earnings, deductions and year-to-date totals',
+					suggestions: [
+						'Add an earning to payslip.earnings: gross pay, net pay and the summary card all follow.',
+						'Add a deduction with a new category: a category row appears above it, with the icon set in deductionCategories.',
+						'Switch to A6 portrait: the cards stack and the hours and rate move under each earning.',
+						'Compare A4 and Letter: the statement keeps to one page in both.',
+						'Set the locale to fr-FR: amounts, rates and dates switch to French conventions.',
+					],
+				},
 				'cerfa-15776': 'Official French CERFA 15776 form',
 				'form-w9': 'IRS Form W-9 replica, US Letter, six pages',
 			},

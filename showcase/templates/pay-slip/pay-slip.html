@@ -1,368 +1,269 @@
-<div class="flex flex-col font-sans text-slate-700 text-[11px]">
-  <!-- ── Header: company banner (all pages) ── -->
+<!--
+  US pay statement, laid out for every page format and orientation.
+
+  Scale: the Tailwind spacing unit (--spacing) is set per format on the root:
+  0.25rem in A4, 0.235rem in Letter (shorter, so the statement keeps to one
+  page), 0.354rem in A3, 0.22rem in A5 and 0.19rem in A6.
+  Paddings, gaps, icons and font sizes (`text-[length:--spacing(2.75)]`)
+  follow it.
+
+  Small formats: the info cards and the year-to-date tiles wrap onto more
+  rows; A6 portrait drops the hours and rate columns of the earnings (moved
+  under the description) and the base and rate columns of the deductions
+  (collapsed with `cell-dropped`, see the collection's tailwind.css).
+
+  Gross pay, the deduction totals and net pay are computed from the lines.
+-->
+@let currency = payslip.currency;
+@let grossPay = sum(payslip.earnings, 'amount');
+@let employeeTotal = sum(payslip.deductions, 'employeeAmount');
+@let employerTotal = sum(payslip.deductions, 'employerAmount');
+@let netPay = grossPay - employeeTotal;
+@let label = 'text-[length:--spacing(2)] uppercase tracking-[0.22em] font-semibold flex items-center gap-1';
+@let th = 'font-display font-semibold text-[length:--spacing(2.25)] uppercase tracking-wider';
+
+<div
+  class="flex flex-col font-sans text-slate-700 text-[length:--spacing(2.75)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+>
+  <!-- First-page header: company banner -->
   <header class="poli-header poli-first">
-    <div class="bg-forest flex items-stretch justify-between">
-      <img poli-asset="images/logo-meridian-technologies.png" class="h-16 a5-portrait:h-12" />
-      <div class="text-right pr-8 a5-portrait:pr-5 py-3 a5-portrait:py-2">
-        <div class="font-display text-base a5-portrait:text-sm font-bold text-white tracking-tight">
-          {{ payslip.period }}
-        </div>
-        <p class="text-[9px] a5-portrait:text-[8px] text-white/50">
-          {{ payslip.checkNumber }} — Paid
-          {{ formatDate(payslip.paymentDate, 'long') }}
+    <div class="bg-forest flex items-stretch justify-between gap-4">
+      <img poli-asset="images/logo-meridian-technologies.png" class="h-16 shrink-0" />
+      <div class="text-right pr-8 py-3 a6:pr-5">
+        <div class="font-display text-[length:--spacing(4)] font-bold text-white tracking-tight">{{ payslip.period }}</div>
+        <p class="text-[length:--spacing(2.25)] text-white/50">
+          {{ payslip.checkNumber }} &middot; paid {{ formatDate(payslip.paymentDate, 'long') }}
         </p>
       </div>
     </div>
     <div class="bg-emerald py-1.5 text-center">
-      <span class="font-display text-sm a5-portrait:text-xs font-extrabold text-white tracking-widest uppercase">
+      <span class="font-display text-[length:--spacing(3.5)] font-extrabold text-white tracking-widest uppercase">
         Pay Statement
       </span>
     </div>
   </header>
 
-  <!-- ── Running header (pages 2+) ── -->
+  <!-- Running header, pages 2+ -->
   <header class="poli-header poli-not-first">
     <div
-      class="bg-emerald text-white px-8 a5-portrait:px-5 py-1.5 flex items-center justify-between text-[10px] a5-portrait:text-[8px]"
+      class="bg-emerald text-white px-8 py-1.5 a6:px-5 flex items-center justify-between gap-4 text-[length:--spacing(2.5)]"
     >
-      <div class="flex items-center gap-3">
-        <span class="font-display text-xs font-bold">{{ company.name }}</span>
-        <span class="text-white/40">|</span>
-        <span class="text-white/70">{{ employee.name }}</span>
-        <span class="text-white/40">|</span>
-        <span class="text-white/70">{{ payslip.period }}</span>
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="font-display text-[length:--spacing(3)] font-bold truncate">{{ company.name }}</span>
+        <span class="text-white/40 a6-portrait:hidden">|</span>
+        <span class="text-white/70 a6-portrait:hidden">{{ employee.name }}</span>
       </div>
-      <span class="font-display font-semibold text-[9px] tracking-widest uppercase">Pay Statement</span>
+      <span class="text-white/80 whitespace-nowrap">{{ payslip.period }}</span>
     </div>
   </header>
 
-  <!-- ── Footer ── -->
+  <!-- Footer -->
   <footer
-    class="poli-footer border-t border-slate-200 px-8 a5-portrait:px-5 py-2 flex items-center justify-between text-[9px] a5-portrait:text-[8px]"
+    class="poli-footer border-t border-slate-200 px-8 py-2 a6:px-5 flex items-center justify-between gap-4 text-[length:--spacing(2.25)]"
   >
     <span class="text-slate-400 italic">
-      Retain this pay statement indefinitely — In case of dispute, contact HR within 3 years of issuance
+      Keep this statement. Questions about it go to HR within 3 years of issue.
     </span>
-    <span class="font-display font-semibold text-emerald">
-      <poli-page-numbers />
-    </span>
+    <span class="font-display font-semibold text-emerald whitespace-nowrap"><poli-page-numbers /></span>
   </footer>
 
-  <!-- ── Content ── -->
-  <main class="flex-1 flex flex-col px-8 a5-portrait:px-5 py-3 a5-portrait:py-2 gap-3 a5-portrait:gap-2">
-    <!-- ── Employee info cards ── -->
-    <div class="poli-avoid-break flex gap-3 a5-portrait:gap-2">
-      <!-- Employee identity -->
-      <div class="flex-1 border border-slate-200 rounded-lg p-2.5 a5-portrait:p-2">
-        <div class="text-[8px] uppercase tracking-[2px] text-emerald font-semibold mb-1 flex items-center gap-1">
-          <poli-icon name="person" class="w-3 h-3" />
-          Employee
-        </div>
-        <p class="font-display font-bold text-forest text-xs a5-portrait:text-[10px]">
-          {{ employee.name }}
-        </p>
-        <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 mt-1 text-[9px] a5-portrait:text-[8px]">
-          <span class="text-slate-400">ID</span>
-          <span class="font-medium text-slate-600">{{ employee.id }}</span>
-          <span class="text-slate-400">SSN</span>
-          <span class="font-mono text-slate-600">{{ employee.ssn }}</span>
-          <span class="text-slate-400">Start date</span>
-          <span class="text-slate-600">{{ formatDate(employee.startDate, 'medium') }}</span>
-        </div>
-      </div>
-      <!-- Position & contract -->
-      <div class="flex-1 border border-slate-200 rounded-lg p-2.5 a5-portrait:p-2">
-        <div class="text-[8px] uppercase tracking-[2px] text-emerald font-semibold mb-1 flex items-center gap-1">
-          <poli-icon name="work" class="w-3 h-3" />
-          Position
-        </div>
-        <p class="font-display font-bold text-forest text-xs a5-portrait:text-[10px]">
-          {{ employee.position }}
-        </p>
-        <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 mt-1 text-[9px] a5-portrait:text-[8px]">
-          <span class="text-slate-400">Department</span>
-          <span class="font-medium text-slate-600">{{ employee.department }}</span>
-          <span class="text-slate-400">Level</span>
-          <span class="text-slate-600">{{ employee.level }}</span>
-          <span class="text-slate-400">Contract</span>
-          <span class="text-slate-600">{{ employee.contractType }}</span>
-        </div>
-      </div>
-      <!-- Time & leave -->
-      <div class="w-40 a5-portrait:w-32 shrink-0 border border-slate-200 rounded-lg p-3 a5-portrait:p-2">
-        <div class="text-[8px] uppercase tracking-[2px] text-emerald font-semibold mb-1.5 flex items-center gap-1">
-          <poli-icon name="schedule" class="w-3 h-3" />
-          Time & Leave
-        </div>
-        <div class="space-y-0.5 text-[9px] a5-portrait:text-[8px]">
-          <div class="flex justify-between">
-            <span class="text-slate-400">Hours worked</span>
-            <span class="font-bold text-forest">{{ formatNumber(payslip.hoursWorked, 1) }}</span>
+  <main class="flex-1 flex flex-col px-8 py-3 gap-3 a6:px-5 a6:py-2.5">
+    <!-- Employee, position, time and leave -->
+    <div
+      class="poli-avoid-break grid grid-cols-[1fr_1fr_auto] gap-3 a5-portrait:grid-cols-2 a6-portrait:grid-cols-1 a6:gap-2"
+    >
+      @let cards = [
+        { title: 'Employee', icon: 'person', heading: employee.name, rows: [['ID', employee.id], ['SSN', employee.ssn], ['Start date', formatDate(employee.startDate, 'medium')]] },
+        { title: 'Position', icon: 'work', heading: employee.position, rows: [['Department', employee.department], ['Level', employee.level], ['Contract', employee.contractType]] }
+      ];
+      @for (card of cards; track card.title) {
+        <div class="border border-slate-200 rounded-lg p-2.5">
+          <div class="{{ label }} text-emerald mb-1">
+            <poli-icon name="{{ card.icon }}" class="size-3" />
+            {{ card.title }}
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Overtime</span>
-            <span class="font-bold text-forest">{{ formatNumber(payslip.overtime, 1) }}</span>
+          <p class="font-display font-bold text-forest text-[length:--spacing(3)]">{{ card.heading }}</p>
+          <div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 mt-1 text-[length:--spacing(2.25)]">
+            @for (row of card.rows; track row[0]) {
+              <span class="text-slate-400">{{ row[0] }}</span>
+              <span class="font-medium text-slate-600">{{ row[1] }}</span>
+            }
           </div>
-          <div class="border-t border-slate-100 pt-1 flex justify-between">
-            <span class="text-slate-400">PTO balance</span>
-            <span class="font-semibold text-emerald">{{ payslip.ptoBalance }}d</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Sick leave</span>
-            <span class="font-semibold text-emerald">{{ payslip.sickLeaveBalance }}d</span>
-          </div>
+        </div>
+      }
+      <div class="w-40 border border-slate-200 rounded-lg p-2.5 a5-portrait:w-auto a5-portrait:col-span-2 a6-portrait:w-auto">
+        <div class="{{ label }} text-emerald mb-1.5">
+          <poli-icon name="schedule" class="size-3" />
+          Time &amp; Leave
+        </div>
+        <div
+          class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 text-[length:--spacing(2.25)] a5-portrait:grid-cols-[auto_auto_auto_auto_auto_auto_auto_auto] a5-portrait:justify-between"
+        >
+          <span class="text-slate-400">Hours worked</span>
+          <span class="font-bold text-forest text-right">{{ formatNumber(payslip.hoursWorked, 1) }}</span>
+          <span class="text-slate-400">Overtime</span>
+          <span class="font-bold text-forest text-right">{{ formatNumber(payslip.overtime, 1) }}</span>
+          <span class="text-slate-400">PTO balance</span>
+          <span class="font-semibold text-emerald text-right">{{ formatNumber(payslip.ptoBalance, 1) }} d</span>
+          <span class="text-slate-400">Sick leave</span>
+          <span class="font-semibold text-emerald text-right">{{ formatNumber(payslip.sickLeaveBalance, 1) }} d</span>
         </div>
       </div>
     </div>
 
-    <!-- ── Earnings table ── -->
-    <div>
-      <div
-        class="flex items-center gap-1.5 mb-1 text-[9px] uppercase tracking-[2px] text-forest font-display font-bold"
-      >
-        <poli-icon name="trending_up" class="w-3.5 h-3.5 text-emerald" />
+    <!-- Earnings -->
+    <section>
+      <div class="poli-title {{ label }} text-forest font-display font-bold mb-1">
+        <poli-icon name="trending_up" class="size-3.5 text-emerald" />
         Earnings
       </div>
-      <table class="w-full border-collapse text-[10px] a5-portrait:text-[8px]">
-        <thead>
-          <tr class="border-b-2 border-forest">
-            <th
-              class="py-1 pr-2 text-left font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-forest"
-            >
-              Description
-            </th>
-            <th
-              class="py-1 px-2 text-right font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-forest w-16"
-            >
-              Hours
-            </th>
-            <th
-              class="py-1 px-2 text-right font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-forest w-16"
-            >
-              Rate
-            </th>
-            <th
-              class="py-1 pl-2 text-right font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-forest w-24"
-            >
-              Amount
-            </th>
+      <table class="w-full border-collapse text-[length:--spacing(2.5)]">
+        <thead class="poli-table-header">
+          <tr class="border-b-2 border-forest text-forest [&>th]:py-1 [&>th]:px-2">
+            <th class="{{ th }} text-left pl-0!">Description</th>
+            <th class="{{ th }} text-right w-16 a6-portrait:cell-dropped">Hours</th>
+            <th class="{{ th }} text-right w-16 a6-portrait:cell-dropped">Rate</th>
+            <th class="{{ th }} text-right w-24 pr-0!">Amount</th>
           </tr>
         </thead>
         <tbody>
-          @for (item of payslip.earnings) {
-            <tr class="border-b border-slate-100">
-              <td class="py-0.5 pr-2">{{ item.description }}</td>
-              <td class="py-0.5 px-2 text-right text-slate-400 font-mono">
+          @for (item of payslip.earnings; track $index) {
+            <tr class="border-b border-slate-100 [&>td]:py-0.5 [&>td]:px-2">
+              <td class="pl-0!">
+                {{ item.description }}
+                @if (item.hours) {
+                  <div class="hidden a6-portrait:block text-slate-400 font-mono">
+                    {{ formatNumber(item.hours, 1) }} h &times; {{ formatMoney(item.rate, currency) }}
+                  </div>
+                }
+              </td>
+              <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
                 {{ item.hours ? formatNumber(item.hours, 1) : '' }}
               </td>
-              <td class="py-0.5 px-2 text-right text-slate-400 font-mono">
-                {{ item.rate ? formatMoney(item.rate, 'USD') : '' }}
+              <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
+                {{ item.rate ? formatMoney(item.rate, currency) : '' }}
               </td>
-              <td class="py-0.5 pl-2 text-right font-semibold text-forest">
-                {{ formatMoney(item.amount, 'USD') }}
-              </td>
+              <td class="text-right font-semibold text-forest pr-0!">{{ formatMoney(item.amount, currency) }}</td>
             </tr>
           }
-        </tbody>
-        <tfoot>
-          <tr class="border-t-2 border-forest">
-            <td
-              colspan="3"
-              class="py-1.5 pr-2 text-right font-display font-bold text-forest text-[11px] a5-portrait:text-[9px]"
-            >
-              Gross Pay
-            </td>
-            <td class="py-1 pl-2 text-right font-display font-bold text-forest text-[11px] a5-portrait:text-[9px]">
-              {{ formatMoney(payslip.grossPay, 'USD') }}
-            </td>
+          <tr class="border-t-2 border-forest font-display font-bold text-forest text-[length:--spacing(2.75)]">
+            <td colspan="3" class="py-1.5 pr-2 text-right">Gross pay</td>
+            <td class="py-1.5 text-right">{{ formatMoney(grossPay, currency) }}</td>
           </tr>
-        </tfoot>
+        </tbody>
       </table>
-    </div>
+    </section>
 
-    <!-- ── Deductions & contributions table ── -->
-    <div>
-      <div
-        class="flex items-center gap-1.5 mb-1 text-[9px] uppercase tracking-[2px] text-forest font-display font-bold"
-      >
-        <poli-icon name="receipt_long" class="w-3.5 h-3.5 text-emerald" />
-        Deductions & Employer Contributions
+    <!-- Deductions and employer contributions -->
+    <section>
+      <div class="poli-title {{ label }} text-forest font-display font-bold mb-1">
+        <poli-icon name="receipt_long" class="size-3.5 text-emerald" />
+        Deductions &amp; Employer Contributions
       </div>
-      <table class="w-full border-collapse text-[10px] a5-portrait:text-[8px]">
+      <table class="w-full border-collapse text-[length:--spacing(2.5)]">
         <thead class="poli-table-header">
-          <tr class="border-b-2 border-forest">
-            <th
-              class="py-1 pr-2 text-left font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-forest"
-            >
-              Description
-            </th>
-            <th
-              class="py-1 px-1 text-right font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-forest w-20"
-            >
-              Base
-            </th>
-            <th
-              class="py-1 px-1 text-center font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-emerald w-14"
-            >
-              EE %
-            </th>
-            <th
-              class="py-1 px-1 text-right font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-emerald w-20"
-            >
-              Employee
-            </th>
-            <th
-              class="py-1 px-1 text-center font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-slate-400 w-14"
-            >
-              ER %
-            </th>
-            <th
-              class="py-1 pl-1 text-right font-display font-semibold text-[9px] a5-portrait:text-[7px] uppercase tracking-wider text-slate-400 w-20"
-            >
-              Employer
-            </th>
+          <tr class="border-b-2 border-forest [&>th]:py-1 [&>th]:px-1">
+            <th class="{{ th }} text-forest text-left pl-0!">Description</th>
+            <th class="{{ th }} text-forest text-right w-20 a6-portrait:cell-dropped">Base</th>
+            <th class="{{ th }} text-emerald text-center w-14 a6-portrait:cell-dropped">EE %</th>
+            <th class="{{ th }} text-emerald text-right w-20">Employee</th>
+            <th class="{{ th }} text-slate-400 text-center w-14 a6-portrait:cell-dropped">ER %</th>
+            <th class="{{ th }} text-slate-400 text-right w-20 pr-0!">Employer</th>
           </tr>
         </thead>
         <tbody>
-          @for (group of payslip.deductions) {
-            <!-- Category header -->
-            <tr class="bg-mint">
-              <td
-                colspan="6"
-                class="py-0.5 px-2 font-display font-semibold text-forest text-[10px] a5-portrait:text-[8px]"
-              >
-                <div class="flex items-center gap-1">
-                  <poli-icon name="{{ group.icon }}" class="w-3 h-3 text-emerald" />
-                  {{ group.category }}
-                </div>
-              </td>
-            </tr>
-            @for (item of group.items) {
-              <tr class="border-b border-slate-100 {{ $even ? 'bg-slate-50/50' : '' }}">
-                <td class="py-0.5 pr-2 pl-4">{{ item.description }}</td>
-                <td class="py-0.5 px-1 text-right text-slate-400 font-mono">
-                  {{ item.base ? formatMoney(item.base, 'USD') : '' }}
-                </td>
-                <td class="py-0.5 px-1 text-center text-slate-400 font-mono">
-                  {{ item.employeeRate ? formatPercent(item.employeeRate) : '' }}
-                </td>
-                <td class="py-0.5 px-1 text-right font-medium">
-                  @if (item.employeeAmount) {
-                    <span class="text-red-600">−{{ formatMoney(item.employeeAmount, 'USD') }}</span>
-                  } @else {
-                    <span class="text-slate-300">—</span>
-                  }
-                </td>
-                <td class="py-0.5 px-1 text-center text-slate-400 font-mono">
-                  {{ item.employerRate ? formatPercent(item.employerRate) : '' }}
-                </td>
-                <td class="py-0.5 pl-1 text-right font-medium text-slate-400">
-                  @if (item.employerAmount) {
-                    {{ formatMoney(item.employerAmount, 'USD') }}
-                  } @else {
-                    <span class="text-slate-300">—</span>
-                  }
+          @for (item of payslip.deductions; track $index) {
+            @if ($index === 0 || item.category !== payslip.deductions[$index - 1].category) {
+              <tr class="poli-title bg-mint">
+                <td colspan="6" class="py-0.5 px-2 font-display font-semibold text-forest">
+                  <div class="flex items-center gap-1">
+                    <poli-icon name="{{ payslip.deductionCategories[item.category] }}" class="size-3 text-emerald" />
+                    {{ item.category }}
+                  </div>
                 </td>
               </tr>
             }
+            <tr class="border-b border-slate-100 [&>td]:py-0.5 [&>td]:px-1">
+              <td class="pl-4!">{{ item.description }}</td>
+              <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
+                {{ item.base ? formatMoney(item.base, currency) : '' }}
+              </td>
+              <td class="text-center text-slate-400 font-mono a6-portrait:cell-dropped">
+                {{ item.employeeRate ? formatPercent(item.employeeRate, 2) : '' }}
+              </td>
+              <td class="text-right font-medium whitespace-nowrap">
+                @if (item.employeeAmount) {
+                  <span class="text-red-600">&minus;{{ formatMoney(item.employeeAmount, currency) }}</span>
+                } @else {
+                  <span class="text-slate-300">&middot;</span>
+                }
+              </td>
+              <td class="text-center text-slate-400 font-mono a6-portrait:cell-dropped">
+                {{ item.employerRate ? formatPercent(item.employerRate, 2) : '' }}
+              </td>
+              <td class="text-right font-medium text-slate-400 whitespace-nowrap pr-0!">
+                @if (item.employerAmount) {
+                  {{ formatMoney(item.employerAmount, currency) }}
+                } @else {
+                  <span class="text-slate-300">&middot;</span>
+                }
+              </td>
+            </tr>
           }
-        </tbody>
-        <tfoot>
-          <tr class="border-t-2 border-forest">
-            <td
-              colspan="3"
-              class="py-1 pr-1 text-right font-display font-bold text-forest text-[11px] a5-portrait:text-[9px]"
-            >
-              Totals
-            </td>
-            <td class="py-1 px-1 text-right font-display font-bold text-red-600 text-[11px] a5-portrait:text-[9px]">
-              −{{ formatMoney(payslip.totalEmployeeDeductions, 'USD') }}
-            </td>
-            <td class="py-1 px-1"></td>
-            <td class="py-1 pl-1 text-right font-display font-bold text-slate-500 text-[11px] a5-portrait:text-[9px]">
-              {{ formatMoney(payslip.totalEmployerContributions, 'USD') }}
-            </td>
+          <tr class="border-t-2 border-forest font-display font-bold text-[length:--spacing(2.75)] [&>td]:py-1 [&>td]:px-1">
+            <td colspan="3" class="text-right text-forest">Totals</td>
+            <td class="text-right text-red-600 whitespace-nowrap">&minus;{{ formatMoney(employeeTotal, currency) }}</td>
+            <td></td>
+            <td class="text-right text-slate-500 whitespace-nowrap pr-0!">{{ formatMoney(employerTotal, currency) }}</td>
           </tr>
-        </tfoot>
+        </tbody>
       </table>
-    </div>
+    </section>
 
-    <!-- ── Net Pay highlight ── -->
-    <div class="poli-avoid-break bg-forest rounded-xl p-3 a5-portrait:p-2.5 flex items-center justify-between">
+    <!-- Net pay -->
+    <div class="poli-avoid-break bg-forest rounded-xl p-3 flex items-center justify-between gap-4">
       <div>
-        <div class="text-[9px] uppercase tracking-[2px] text-emerald font-semibold mb-0.5">Net Pay</div>
-        <div class="font-display text-xl a5-portrait:text-base font-extrabold text-white">
-          {{ formatMoney(payslip.netPay, 'USD') }}
-        </div>
-        <p class="text-[9px] text-white/50 mt-1 flex items-center gap-1">
-          <poli-icon name="account_balance_wallet" class="w-3 h-3" />
+        <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.22em] text-emerald font-semibold mb-0.5">Net pay</div>
+        <div class="font-display text-[length:--spacing(5)] font-extrabold text-white">{{ formatMoney(netPay, currency) }}</div>
+        <p class="text-[length:--spacing(2.25)] text-white/50 mt-1 flex items-center gap-1">
+          <poli-icon name="account_balance_wallet" class="size-3" />
           {{ payslip.paymentMethod }}
         </p>
       </div>
-      <div class="text-right space-y-0.5">
-        <div class="text-[9px] text-white/50">Gross</div>
-        <div class="font-display font-bold text-white text-sm">
-          {{ formatMoney(payslip.grossPay, 'USD') }}
-        </div>
-        <div class="text-[9px] text-white/50 mt-1">Deductions</div>
-        <div class="font-display font-bold text-red-400 text-sm">
-          −{{ formatMoney(payslip.totalEmployeeDeductions, 'USD') }}
+      <div class="text-right space-y-0.5 text-[length:--spacing(2.25)] text-white/50">
+        <div>Gross</div>
+        <div class="font-display font-bold text-white text-[length:--spacing(3.5)]">{{ formatMoney(grossPay, currency) }}</div>
+        <div class="mt-1">Deductions</div>
+        <div class="font-display font-bold text-red-400 text-[length:--spacing(3.5)]">
+          &minus;{{ formatMoney(employeeTotal, currency) }}
         </div>
       </div>
     </div>
 
-    <!-- ── Year-to-Date cumulative ── -->
-    <div class="poli-avoid-break">
-      <div
-        class="flex items-center gap-1.5 mb-1 text-[9px] uppercase tracking-[2px] text-forest font-display font-bold"
-      >
-        <poli-icon name="calendar_month" class="w-3.5 h-3.5 text-emerald" />
+    <!-- Year to date -->
+    <section class="poli-avoid-break">
+      <div class="{{ label }} text-forest font-display font-bold mb-1">
+        <poli-icon name="calendar_month" class="size-3.5 text-emerald" />
         Year-to-Date Summary
       </div>
-      <div class="grid grid-cols-7 gap-px bg-slate-200 rounded-lg overflow-hidden text-[9px] a5-portrait:text-[8px]">
-        <div class="bg-white p-2 text-center">
-          <p class="text-slate-400 mb-0.5">Gross</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.grossPay, 'USD') }}
-          </p>
-        </div>
-        <div class="bg-white p-2 text-center">
-          <p class="text-slate-400 mb-0.5">Federal Tax</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.federalTax, 'USD') }}
-          </p>
-        </div>
-        <div class="bg-white p-2 text-center">
-          <p class="text-slate-400 mb-0.5">State Tax</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.stateTax, 'USD') }}
-          </p>
-        </div>
-        <div class="bg-white p-2 text-center">
-          <p class="text-slate-400 mb-0.5">Soc. Sec.</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.socialSecurity, 'USD') }}
-          </p>
-        </div>
-        <div class="bg-white p-2 text-center">
-          <p class="text-slate-400 mb-0.5">Medicare</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.medicare, 'USD') }}
-          </p>
-        </div>
-        <div class="bg-white p-2 text-center">
-          <p class="text-slate-400 mb-0.5">401(k)</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.retirement, 'USD') }}
-          </p>
-        </div>
-        <div class="bg-mint p-2 text-center">
-          <p class="text-emerald mb-0.5 font-semibold">Net Pay</p>
-          <p class="font-display font-bold text-forest">
-            {{ formatMoney(payslip.ytd.netPay, 'USD') }}
-          </p>
+      @let ytd = [
+        ['Gross', payslip.ytd.grossPay], ['Federal tax', payslip.ytd.federalTax], ['State tax', payslip.ytd.stateTax],
+        ['Social Security', payslip.ytd.socialSecurity], ['Medicare', payslip.ytd.medicare], ['401(k)', payslip.ytd.retirement]
+      ];
+      <div
+        class="grid grid-cols-7 gap-px bg-slate-200 rounded-lg overflow-hidden text-[length:--spacing(2.25)] a5-portrait:grid-cols-4 a6:grid-cols-4 a6-portrait:grid-cols-2"
+      >
+        @for (tile of ytd; track tile[0]) {
+          <div class="bg-white p-2 text-center">
+            <p class="text-slate-400 mb-0.5">{{ tile[0] }}</p>
+            <p class="font-display font-bold text-forest">{{ formatMoney(tile[1], currency) }}</p>
+          </div>
+        }
+        <div class="bg-mint p-2 text-center a5-portrait:col-span-2 a6:col-span-2">
+          <p class="text-emerald mb-0.5 font-semibold">Net pay</p>
+          <p class="font-display font-bold text-forest">{{ formatMoney(payslip.ytd.netPay, currency) }}</p>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 </div>
