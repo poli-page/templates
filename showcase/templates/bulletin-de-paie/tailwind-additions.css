@@ -2,9 +2,8 @@
 	--font-sans: 'DM Sans', sans-serif;
 	--font-display: 'Sora', sans-serif;
 
-	--color-ledger: #1f2a44;
-	--color-ledger-accent: #2f5d9e;
-	--color-ledger-soft: #eef3f9;
+	--color-ledger: #16226b;
+	--color-ledger-soft: #d6e2f7;
 }
 
 @utility cell-dropped {
