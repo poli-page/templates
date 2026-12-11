@@ -17,13 +17,13 @@
   Locale: amounts and dates follow the document locale. Under any locale but
   en-US, a watermark says so.
 -->
-@let currency = payslip.currency;
-@let grossPay = sum(payslip.earnings, 'amount');
-@let employeeTotal = sum(payslip.deductions, 'employeeAmount');
-@let employerTotal = sum(payslip.deductions, 'employerAmount');
-@let netPay = grossPay - employeeTotal;
-@let label = 'text-[length:--spacing(2)] uppercase tracking-[0.22em] font-semibold flex items-center gap-1';
-@let th = 'font-display font-semibold text-[length:--spacing(2.25)] uppercase tracking-wider';
+@let _currency = payslip.currency;
+@let _grossPay = sum(payslip.earnings, 'amount');
+@let _employeeTotal = sum(payslip.deductions, 'employeeAmount');
+@let _employerTotal = sum(payslip.deductions, 'employerAmount');
+@let _netPay = _grossPay - _employeeTotal;
+@let _label = 'text-[length:--spacing(2)] uppercase tracking-[0.22em] font-semibold flex items-center gap-1';
+@let _th = 'font-display font-semibold text-[length:--spacing(2.25)] uppercase tracking-wider';
 
 <div
   class="flex flex-col font-sans text-slate-700 text-[length:--spacing(2.75)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
@@ -84,13 +84,13 @@
     <div
       class="poli-avoid-break grid grid-cols-[1fr_1fr_auto] gap-3 a5-portrait:grid-cols-2 a6-portrait:grid-cols-1 a6:gap-2"
     >
-      @let cards = [
+      @let _cards = [
         { title: 'Employee', icon: 'person', heading: employee.name, rows: [['ID', employee.id], ['SSN', employee.ssn], ['Start date', formatDate(employee.startDate, 'medium')]] },
         { title: 'Position', icon: 'work', heading: employee.position, rows: [['Department', employee.department], ['Level', employee.level], ['Contract', employee.contractType]] }
       ];
-      @for (card of cards; track card.title) {
+      @for (card of _cards; track card.title) {
         <div class="border border-slate-200 rounded-lg p-2.5">
-          <div class="{{ label }} text-emerald mb-1">
+          <div class="{{ _label }} text-emerald mb-1">
             <poli-icon name="{{ card.icon }}" class="size-3" />
             {{ card.title }}
           </div>
@@ -104,7 +104,7 @@
         </div>
       }
       <div class="w-40 border border-slate-200 rounded-lg p-2.5 a5-portrait:w-auto a5-portrait:col-span-2 a6-portrait:w-auto">
-        <div class="{{ label }} text-emerald mb-1.5">
+        <div class="{{ _label }} text-emerald mb-1.5">
           <poli-icon name="schedule" class="size-3" />
           Time &amp; Leave
         </div>
@@ -125,17 +125,17 @@
 
     <!-- Earnings -->
     <section>
-      <div class="poli-title {{ label }} text-forest font-display font-bold mb-1">
+      <div class="poli-title {{ _label }} text-forest font-display font-bold mb-1">
         <poli-icon name="trending_up" class="size-3.5 text-emerald" />
         Earnings
       </div>
       <table class="w-full border-collapse text-[length:--spacing(2.5)]">
         <thead class="poli-table-header">
           <tr class="border-b-2 border-forest text-forest [&>th]:py-1 [&>th]:px-2">
-            <th class="{{ th }} text-left pl-0!">Description</th>
-            <th class="{{ th }} text-right w-16 a6-portrait:cell-dropped">Hours</th>
-            <th class="{{ th }} text-right w-16 a6-portrait:cell-dropped">Rate</th>
-            <th class="{{ th }} text-right w-24 pr-0!">Amount</th>
+            <th class="{{ _th }} text-left pl-0!">Description</th>
+            <th class="{{ _th }} text-right w-16 a6-portrait:cell-dropped">Hours</th>
+            <th class="{{ _th }} text-right w-16 a6-portrait:cell-dropped">Rate</th>
+            <th class="{{ _th }} text-right w-24 pr-0!">Amount</th>
           </tr>
         </thead>
         <tbody>
@@ -145,7 +145,7 @@
                 {{ item.description }}
                 @if (item.hours) {
                   <div class="hidden a6-portrait:block text-slate-400 font-mono">
-                    {{ formatNumber(item.hours, 1) }} h &times; {{ formatMoney(item.rate, currency) }}
+                    {{ formatNumber(item.hours, 1) }} h &times; {{ formatMoney(item.rate, _currency) }}
                   </div>
                 }
               </td>
@@ -153,14 +153,14 @@
                 {{ item.hours ? formatNumber(item.hours, 1) : '' }}
               </td>
               <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
-                {{ item.rate ? formatMoney(item.rate, currency) : '' }}
+                {{ item.rate ? formatMoney(item.rate, _currency) : '' }}
               </td>
-              <td class="text-right font-semibold text-forest pr-0!">{{ formatMoney(item.amount, currency) }}</td>
+              <td class="text-right font-semibold text-forest pr-0!">{{ formatMoney(item.amount, _currency) }}</td>
             </tr>
           }
           <tr class="border-t-2 border-forest font-display font-bold text-forest text-[length:--spacing(2.75)]">
             <td colspan="3" class="py-1.5 pr-2 text-right">Gross pay</td>
-            <td class="py-1.5 text-right">{{ formatMoney(grossPay, currency) }}</td>
+            <td class="py-1.5 text-right">{{ formatMoney(_grossPay, _currency) }}</td>
           </tr>
         </tbody>
       </table>
@@ -168,19 +168,19 @@
 
     <!-- Deductions and employer contributions -->
     <section>
-      <div class="poli-title {{ label }} text-forest font-display font-bold mb-1">
+      <div class="poli-title {{ _label }} text-forest font-display font-bold mb-1">
         <poli-icon name="receipt_long" class="size-3.5 text-emerald" />
         Deductions &amp; Employer Contributions
       </div>
       <table class="w-full border-collapse text-[length:--spacing(2.5)]">
         <thead class="poli-table-header">
           <tr class="border-b-2 border-forest [&>th]:py-1 [&>th]:px-1">
-            <th class="{{ th }} text-forest text-left pl-0!">Description</th>
-            <th class="{{ th }} text-forest text-right w-20 a6-portrait:cell-dropped">Base</th>
-            <th class="{{ th }} text-emerald text-center w-14 a6-portrait:cell-dropped">EE %</th>
-            <th class="{{ th }} text-emerald text-right w-20">Employee</th>
-            <th class="{{ th }} text-slate-400 text-center w-14 a6-portrait:cell-dropped">ER %</th>
-            <th class="{{ th }} text-slate-400 text-right w-20 pr-0!">Employer</th>
+            <th class="{{ _th }} text-forest text-left pl-0!">Description</th>
+            <th class="{{ _th }} text-forest text-right w-20 a6-portrait:cell-dropped">Base</th>
+            <th class="{{ _th }} text-emerald text-center w-14 a6-portrait:cell-dropped">EE %</th>
+            <th class="{{ _th }} text-emerald text-right w-20">Employee</th>
+            <th class="{{ _th }} text-slate-400 text-center w-14 a6-portrait:cell-dropped">ER %</th>
+            <th class="{{ _th }} text-slate-400 text-right w-20 pr-0!">Employer</th>
           </tr>
         </thead>
         <tbody>
@@ -198,14 +198,14 @@
             <tr class="border-b border-slate-100 [&>td]:py-0.5 [&>td]:px-1">
               <td class="pl-4!">{{ item.description }}</td>
               <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
-                {{ item.base ? formatMoney(item.base, currency) : '' }}
+                {{ item.base ? formatMoney(item.base, _currency) : '' }}
               </td>
               <td class="text-center text-slate-400 font-mono a6-portrait:cell-dropped">
                 {{ item.employeeRate ? formatPercent(item.employeeRate, 2) : '' }}
               </td>
               <td class="text-right font-medium whitespace-nowrap">
                 @if (item.employeeAmount) {
-                  <span class="text-red-600">&minus;{{ formatMoney(item.employeeAmount, currency) }}</span>
+                  <span class="text-red-600">&minus;{{ formatMoney(item.employeeAmount, _currency) }}</span>
                 } @else {
                   <span class="text-slate-300">&middot;</span>
                 }
@@ -215,7 +215,7 @@
               </td>
               <td class="text-right font-medium text-slate-400 whitespace-nowrap pr-0!">
                 @if (item.employerAmount) {
-                  {{ formatMoney(item.employerAmount, currency) }}
+                  {{ formatMoney(item.employerAmount, _currency) }}
                 } @else {
                   <span class="text-slate-300">&middot;</span>
                 }
@@ -224,9 +224,9 @@
           }
           <tr class="border-t-2 border-forest font-display font-bold text-[length:--spacing(2.75)] [&>td]:py-1 [&>td]:px-1">
             <td colspan="3" class="text-right text-forest">Totals</td>
-            <td class="text-right text-red-600 whitespace-nowrap">&minus;{{ formatMoney(employeeTotal, currency) }}</td>
+            <td class="text-right text-red-600 whitespace-nowrap">&minus;{{ formatMoney(_employeeTotal, _currency) }}</td>
             <td></td>
-            <td class="text-right text-slate-500 whitespace-nowrap pr-0!">{{ formatMoney(employerTotal, currency) }}</td>
+            <td class="text-right text-slate-500 whitespace-nowrap pr-0!">{{ formatMoney(_employerTotal, _currency) }}</td>
           </tr>
         </tbody>
       </table>
@@ -236,7 +236,7 @@
     <div class="poli-avoid-break bg-forest rounded-xl p-3 flex items-center justify-between gap-4">
       <div>
         <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.22em] text-emerald font-semibold mb-0.5">Net pay</div>
-        <div class="font-display text-[length:--spacing(5)] font-extrabold text-white">{{ formatMoney(netPay, currency) }}</div>
+        <div class="font-display text-[length:--spacing(5)] font-extrabold text-white">{{ formatMoney(_netPay, _currency) }}</div>
         <p class="text-[length:--spacing(2.25)] text-white/50 mt-1 flex items-center gap-1">
           <poli-icon name="account_balance_wallet" class="size-3" />
           {{ payslip.paymentMethod }}
@@ -244,36 +244,36 @@
       </div>
       <div class="text-right space-y-0.5 text-[length:--spacing(2.25)] text-white/50">
         <div>Gross</div>
-        <div class="font-display font-bold text-white text-[length:--spacing(3.5)]">{{ formatMoney(grossPay, currency) }}</div>
+        <div class="font-display font-bold text-white text-[length:--spacing(3.5)]">{{ formatMoney(_grossPay, _currency) }}</div>
         <div class="mt-1">Deductions</div>
         <div class="font-display font-bold text-red-400 text-[length:--spacing(3.5)]">
-          &minus;{{ formatMoney(employeeTotal, currency) }}
+          &minus;{{ formatMoney(_employeeTotal, _currency) }}
         </div>
       </div>
     </div>
 
     <!-- Year to date -->
     <section class="poli-avoid-break">
-      <div class="{{ label }} text-forest font-display font-bold mb-1">
+      <div class="{{ _label }} text-forest font-display font-bold mb-1">
         <poli-icon name="calendar_month" class="size-3.5 text-emerald" />
         Year-to-Date Summary
       </div>
-      @let ytd = [
+      @let _ytd = [
         ['Gross', payslip.ytd.grossPay], ['Federal tax', payslip.ytd.federalTax], ['State tax', payslip.ytd.stateTax],
         ['Social Security', payslip.ytd.socialSecurity], ['Medicare', payslip.ytd.medicare], ['401(k)', payslip.ytd.retirement]
       ];
       <div
         class="grid grid-cols-7 gap-px bg-slate-200 rounded-lg overflow-hidden text-[length:--spacing(2.25)] a5-portrait:grid-cols-4 a6:grid-cols-4 a6-portrait:grid-cols-2"
       >
-        @for (tile of ytd; track tile[0]) {
+        @for (tile of _ytd; track tile[0]) {
           <div class="bg-white p-2 text-center">
             <p class="text-slate-400 mb-0.5">{{ tile[0] }}</p>
-            <p class="font-display font-bold text-forest">{{ formatMoney(tile[1], currency) }}</p>
+            <p class="font-display font-bold text-forest">{{ formatMoney(tile[1], _currency) }}</p>
           </div>
         }
         <div class="bg-mint p-2 text-center a5-portrait:col-span-2 a6:col-span-2">
           <p class="text-emerald mb-0.5 font-semibold">Net pay</p>
-          <p class="font-display font-bold text-forest">{{ formatMoney(payslip.ytd.netPay, currency) }}</p>
+          <p class="font-display font-bold text-forest">{{ formatMoney(payslip.ytd.netPay, _currency) }}</p>
         </div>
       </div>
     </section>

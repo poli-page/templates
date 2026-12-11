@@ -4,12 +4,12 @@
 	through --poli-scale (see tailwind.css), and landscape pages put the
 	welcome text and the "keep exploring" block side by side.
 -->
-@let lessons = [
+@let _lessons = [
 	{ name: '01-layout-essentials', topic: 'headers, footers, page conditionals' },
 	{ name: '02-data-and-content', topic: 'data, loops, tables, formatting' },
 	{ name: '03-multi-format-and-flow', topic: 'formats, page breaks, orientation' },
 ];
-@let features = [
+@let _features = [
 	{ icon: 'sdk', title: 'SDK', detail: 'Node · Go · PHP · Python' },
 	{ icon: 'palette', title: 'THEMED', detail: 'Fonts and brand' },
 	{ icon: 'space_dashboard', title: 'MULTI-FORMAT', detail: '12 page formats' },
@@ -44,7 +44,7 @@
 				</p>
 				<p>Three tutorials ship with this page in your getting-started project:</p>
 				<ol class="mx-auto flex flex-col gap-1 text-left">
-					@for (lesson of lessons; track lesson.name) {
+					@for (lesson of _lessons; track lesson.name) {
 						<li>
 							<span class="font-bold text-primary">{{ lesson.name }}</span>
 							<span class="text-muted">· {{ lesson.topic }}</span>
@@ -59,7 +59,7 @@
 				<poli-qr value="https://docs.poli.page/" class="size-24 text-primary" />
 				<p class="text-sm italic text-muted">Scan to open docs.poli.page on your phone.</p>
 				<div class="grid w-full grid-cols-3 gap-4">
-					@for (feature of features; track feature.title) {
+					@for (feature of _features; track feature.title) {
 						<div class="flex flex-col items-center gap-1">
 							<poli-icon name="{{ feature.icon }}" class="size-8 p-1 rounded-full border-2 border-primary text-primary" />
 							<span class="text-sm font-bold">{{ feature.title }}</span>

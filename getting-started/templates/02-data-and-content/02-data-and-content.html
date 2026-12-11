@@ -5,17 +5,17 @@
 	format through --poli-scale (see tailwind.css); on A6 portrait the
 	TEMPLATE and OUTPUT panels stack.
 -->
-@let chip = 'py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary';
-@let h2 = 'poli-title flex items-center gap-3 text-xl font-bold';
-@let pair = 'poli-avoid-break grid grid-cols-2 a6-portrait:grid-cols-1 gap-4';
-@let label = 'pb-1 text-xs tracking-widest';
-@let codeBox = 'p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap';
-@let outputBox = 'p-4 rounded-lg border-2 border-dashed border-primary';
-@let tryBox = 'poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft';
-@let badge = 'py-0.5 px-2 rounded-full text-sm font-semibold';
-@let subtotal = sum(items, 'amount');
-@let tax = subtotal * taxRate;
-@let total = subtotal + tax;
+@let _chip = 'py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary';
+@let _h2 = 'poli-title flex items-center gap-3 text-xl font-bold';
+@let _pair = 'poli-avoid-break grid grid-cols-2 a6-portrait:grid-cols-1 gap-4';
+@let _label = 'pb-1 text-xs tracking-widest';
+@let _codeBox = 'p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap';
+@let _outputBox = 'p-4 rounded-lg border-2 border-dashed border-primary';
+@let _tryBox = 'poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft';
+@let _badge = 'py-0.5 px-2 rounded-full text-sm font-semibold';
+@let _subtotal = sum(items, 'amount');
+@let _tax = _subtotal * taxRate;
+@let _total = _subtotal + _tax;
 <div class="flex flex-col font-inter text-base text-ink px-8 py-6">
 	<header class="poli-header poli-first flex items-center justify-between gap-4 pb-4">
 		<span class="py-1 px-3 rounded-full bg-primary text-sm tracking-widest text-white">LESSON 02 · DATA &amp; CONTENT</span>
@@ -34,7 +34,7 @@
 		</section>
 
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">SCOPE</span> What you'll learn</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">SCOPE</span> What you'll learn</h2>
 			<ul class="grid grid-cols-2 a6-portrait:grid-cols-1 gap-x-6 gap-y-1 pl-5 list-disc">
 				<li>Interpolation with <code poli-raw>{{ }}</code></li>
 				<li>Loops with <code>&#64;for</code></li>
@@ -47,15 +47,15 @@
 
 		<!-- 1. Interpolation -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">1</span> Interpolation</h2>
-			<div class="{{ pair }}">
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">1</span> Interpolation</h2>
+			<div class="{{ _pair }}">
 				<div>
-					<p class="{{ label }} text-muted">TEMPLATE</p>
-					<pre class="{{ codeBox }}"><code poli-raw>{{ customer.name }}</code></pre>
+					<p class="{{ _label }} text-muted">TEMPLATE</p>
+					<pre class="{{ _codeBox }}"><code poli-raw>{{ customer.name }}</code></pre>
 				</div>
 				<div>
-					<p class="{{ label }} text-primary">OUTPUT</p>
-					<div class="{{ outputBox }} font-bold">{{ customer.name }}</div>
+					<p class="{{ _label }} text-primary">OUTPUT</p>
+					<div class="{{ _outputBox }} font-bold">{{ customer.name }}</div>
 				</div>
 			</div>
 			<p class="text-muted">An expression reads the data, does arithmetic, compares values and calls helpers. Text is escaped: data can never inject HTML.</p>
@@ -63,17 +63,17 @@
 
 		<!-- 2. Loops -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">2</span> Loops with &#64;for</h2>
-			<div class="{{ pair }}">
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">2</span> Loops with &#64;for</h2>
+			<div class="{{ _pair }}">
 				<div>
-					<p class="{{ label }} text-muted">TEMPLATE</p>
-					<pre class="{{ codeBox }}"><code poli-raw>@for (item of items.slice(0, 3)) {
+					<p class="{{ _label }} text-muted">TEMPLATE</p>
+					<pre class="{{ _codeBox }}"><code poli-raw>@for (item of items.slice(0, 3)) {
   &lt;li&gt;{{ item.description }}&lt;/li&gt;
 }</code></pre>
 				</div>
 				<div>
-					<p class="{{ label }} text-primary">OUTPUT</p>
-					<ul class="{{ outputBox }} pl-8 list-disc">
+					<p class="{{ _label }} text-primary">OUTPUT</p>
+					<ul class="{{ _outputBox }} pl-8 list-disc">
 						@for (item of items.slice(0, 3); track item.description) {
 							<li>{{ item.description }}</li>
 						}
@@ -85,11 +85,11 @@
 
 		<!-- 3. Conditions -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">3</span> Conditions with &#64;if</h2>
-			<div class="{{ pair }}">
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">3</span> Conditions with &#64;if</h2>
+			<div class="{{ _pair }}">
 				<div>
-					<p class="{{ label }} text-muted">TEMPLATE</p>
-					<pre class="{{ codeBox }}"><code poli-raw>@for (item of items) {
+					<p class="{{ _label }} text-muted">TEMPLATE</p>
+					<pre class="{{ _codeBox }}"><code poli-raw>@for (item of items) {
   @if (item.discount > 0) {
     {{ item.description }}
     -{{ formatPercent(item.discount) }}
@@ -97,17 +97,17 @@
 }</code></pre>
 				</div>
 				<div>
-					<p class="{{ label }} text-primary">OUTPUT</p>
-					<div class="{{ outputBox }} flex flex-col gap-2">
+					<p class="{{ _label }} text-primary">OUTPUT</p>
+					<div class="{{ _outputBox }} flex flex-col gap-2">
 						@for (item of items; track item.description) {
 							@if (item.discount > 0) {
-								<span>{{ item.description }} <span class="{{ badge }} bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span></span>
+								<span>{{ item.description }} <span class="{{ _badge }} bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span></span>
 							}
 						}
 					</div>
 				</div>
 			</div>
-			<div class="{{ tryBox }}">
+			<div class="{{ _tryBox }}">
 				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
 				<p>In the data file, set <code>"discount": 0.15</code> on another item: it joins the list, and gets its badge in the table further down.</p>
 			</div>
@@ -115,11 +115,11 @@
 
 		<!-- 4. Several branches -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">4</span> Several branches</h2>
-			<div class="{{ pair }}">
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">4</span> Several branches</h2>
+			<div class="{{ _pair }}">
 				<div>
-					<p class="{{ label }} text-muted">TEMPLATE</p>
-					<pre class="{{ codeBox }}"><code poli-raw>@if (status === 'paid') {
+					<p class="{{ _label }} text-muted">TEMPLATE</p>
+					<pre class="{{ _codeBox }}"><code poli-raw>@if (status === 'paid') {
   &lt;span&gt;Paid&lt;/span&gt;
 } @else if (status === 'pending') {
   &lt;span&gt;Pending&lt;/span&gt;
@@ -128,14 +128,14 @@
 }</code></pre>
 				</div>
 				<div>
-					<p class="{{ label }} text-primary">OUTPUT</p>
-					<div class="{{ outputBox }}">
+					<p class="{{ _label }} text-primary">OUTPUT</p>
+					<div class="{{ _outputBox }}">
 						@if (status === 'paid') {
-							<span class="{{ badge }} bg-success-soft text-success">Paid</span>
+							<span class="{{ _badge }} bg-success-soft text-success">Paid</span>
 						} @else if (status === 'pending') {
-							<span class="{{ badge }} bg-warning-soft text-warning">Pending</span>
+							<span class="{{ _badge }} bg-warning-soft text-warning">Pending</span>
 						} @else {
-							<span class="{{ badge }} bg-error-soft text-error">Overdue</span>
+							<span class="{{ _badge }} bg-error-soft text-error">Overdue</span>
 						}
 					</div>
 				</div>
@@ -145,29 +145,29 @@
 
 		<!-- 5. Local variables -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">5</span> Local variables with &#64;let</h2>
-			<div class="{{ pair }}">
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">5</span> Local variables with &#64;let</h2>
+			<div class="{{ _pair }}">
 				<div>
-					<p class="{{ label }} text-muted">TEMPLATE</p>
-					<pre class="{{ codeBox }}"><code poli-raw>@let subtotal = sum(items, 'amount');
-@let tax = subtotal * taxRate;
-@let total = subtotal + tax;</code></pre>
+					<p class="{{ _label }} text-muted">TEMPLATE</p>
+					<pre class="{{ _codeBox }}"><code poli-raw>@let _subtotal = sum(items, 'amount');
+@let _tax = _subtotal * taxRate;
+@let _total = _subtotal + _tax;</code></pre>
 				</div>
 				<div>
-					<p class="{{ label }} text-primary">OUTPUT</p>
-					<div class="{{ outputBox }} grid grid-cols-[auto_1fr] gap-x-4">
-						<span class="text-muted">subtotal</span><span class="text-right">{{ formatMoney(subtotal, currency) }}</span>
-						<span class="text-muted">tax</span><span class="text-right">{{ formatMoney(tax, currency) }}</span>
-						<span class="text-muted">total</span><span class="text-right font-bold">{{ formatMoney(total, currency) }}</span>
+					<p class="{{ _label }} text-primary">OUTPUT</p>
+					<div class="{{ _outputBox }} grid grid-cols-[auto_1fr] gap-x-4">
+						<span class="text-muted">subtotal</span><span class="text-right">{{ formatMoney(_subtotal, currency) }}</span>
+						<span class="text-muted">tax</span><span class="text-right">{{ formatMoney(_tax, currency) }}</span>
+						<span class="text-muted">total</span><span class="text-right font-bold">{{ formatMoney(_total, currency) }}</span>
 					</div>
 				</div>
 			</div>
-			<p class="text-muted">A <code>&#64;let</code> is visible in the block where it is declared. This template also keeps its repeated class lists in <code>&#64;let</code> variables: look at the top of the file.</p>
+			<p class="text-muted">A <code>&#64;let</code> is visible in the block where it is declared. Start its name with <code>_</code>: it then never hides a field of the data, and you can tell at a glance what the template declares and what the data brings. This template also keeps its repeated class lists in <code>&#64;let</code> variables: look at the top of the file.</p>
 		</section>
 
 		<!-- 6. Table -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">6</span> A table over several pages</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">6</span> A table over several pages</h2>
 			<p>When a table runs onto the next page, its header row repeats there: that's what <code>poli-table-header</code> on the <code>&lt;thead&gt;</code> does. Rows are never cut in half.</p>
 			<table class="w-full text-sm">
 				<thead class="poli-table-header bg-surface text-xs tracking-widest">
@@ -184,7 +184,7 @@
 							<td class="py-2 px-3">
 								{{ item.description }}
 								@if (item.discount > 0) {
-									<span class="{{ badge }} bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span>
+									<span class="{{ _badge }} bg-info-soft text-info">-{{ formatPercent(item.discount) }}</span>
 								}
 							</td>
 							<td class="py-2 px-3 text-right">{{ item.qty }}</td>
@@ -195,11 +195,11 @@
 				</tbody>
 			</table>
 			<div class="poli-avoid-break self-end flex flex-col gap-1 w-64 p-4 rounded-lg bg-surface">
-				<div class="flex justify-between"><span>Subtotal</span><span>{{ formatMoney(subtotal, currency) }}</span></div>
-				<div class="flex justify-between"><span>Tax ({{ formatPercent(taxRate) }})</span><span>{{ formatMoney(tax, currency) }}</span></div>
-				<div class="flex justify-between pt-2 mt-1 border-t-2 border-muted text-lg font-bold text-primary"><span>Total</span><span>{{ formatMoney(total, currency) }}</span></div>
+				<div class="flex justify-between"><span>Subtotal</span><span>{{ formatMoney(_subtotal, currency) }}</span></div>
+				<div class="flex justify-between"><span>Tax ({{ formatPercent(taxRate) }})</span><span>{{ formatMoney(_tax, currency) }}</span></div>
+				<div class="flex justify-between pt-2 mt-1 border-t-2 border-muted text-lg font-bold text-primary"><span>Total</span><span>{{ formatMoney(_total, currency) }}</span></div>
 			</div>
-			<div class="{{ tryBox }}">
+			<div class="{{ _tryBox }}">
 				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
 				<p>Copy a few items in the data file: the table grows, runs onto the next page with its header row, and the totals follow.</p>
 			</div>
@@ -207,7 +207,7 @@
 
 		<!-- 7. Formatting helpers -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">7</span> Formatting helpers</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">7</span> Formatting helpers</h2>
 			<p>Money, dates, percentages and numbers follow the document's locale, <code>{{ poli.locale }}</code> here:</p>
 			<table class="poli-avoid-break w-full text-sm">
 				<thead class="bg-surface text-xs tracking-widest">
@@ -235,7 +235,7 @@
 					</tr>
 				</tbody>
 			</table>
-			<div class="{{ tryBox }}">
+			<div class="{{ _tryBox }}">
 				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
 				<p>Set <code>"locale": "fr-FR"</code> at the top of the data file: every amount and date in this lesson switches to French formatting.</p>
 			</div>
@@ -243,9 +243,9 @@
 
 		<!-- 8. Optional blocks -->
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">8</span> Blocks that depend on the data</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">8</span> Blocks that depend on the data</h2>
 			<p>A block wrapped in <code>&#64;if</code> only shows when its data is there:</p>
-			<pre class="poli-avoid-break {{ codeBox }}"><code poli-raw>@if (notes) {
+			<pre class="poli-avoid-break {{ _codeBox }}"><code poli-raw>@if (notes) {
   &lt;div class="..."&gt;{{ notes }}&lt;/div&gt;
 }</code></pre>
 			@if (notes) {

@@ -9,6 +9,7 @@ All official Poli Page templates
 - New `crazy` collection: ten generative and odd templates (sunflower, cardioids, Sierpinski triangle, text vortex, Vasarely op art, car inspection, radial year, flipbook, synesthetic scores, Code City), each laid out for every page format, with five suggestions in `index.json`.
 - Adds the IBM Plex Mono and Stardos Stencil fonts, used by `crazy`.
 - Every fonts folder ships an `OFL.txt`: the SIL Open Font License, with the copyright line of each family.
+- In `showcase`, `getting-started` and `playground`, every variable a template declares with `@let` starts with `_` (`_total`, `_rows`…), so it never hides a field of the data. Lesson 02 of `getting-started` teaches it.
 
 ### 0.11.0
 

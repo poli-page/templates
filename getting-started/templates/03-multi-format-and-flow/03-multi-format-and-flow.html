@@ -4,10 +4,10 @@
 	(poli-landscape) and part 3 back to portrait (poli-portrait). Type and
 	spacing follow the page format through --poli-scale (see tailwind.css).
 -->
-@let chip = 'py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary';
-@let h2 = 'poli-title flex items-center gap-3 text-xl font-bold';
-@let codeBox = 'poli-avoid-break p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap';
-@let tryBox = 'poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft';
+@let _chip = 'py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary';
+@let _h2 = 'poli-title flex items-center gap-3 text-xl font-bold';
+@let _codeBox = 'poli-avoid-break p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap';
+@let _tryBox = 'poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft';
 <div class="flex flex-col font-inter text-base text-ink px-8 py-6">
 	<header class="poli-header poli-first flex items-center justify-between gap-4 pb-4">
 		<span class="py-1 px-3 rounded-full bg-primary text-sm tracking-widest text-white">LESSON 03 · MULTI-FORMAT &amp; FLOW</span>
@@ -38,7 +38,7 @@
 		</div>
 
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">SCOPE</span> What you'll learn</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">SCOPE</span> What you'll learn</h2>
 			<ul class="flex flex-col gap-1 pl-5 list-disc">
 				<li>Format prefixes: <code>a4:</code>, <code>letter:</code>, <code>a5-landscape:</code>…</li>
 				<li>One scale for the whole project, in <code>tailwind.css</code></li>
@@ -48,19 +48,19 @@
 		</section>
 
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">1</span> Format prefixes</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">1</span> Format prefixes</h2>
 			<p>Tailwind's <code>sm:</code>, <code>md:</code> and <code>lg:</code> follow a screen, and a PDF has none. Poli Page prefixes follow the page instead: <code>a4:</code> matches A4 in both orientations, <code>a4-portrait:</code> and <code>a4-landscape:</code> only one.</p>
-			<pre class="{{ codeBox }}"><code>&lt;p class="hidden a6:block"&gt;Printed on A6 only&lt;/p&gt;
+			<pre class="{{ _codeBox }}"><code>&lt;p class="hidden a6:block"&gt;Printed on A6 only&lt;/p&gt;
 &lt;table class="a6-portrait:text-xs"&gt;…&lt;/table&gt;</code></pre>
 			<p>The sentence in the dashed box above is built that way: one <code>&lt;span class="hidden a4:inline"&gt;</code> per format.</p>
 		</section>
 
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">2</span> One scale for the whole project</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">2</span> One scale for the whole project</h2>
 			<p>The templates of this project write plain classes (<code>text-lg</code>, <code>p-4</code>). Their <code>tailwind.css</code> multiplies every size and spacing by a scale set per format, so an A6 page is a smaller A4 page, not a crowded one:</p>
-			<pre class="{{ codeBox }}"><code poli-raw>[data-poli-format^="a3"] { --poli-scale: 1.4; }
+			<pre class="{{ _codeBox }}"><code poli-raw>[data-poli-format^="a3"] { --poli-scale: 1.4; }
 [data-poli-format^="a6"] { --poli-scale: 0.7; }</code></pre>
-			<div class="{{ tryBox }}">
+			<div class="{{ _tryBox }}">
 				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
 				<p>Switch the preview between A3, A4 and A6: the layout keeps its proportions.</p>
 			</div>
@@ -68,9 +68,9 @@
 
 		<!-- Part 2: landscape -->
 		<section class="poli-break poli-landscape flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">3</span> Landscape, then portrait again</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">3</span> Landscape, then portrait again</h2>
 			<p>This part starts with <code>poli-break poli-landscape</code>: a new page, turned to landscape, for a table that needs the width. Part 3 turns back with <code>poli-portrait</code>, in the same document and the same render.</p>
-			<pre class="{{ codeBox }}"><code>&lt;section class="poli-break poli-landscape"&gt;…&lt;/section&gt;
+			<pre class="{{ _codeBox }}"><code>&lt;section class="poli-break poli-landscape"&gt;…&lt;/section&gt;
 &lt;section class="poli-break poli-portrait"&gt;…&lt;/section&gt;</code></pre>
 			<table class="w-full text-sm">
 				<thead class="poli-table-header bg-primary text-xs tracking-widest text-white">
@@ -98,16 +98,16 @@
 
 		<!-- Part 3: portrait again, page breaks, recap -->
 		<section class="poli-break poli-portrait flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">4</span> Page breaks</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">4</span> Page breaks</h2>
 			<p>The engine cuts the content into pages on its own. Three classes steer the cuts:</p>
-			<pre class="{{ codeBox }}"><code>&lt;section class="poli-break"&gt;    always starts a new page
+			<pre class="{{ _codeBox }}"><code>&lt;section class="poli-break"&gt;    always starts a new page
 &lt;div class="poli-avoid-break"&gt;  never cut in two
 &lt;h2 class="poli-title"&gt;         stays with what follows</code></pre>
 			<p class="text-muted">Every heading in these lessons has <code>poli-title</code>, and every code sample and TRY THIS box <code>poli-avoid-break</code>.</p>
 		</section>
 
 		<section class="flex flex-col gap-3">
-			<h2 class="{{ h2 }}"><span class="{{ chip }}">5</span> You've seen the essentials</h2>
+			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">5</span> You've seen the essentials</h2>
 			<div class="poli-avoid-break grid grid-cols-3 a6-portrait:grid-cols-1 gap-3">
 				@for (lesson of [
 					{ number: '01', title: 'Layout essentials', topics: 'Headers, footers, page conditionals, icons, assets.' },

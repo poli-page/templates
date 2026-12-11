@@ -290,24 +290,24 @@
       <div class="absolute left-[381.6pt] top-0 w-[158.4pt] h-[10pt] border-[0.5pt] border-black flex items-center">
         <span class="pl-[4pt] text-[9pt] font-bold">Social security number</span>
       </div>
-      @let ssn = stringToArray(tin.ssn, 9);
+      @let _ssn = stringToArray(tin.ssn, 9);
       <div class="absolute left-[381.6pt] top-[12pt] flex items-center">
         <div class="w9-cells">
-          <div class="w9-cell">{{ ssn[0] }}</div>
-          <div class="w9-cell">{{ ssn[1] }}</div>
-          <div class="w9-cell">{{ ssn[2] }}</div>
+          <div class="w9-cell">{{ _ssn[0] }}</div>
+          <div class="w9-cell">{{ _ssn[1] }}</div>
+          <div class="w9-cell">{{ _ssn[2] }}</div>
         </div>
         <div class="w-[14.4pt] h-[24pt] shrink-0 flex items-center justify-center text-[9pt] font-bold">–</div>
         <div class="w9-cells">
-          <div class="w9-cell">{{ ssn[3] }}</div>
-          <div class="w9-cell">{{ ssn[4] }}</div>
+          <div class="w9-cell">{{ _ssn[3] }}</div>
+          <div class="w9-cell">{{ _ssn[4] }}</div>
         </div>
         <div class="w-[14.4pt] h-[24pt] shrink-0 flex items-center justify-center text-[9pt] font-bold">–</div>
         <div class="w9-cells">
-          <div class="w9-cell">{{ ssn[5] }}</div>
-          <div class="w9-cell">{{ ssn[6] }}</div>
-          <div class="w9-cell">{{ ssn[7] }}</div>
-          <div class="w9-cell">{{ ssn[8] }}</div>
+          <div class="w9-cell">{{ _ssn[5] }}</div>
+          <div class="w9-cell">{{ _ssn[6] }}</div>
+          <div class="w9-cell">{{ _ssn[7] }}</div>
+          <div class="w9-cell">{{ _ssn[8] }}</div>
         </div>
       </div>
 
@@ -317,21 +317,21 @@
       <div class="absolute left-[381.6pt] top-[48pt] w-[144pt] h-[10pt] border-[0.5pt] border-black flex items-center">
         <span class="pl-[4pt] text-[9pt] font-bold">Employer identification number</span>
       </div>
-      @let ein = stringToArray(tin.ein, 9);
+      @let _ein = stringToArray(tin.ein, 9);
       <div class="absolute left-[381.6pt] top-[60pt] flex items-center">
         <div class="w9-cells">
-          <div class="w9-cell">{{ ein[0] }}</div>
-          <div class="w9-cell">{{ ein[1] }}</div>
+          <div class="w9-cell">{{ _ein[0] }}</div>
+          <div class="w9-cell">{{ _ein[1] }}</div>
         </div>
         <div class="w-[14.4pt] h-[24pt] shrink-0 flex items-center justify-center text-[9pt] font-bold">–</div>
         <div class="w9-cells">
-          <div class="w9-cell">{{ ein[2] }}</div>
-          <div class="w9-cell">{{ ein[3] }}</div>
-          <div class="w9-cell">{{ ein[4] }}</div>
-          <div class="w9-cell">{{ ein[5] }}</div>
-          <div class="w9-cell">{{ ein[6] }}</div>
-          <div class="w9-cell">{{ ein[7] }}</div>
-          <div class="w9-cell">{{ ein[8] }}</div>
+          <div class="w9-cell">{{ _ein[2] }}</div>
+          <div class="w9-cell">{{ _ein[3] }}</div>
+          <div class="w9-cell">{{ _ein[4] }}</div>
+          <div class="w9-cell">{{ _ein[5] }}</div>
+          <div class="w9-cell">{{ _ein[6] }}</div>
+          <div class="w9-cell">{{ _ein[7] }}</div>
+          <div class="w9-cell">{{ _ein[8] }}</div>
         </div>
       </div>
     </div>
