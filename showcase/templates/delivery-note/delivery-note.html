@@ -1,354 +1,232 @@
-<div class="flex flex-col font-body text-slate-600">
-  <!-- ── First-page header: dark banner + sky ribbon ── -->
-  <header class="poli-header poli-first relative overflow-hidden">
-    <div
-      class="bg-graphite px-10 a5-portrait:px-6 pt-7 a5-portrait:pt-5 pb-5 a5-portrait:pb-4 relative"
-    >
-      <div class="relative flex items-center justify-between">
-        <div class="flex items-center gap-4 a5-portrait:gap-3">
-          <div
-            class="w-14 h-14 a5-portrait:w-10 a5-portrait:h-10 rounded-xl bg-sky flex items-center justify-center shadow-lg shadow-sky/30"
-          >
-            <img
-              poli-asset="images/pacific-hardware-logo.svg"
-              class="w-8 h-8 a5-portrait:w-6 a5-portrait:h-6 text-white"
-            />
+<!--
+  Delivery note, laid out for every page format and orientation.
+
+  Scale: the Tailwind spacing unit (--spacing) is set per format on the root:
+  0.25rem in A4 and Letter, 0.354rem in A3, 0.22rem in A5 and 0.19rem in A6.
+  Paddings, gaps, icons and font sizes (`text-[length:--spacing(3)]`) follow
+  it.
+
+  Terms and conditions: a dark side column that flows on its own
+  (`poli-aside poli-flow`) where the page is wide enough; on A5 portrait and
+  A6 they move under the signatures, in the main flow.
+
+  A6 portrait drops the SKU and ordered columns (collapsed with
+  `cell-dropped`, see the collection's tailwind.css): the SKU goes under the
+  description, and ordered = shipped + backordered.
+
+  The totals under the table are computed from the lines.
+-->
+@let lineCount = delivery.items.length;
+@let shippedUnits = sum(delivery.items, 'shipped');
+@let backorderUnits = sum(delivery.items, 'backorder');
+
+<div
+  class="flex flex-col font-body text-slate-600 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+>
+  <!-- First-page header: dark banner and sky ribbon -->
+  <header class="poli-header poli-first">
+    <div class="bg-graphite px-10 pt-7 pb-5 a6:px-6 a6:pt-5 a6:pb-4">
+      <div class="flex items-center justify-between gap-6 a6-portrait:flex-col a6-portrait:items-start a6-portrait:gap-3">
+        <div class="flex items-center gap-4">
+          <div class="size-14 shrink-0 rounded-xl bg-sky flex items-center justify-center">
+            <img poli-asset="images/pacific-hardware-logo.svg" class="size-8" />
           </div>
           <div>
-            <h1
-              class="font-display text-xl a5-portrait:text-base font-bold text-white tracking-tight"
-            >
+            <h1 class="font-display text-[length:--spacing(5)] leading-tight font-bold text-white tracking-tight">
               {{ company.name }}
             </h1>
-            <p class="text-[11px] a5-portrait:text-[9px] text-white/50 mt-0.5">
-              {{ company.tagline }}
-            </p>
+            <p class="text-[length:--spacing(2.75)] text-white/50 mt-0.5">{{ company.tagline }}</p>
           </div>
         </div>
-        <div class="text-right">
-          <div
-            class="font-display text-3xl a5-portrait:text-xl font-extrabold text-white tracking-tight leading-none"
-          >
-            DELIVERY
-            <span class="text-sky">NOTE</span>
+        <div class="text-right a6-portrait:text-left">
+          <div class="font-display text-[length:--spacing(7.5)] font-extrabold text-white tracking-tight leading-none">
+            DELIVERY <span class="text-sky">NOTE</span>
           </div>
-          <div
-            class="font-display text-sm a5-portrait:text-xs text-white/60 mt-1 tracking-wide"
-          >
-            #{{ delivery.number }}
-          </div>
+          <div class="font-display text-[length:--spacing(3.5)] text-white/60 mt-1 tracking-wide">#{{ delivery.number }}</div>
         </div>
       </div>
     </div>
     <div
-      class="bg-sky text-white px-10 a5-portrait:px-6 py-2.5 flex items-center justify-between text-[11px] a5-portrait:text-[9px]"
+      class="bg-sky text-white px-10 py-2.5 a6:px-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-[length:--spacing(2.75)]"
     >
-      <div class="flex items-center gap-3 a5-portrait:gap-2">
-        <div class="flex items-center gap-1.5">
-          <poli-icon
-            name="calendar_today"
-            class="w-4 h-4 a5-portrait:w-3 a5-portrait:h-3 text-white/70"
-          />
-          <span class="font-medium"
-            >{{ formatDate(delivery.date, 'long') }}</span
-          >
-        </div>
-        <div class="flex items-center gap-1.5">
-          <poli-icon
-            name="receipt_long"
-            class="w-4 h-4 a5-portrait:w-3 a5-portrait:h-3 text-white/70"
-          />
-          <span>
-            PO:
-            <strong class="font-semibold">{{ delivery.orderReference }}</strong>
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <poli-icon
-            name="local_shipping"
-            class="w-4 h-4 a5-portrait:w-3 a5-portrait:h-3 text-white/70"
-          />
-          <span>
-            {{ delivery.carrier }} &mdash;
-            <span class="font-mono text-[10px] a5-portrait:text-[8px]"
-              >{{ delivery.trackingNumber }}</span
-            >
-          </span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 a5-portrait:gap-1.5">
-        <span class="font-semibold">{{ delivery.packageCount }} pkgs</span>
-        <span class="text-white/40">|</span>
-        <span class="font-semibold">{{ delivery.totalWeight }}</span>
-        <span class="text-white/40">|</span>
-        <span
-          class="bg-white/20 rounded px-2 py-0.5 text-[10px] a5-portrait:text-[8px] font-display font-semibold"
-        >
-          <poli-page-numbers />
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="flex items-center gap-1.5 font-medium">
+          <poli-icon name="calendar_today" class="size-4 text-white/70" />
+          {{ formatDate(delivery.date, 'long') }}
+        </span>
+        <span class="flex items-center gap-1.5">
+          <poli-icon name="receipt_long" class="size-4 text-white/70" />
+          PO <strong class="font-semibold">{{ delivery.orderReference }}</strong>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <poli-icon name="local_shipping" class="size-4 text-white/70" />
+          {{ delivery.carrier }}
+          <span class="font-mono text-[length:--spacing(2.5)]">{{ delivery.trackingNumber }}</span>
         </span>
       </div>
+      <div class="flex items-center gap-2 font-semibold whitespace-nowrap">
+        <span>{{ delivery.packageCount }} packages</span>
+        <span class="text-white/40">|</span>
+        <span>{{ delivery.totalWeight }}</span>
+      </div>
     </div>
   </header>
 
-  <!-- ── Running header (pages 2+): sky bar with page number ── -->
+  <!-- Running header, pages 2+ -->
   <header class="poli-header poli-not-first">
     <div
-      class="bg-sky text-white px-10 a5-portrait:px-6 py-2 flex items-center justify-between text-[11px] a5-portrait:text-[9px]"
+      class="bg-sky text-white px-10 py-2 a6:px-6 flex items-center justify-between gap-4 text-[length:--spacing(2.75)]"
     >
-      <div class="flex items-center gap-3">
-        <div
-          class="w-6 h-6 rounded bg-white/20 flex items-center justify-center"
-        >
-          <img
-            poli-asset="images/pacific-hardware-logo.svg"
-            class="w-3.5 h-3.5 text-white"
-          />
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="size-6 shrink-0 rounded bg-white/20 flex items-center justify-center">
+          <img poli-asset="images/pacific-hardware-logo.svg" class="size-3.5" />
         </div>
-        <span class="font-display text-xs font-bold tracking-tight"
-          >{{ company.name }}</span
-        >
-        <span class="text-white/40">|</span>
-        <span class="text-white/70 text-[10px] a5-portrait:text-[8px]"
-          >{{ delivery.number }}</span
-        >
-        <span class="text-white/40">|</span>
-        <span class="text-white/70 text-[10px] a5-portrait:text-[8px]"
-          >{{ delivery.orderReference }}</span
-        >
+        <span class="font-display text-[length:--spacing(3)] font-bold tracking-tight truncate">{{ company.name }}</span>
+        <span class="text-white/40 a6-portrait:hidden">|</span>
+        <span class="text-white/70 text-[length:--spacing(2.5)] a6-portrait:hidden">{{ delivery.number }}</span>
       </div>
-      <span
-        class="bg-white/20 rounded px-2 py-0.5 text-[10px] a5-portrait:text-[8px] font-display font-semibold"
-      >
-        <poli-page-numbers />
-      </span>
+      <span class="text-[length:--spacing(2.5)] text-white/80 whitespace-nowrap">PO {{ delivery.orderReference }}</span>
     </div>
   </header>
 
-  <!-- ── Footer ── -->
+  <!-- Footer -->
   <footer
-    class="poli-footer border-t border-slate-200 px-10 a5-portrait:px-6 py-2.5 text-center text-[10px] a5-portrait:text-[8px] text-slate-400"
+    class="poli-footer border-t border-slate-200 px-10 py-2.5 a6:px-6 flex items-center justify-between gap-4 text-[length:--spacing(2.5)] text-slate-400"
   >
-    <span class="font-semibold text-graphite/60">{{ company.name }}</span>
-    &mdash; {{ company.address }}, {{ company.city }} &mdash; {{ company.phone
-    }}
+    <span>
+      <span class="font-semibold text-graphite/60">{{ company.name }}</span>
+      <span class="a6-portrait:hidden"> &middot; {{ company.address }}, {{ company.city }} &middot; {{ company.phone }}</span>
+    </span>
+    <span class="font-display font-semibold text-graphite/60 whitespace-nowrap"><poli-page-numbers /></span>
   </footer>
 
-  <!-- ── Content area: main + aside ── -->
   <div class="flex-1 flex">
-    <!-- ── Main content ── -->
-    <main
-      class="flex-1 flex flex-col px-10 a5-portrait:px-6 py-5 a5-portrait:py-4 gap-5 a5-portrait:gap-3 min-w-0"
-    >
-      <!-- Ship from -->
-      <div class="border-l-[3px] border-sky pl-4 py-2">
-        <div
-          class="text-[9px] uppercase tracking-[2px] text-sky font-semibold mb-1 flex items-center gap-1"
-        >
-          <poli-icon name="warehouse" class="w-3.5 h-3.5" />
-          From
+    <main class="flex-1 flex flex-col px-10 py-5 gap-5 a6:px-6 a6:py-4 a6:gap-4 min-w-0">
+      <!-- Ship from, ship to -->
+      @let parties = [
+        { label: 'From', icon: 'warehouse', tone: 'border-sky text-sky', name: company.name, address: company.address + ', ' + company.city, extraIcon: 'call', extra: company.phone },
+        { label: 'Ship to', icon: 'location_on', tone: 'border-graphite/30 text-graphite/50', name: recipient.name, address: recipient.address + ', ' + recipient.city + ' ' + recipient.postalCode, extraIcon: 'person', extra: recipient.contact ? 'Attn: ' + recipient.contact : '' }
+      ];
+      @for (p of parties; track p.label) {
+        <div class="border-l-[3px] {{ p.tone }} pl-4 py-2">
+          <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.22em] font-semibold mb-1 flex items-center gap-1">
+            <poli-icon name="{{ p.icon }}" class="size-3.5" />
+            {{ p.label }}
+          </div>
+          <div class="leading-relaxed">
+            <span class="font-semibold text-graphite">{{ p.name }}</span>
+            <span class="text-slate-300 mx-1.5">&middot;</span>
+            <span class="text-slate-500">{{ p.address }}</span>
+          </div>
+          @if (p.extra) {
+            <div class="text-[length:--spacing(2.5)] text-slate-400 mt-0.5 flex items-center gap-1">
+              <poli-icon name="{{ p.extraIcon }}" class="size-3" />
+              {{ p.extra }}
+            </div>
+          }
         </div>
-        <div class="text-xs leading-relaxed">
-          <span class="font-semibold text-graphite">{{ company.name }}</span>
-          <span class="text-slate-300 mx-1.5">&mdash;</span>
-          <span class="text-slate-500"
-            >{{ company.address }}, {{ company.city }}</span
-          >
-        </div>
-        <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
-          <poli-icon name="call" class="w-3 h-3" />
-          {{ company.phone }}
-        </div>
-      </div>
+      }
 
-      <!-- Ship to -->
-      <div class="border-l-[3px] border-graphite/30 pl-4 py-2">
-        <div
-          class="text-[9px] uppercase tracking-[2px] text-graphite/50 font-semibold mb-1 flex items-center gap-1"
-        >
-          <poli-icon name="location_on" class="w-3.5 h-3.5" />
-          Ship To
-        </div>
-        <div class="text-xs leading-relaxed">
-          <span class="font-semibold text-graphite">{{ recipient.name }}</span>
-          <span class="text-slate-300 mx-1.5">&mdash;</span>
-          <span class="text-slate-500"
-            >{{ recipient.address }}, {{ recipient.postalCode }} {{
-            recipient.city }}</span
-          >
-        </div>
-        @if (recipient.contact) {
-        <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
-          <poli-icon name="person" class="w-3 h-3" />
-          Attn: {{ recipient.contact }}
-        </div>
-        }
-      </div>
-
-      <!-- Items table -->
-      <table class="w-full border-collapse text-xs a5-portrait:text-[10px]">
+      <!-- Items -->
+      <table class="w-full border-collapse">
         <thead class="poli-table-header">
-          <tr class="border-b-2 border-graphite">
-            <th
-              class="py-2 px-3 a5-portrait:px-2 text-left font-display font-semibold text-[10px] a5-portrait:text-[8px] uppercase tracking-wider text-graphite w-24 a5-portrait:w-16"
-            >
-              SKU
-            </th>
-            <th
-              class="py-2 px-3 a5-portrait:px-2 text-left font-display font-semibold text-[10px] a5-portrait:text-[8px] uppercase tracking-wider text-graphite"
-            >
-              Description
-            </th>
-            <th
-              class="py-2 px-3 a5-portrait:px-1 text-center font-display font-semibold text-[10px] a5-portrait:text-[8px] uppercase tracking-wider text-graphite w-14 a5-portrait:w-10"
-            >
-              Ord.
-            </th>
-            <th
-              class="py-2 px-3 a5-portrait:px-1 text-center font-display font-semibold text-[10px] a5-portrait:text-[8px] uppercase tracking-wider text-graphite w-14 a5-portrait:w-10"
-            >
-              Ship.
-            </th>
-            <th
-              class="py-2 px-3 a5-portrait:px-1 text-center font-display font-semibold text-[10px] a5-portrait:text-[8px] uppercase tracking-wider text-graphite w-14 a5-portrait:w-10"
-            >
-              B/O
-            </th>
+          <tr
+            class="border-b-2 border-graphite font-display text-[length:--spacing(2.5)] uppercase tracking-wider text-graphite [&>th]:py-2 [&>th]:px-3 [&>th]:font-semibold a6:[&>th]:px-2"
+          >
+            <th class="text-left w-24 a6-portrait:cell-dropped">SKU</th>
+            <th class="text-left">Description</th>
+            <th class="text-center w-14 a6-portrait:cell-dropped">Ord.</th>
+            <th class="text-center w-14">Ship.</th>
+            <th class="text-center w-14">B/O</th>
           </tr>
         </thead>
         <tbody>
-          @for (item of delivery.items) {
-          <tr
-            class="border-b border-slate-100 {{ $even ? 'bg-cloud/60' : '' }}"
-          >
-            <td
-              class="py-1.5 px-3 a5-portrait:px-2 font-mono text-[10px] a5-portrait:text-[8px] text-slate-400"
-            >
-              {{ item.sku }}
-            </td>
-            <td class="py-1.5 px-3 a5-portrait:px-2">{{ item.description }}</td>
-            <td class="py-1.5 px-3 a5-portrait:px-1 text-center text-slate-400">
-              {{ item.ordered }}
-            </td>
-            <td
-              class="py-1.5 px-3 a5-portrait:px-1 text-center font-semibold text-graphite"
-            >
-              {{ item.shipped }}
-            </td>
-            @if (item.backorder > 0) {
-            <td class="py-1.5 px-3 a5-portrait:px-1 text-center">
-              <span
-                class="inline-flex items-center justify-center bg-amber-100 text-amber-700 font-bold rounded-full w-6 h-6 a5-portrait:w-5 a5-portrait:h-5 text-[10px] a5-portrait:text-[8px]"
-              >
-                {{ item.backorder }}
-              </span>
-            </td>
-            } @else {
-            <td class="py-1.5 px-3 a5-portrait:px-1 text-center text-slate-300">
-              &mdash;
-            </td>
-            }
-          </tr>
+          @for (item of delivery.items; track item.sku) {
+            <tr class="border-b border-slate-100 {{ $even ? 'bg-cloud/60' : '' }} [&>td]:py-1.5 [&>td]:px-3 a6:[&>td]:px-2">
+              <td class="font-mono text-[length:--spacing(2.5)] text-slate-400 whitespace-nowrap a6-portrait:cell-dropped">
+                {{ item.sku }}
+              </td>
+              <td>
+                {{ item.description }}
+                <div class="hidden a6-portrait:block font-mono text-[length:--spacing(2.5)] text-slate-400">{{ item.sku }}</div>
+              </td>
+              <td class="text-center text-slate-400 a6-portrait:cell-dropped">{{ item.ordered }}</td>
+              <td class="text-center font-semibold text-graphite">{{ item.shipped }}</td>
+              <td class="text-center">
+                @if (item.backorder > 0) {
+                  <span
+                    class="inline-flex items-center justify-center bg-amber-100 text-amber-700 font-bold rounded-full size-6 text-[length:--spacing(2.5)]"
+                  >
+                    {{ item.backorder }}
+                  </span>
+                } @else {
+                  <span class="text-slate-300">&middot;</span>
+                }
+              </td>
+            </tr>
           }
         </tbody>
-        <tfoot>
-          <tr class="border-t-2 border-graphite">
-            <td colspan="5" class="pt-3 pb-1">
-              <div
-                class="flex items-center gap-6 a5-portrait:gap-3 text-[10px] a5-portrait:text-[8px]"
-              >
-                <div class="flex items-center gap-1.5">
-                  <span
-                    class="font-display font-bold text-graphite text-sm a5-portrait:text-xs"
-                  >
-                    {{ delivery.summary.totalItems }}
-                  </span>
-                  <span class="text-slate-400">items</span>
-                </div>
-                <div class="h-3 w-px bg-slate-200"></div>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-sky"></span>
-                  <span class="text-slate-500">
-                    Shipped complete:
-                    <strong class="text-graphite font-semibold"
-                      >{{ delivery.summary.completeCount }}</strong
-                    >
-                  </span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span class="text-slate-500">
-                    On backorder:
-                    <strong class="text-amber-600 font-semibold"
-                      >{{ delivery.summary.backorderCount }}</strong
-                    >
-                  </span>
-                </div>
-              </div>
-            </td>
-          </tr>
-        </tfoot>
       </table>
 
-      <!-- Signatures -->
-      <div
-        class="poli-avoid-break grid grid-cols-2 gap-10 a5-portrait:gap-6 mt-auto pt-6"
-      >
-        <div>
-          <div
-            class="text-[9px] uppercase tracking-[2px] text-graphite font-semibold mb-1 flex items-center gap-1"
-          >
-            <poli-icon name="draw" class="w-3.5 h-3.5 text-sky" />
-            Dispatched by
-          </div>
-          <div
-            class="border-b-2 border-dashed border-slate-300 h-14 a5-portrait:h-10 mb-1"
-          ></div>
-          <p class="text-[9px] text-slate-400">
-            Name &middot; Date &middot; Signature
-          </p>
-        </div>
-        <div>
-          <div
-            class="text-[9px] uppercase tracking-[2px] text-graphite font-semibold mb-1 flex items-center gap-1"
-          >
-            <poli-icon name="fact_check" class="w-3.5 h-3.5 text-sky" />
-            Received in good order
-          </div>
-          <div
-            class="border-b-2 border-dashed border-slate-300 h-14 a5-portrait:h-10 mb-1"
-          ></div>
-          <p class="text-[9px] text-slate-400">
-            Name &middot; Date &middot; Signature &middot; Stamp
-          </p>
-        </div>
+      <!-- Totals, computed from the lines -->
+      <div class="poli-avoid-break -mt-2 pt-3 border-t-2 border-graphite flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[length:--spacing(2.5)]">
+        <span class="flex items-baseline gap-1.5">
+          <span class="font-display font-bold text-graphite text-[length:--spacing(3.5)]">{{ lineCount }}</span>
+          <span class="text-slate-400">lines</span>
+        </span>
+        <span class="flex items-center gap-1.5 text-slate-500">
+          <span class="size-2 rounded-full bg-sky"></span>
+          Units shipped <strong class="text-graphite font-semibold">{{ shippedUnits }}</strong>
+        </span>
+        <span class="flex items-center gap-1.5 text-slate-500">
+          <span class="size-2 rounded-full bg-amber-400"></span>
+          On backorder <strong class="text-amber-600 font-semibold">{{ backorderUnits }}</strong>
+        </span>
       </div>
+
+      <!-- Signatures -->
+      <div class="poli-avoid-break grid grid-cols-2 gap-10 a6:gap-5 mt-auto pt-6">
+        @for (s of [{ label: 'Dispatched by', icon: 'draw', hint: 'Name · Date · Signature' }, { label: 'Received in good order', icon: 'fact_check', hint: 'Name · Date · Signature · Stamp' }]; track s.label) {
+          <div>
+            <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.22em] text-graphite font-semibold mb-1 flex items-center gap-1">
+              <poli-icon name="{{ s.icon }}" class="size-3.5 text-sky" />
+              {{ s.label }}
+            </div>
+            <div class="border-b-2 border-dashed border-slate-300 h-14 a6:h-11 mb-1"></div>
+            <p class="text-[length:--spacing(2.25)] text-slate-400">{{ s.hint }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Terms in the flow, where the page is too narrow for the side column -->
+      <section class="hidden a5-portrait:block a6:block bg-graphite text-white/80 rounded-lg p-4 mt-2">
+        <div class="poli-title text-[length:--spacing(2.25)] uppercase tracking-[0.3em] text-sky font-bold mb-3">Terms &amp; Conditions</div>
+        <div class="columns-2 a6-portrait:columns-1 gap-5">
+          @for (term of delivery.terms; track $index) {
+            <div class="poli-avoid-break break-inside-avoid mb-2.5">
+              <p class="text-[length:--spacing(2.25)] font-semibold text-white">
+                <span class="text-sky font-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+                {{ term.title }}
+              </p>
+              <p class="text-[length:--spacing(2)] text-white/55 leading-relaxed mt-0.5">{{ term.text }}</p>
+            </div>
+          }
+        </div>
+      </section>
     </main>
 
-    <!-- ── Aside: Terms & Conditions (paginated independently) ── -->
-    <aside class="poli-aside poli-flow w-44 a5-portrait:w-36 shrink-0">
-      <div class="flex-1 bg-graphite text-white/80 p-4 a5-portrait:p-3">
-        <div
-          class="text-[8px] uppercase tracking-[3px] text-sky font-bold mb-4 a5-portrait:mb-3"
-        >
-          Terms &amp; Conditions
-        </div>
-
-        @for (term of delivery.terms) {
-        <div class="mb-3 a5-portrait:mb-2">
-          <p
-            class="text-[9px] a5-portrait:text-[8px] font-semibold text-white flex items-center gap-1"
-          >
-            <span class="text-sky font-display font-bold"
-              >{{ ($index + 1).toString().padStart(2, '0') }}</span
-            >
-            {{ term.title }}
-          </p>
-          <p
-            class="text-[8px] a5-portrait:text-[7px] text-white/50 leading-relaxed mt-0.5"
-          >
-            {{ term.text }}
-          </p>
-        </div>
+    <!-- Terms and conditions: a side column that flows on its own -->
+    <aside class="poli-aside poli-flow w-44 shrink-0 a5-portrait:hidden a6:hidden">
+      <div class="flex-1 bg-graphite text-white/80 p-4">
+        <div class="text-[length:--spacing(2)] uppercase tracking-[0.3em] text-sky font-bold mb-4">Terms &amp; Conditions</div>
+        @for (term of delivery.terms; track $index) {
+          <div class="mb-3">
+            <p class="text-[length:--spacing(2.25)] font-semibold text-white flex items-center gap-1">
+              <span class="text-sky font-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+              {{ term.title }}
+            </p>
+            <p class="text-[length:--spacing(2)] text-white/50 leading-relaxed mt-0.5">{{ term.text }}</p>
+          </div>
         }
       </div>
     </aside>
