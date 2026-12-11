@@ -112,12 +112,66 @@ const CONFIG = {
 			title: 'Layouts',
 			description: 'Empty structural layouts ready to fill in',
 			templates: {
-				blank: 'Empty page — start from scratch',
-				'header-main-footer': 'Classic 3-band layout Header + main + footer',
-				'header-main-footer-sidebar': 'Header + main + footer, full-height sidebar on the right',
-				'header-main-sidebar-footer': 'Header, main + sidebar on the right, footer',
-				'header-sidebar-main-footer': 'Header, sidebar on the left + main, footer',
-				'sidebar-header-main-footer': 'Sidebar full height on the left, header + main + footer',
+				blank: {
+					description: 'Empty page: start from scratch',
+					suggestions: [
+						'Replace the title in the data panel, then use {{ title }} anywhere in the page.',
+						'Paste a few long paragraphs: the text flows onto as many pages as it needs.',
+						'Add <div class="poli-break"></div> between two blocks to start a new page there.',
+						'Add <header class="poli-header">…</header> at the top: it repeats on every page.',
+						'Switch to A6 portrait, then A3 landscape: the text sizes and paddings follow the page format.',
+					],
+				},
+				'header-main-footer': {
+					description: 'Header, main content and footer, repeated on every page',
+					suggestions: [
+						'Paste a few long paragraphs in main: the header and the footer repeat on every new page.',
+						'Add the class poli-first to the header: it only shows on the first page.',
+						'Put <poli-page-numbers /> anywhere in the footer to show "Page 1 of 3".',
+						'Add an @for loop over a list in the data to fill main with a table.',
+						'Switch to A6 portrait, then A3 landscape: the text sizes and paddings follow the page format.',
+					],
+				},
+				'header-main-footer-sidebar': {
+					description: 'Header, main and footer, with a full-height sidebar on the right',
+					suggestions: [
+						'Paste a few long paragraphs in main: the sidebar repeats beside every page.',
+						'Change w-1/4 on the aside to w-1/3 to widen the sidebar.',
+						'Put contact details or a summary in the sidebar: it stays the same on every page.',
+						'Add a6-portrait:hidden to the aside to drop the sidebar on the smallest pages.',
+						'Switch to A6 portrait, then A3 landscape: the text sizes and paddings follow the page format.',
+					],
+				},
+				'header-main-sidebar-footer': {
+					description: 'Header and footer, with main and a sidebar on the right between them',
+					suggestions: [
+						'Paste a few long paragraphs in main: the header, the sidebar and the footer repeat on every page.',
+						'Change w-1/4 on the aside to w-1/3 to widen the sidebar.',
+						'Move the aside before main to put the sidebar on the left.',
+						'Add a6-portrait:hidden to the aside to drop the sidebar on the smallest pages.',
+						'Switch to A6 portrait, then A3 landscape: the text sizes and paddings follow the page format.',
+					],
+				},
+				'header-sidebar-main-footer': {
+					description: 'Header and footer, with a sidebar on the left and main between them',
+					suggestions: [
+						'Paste a few long paragraphs in main: the header, the sidebar and the footer repeat on every page.',
+						'Change w-1/4 on the aside to w-1/3 to widen the sidebar.',
+						'Use the sidebar for a table of contents or key figures that stay beside the text.',
+						'Add a6-portrait:hidden to the aside to drop the sidebar on the smallest pages.',
+						'Switch to A6 portrait, then A3 landscape: the text sizes and paddings follow the page format.',
+					],
+				},
+				'sidebar-header-main-footer': {
+					description: 'Full-height sidebar on the left, with header, main and footer beside it',
+					suggestions: [
+						'Paste a few long paragraphs in main: the sidebar runs down the left of every page.',
+						'Put a logo and contact details in the sidebar, like a letterhead.',
+						'Change w-1/4 on the aside to w-1/3 to widen the sidebar.',
+						'Add a6-portrait:hidden to the aside to drop the sidebar on the smallest pages.',
+						'Switch to A6 portrait, then A3 landscape: the text sizes and paddings follow the page format.',
+					],
+				},
 			},
 		},
 		playground: {
