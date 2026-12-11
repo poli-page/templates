@@ -84,7 +84,16 @@ const CONFIG = {
 						'Put a line break (\\n) in a subtitle to choose where the title wraps.',
 					],
 				},
-				'delivery-note': 'Delivery note with itemized table',
+				'delivery-note': {
+					description: 'Delivery note with itemized table',
+					suggestions: [
+						'Set a backorder on a line: an amber badge marks it and the totals under the table follow.',
+						'Add lines to delivery.items: the table continues on the next page under a slim running header.',
+						'Add a term to delivery.terms: the dark side column flows on its own, apart from the table.',
+						'Switch to A6 portrait: the terms move under the signatures and the SKU goes under each description.',
+						'Remove recipient.contact: the "Attn" line disappears from the ship-to block.',
+					],
+				},
 				'pay-slip': 'French-style monthly pay slip',
 				'cerfa-15776': 'Official French CERFA 15776 form',
 				'form-w9': 'IRS Form W-9 replica, US Letter, six pages',
