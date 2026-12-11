@@ -142,7 +142,7 @@
 					<h2 class="font-serif text-[length:--spacing(4)] font-bold text-plum tracking-tight">{{ article.title }}</h2>
 				</div>
 				@for (paragraph of article.paragraphs; track $index) {
-					<p class="mb-2 ml-11 a6-portrait:ml-0 text-slate-600 leading-relaxed">{{ paragraph }}</p>
+					<p class="poli-avoid-break mb-2 ml-11 a6-portrait:ml-0 text-slate-600 leading-relaxed">{{ paragraph }}</p>
 				}
 			</section>
 		}
@@ -167,7 +167,7 @@
 							<h3 class="font-serif text-[length:--spacing(3.5)] font-bold text-plum">{{ annex.title }}</h3>
 						</div>
 						@for (paragraph of annex.paragraphs; track $index) {
-							<p class="mb-2 text-slate-600 leading-relaxed text-[length:--spacing(3)]">{{ paragraph }}</p>
+							<p class="poli-avoid-break mb-2 text-slate-600 leading-relaxed text-[length:--spacing(3)]">{{ paragraph }}</p>
 						}
 					</div>
 				}
