@@ -59,59 +59,59 @@
       <div class="flex justify-between gap-[8px] mb-[5px]">
         <div class="flex flex-col pt-[7px]">
           <div class="cerfa-input">
-            @let immat = stringToArray(vehicle.registrationNumber, 9);
-            <div class="cerfa-input-cell w-[19px]">{{ immat[0] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[1] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[2] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[3] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[4] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[5] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[6] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[7] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ immat[8] }}</div>
+            @let _immat = stringToArray(vehicle.registrationNumber, 9);
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[0] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[1] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[2] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[3] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[4] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[5] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[6] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[7] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _immat[8] }}</div>
           </div>
           <div class="text-[6pt] mt-[1px] tracking-[0.019em]">(A) Numéro d'immatriculation du véhicule</div>
         </div>
         <div class="flex flex-col pt-[7px]">
           <div class="cerfa-input">
-            @let vin = stringToArray(vehicle.vin, 17);
-            <div class="cerfa-input-cell w-[19px]">{{ vin[0] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[1] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[2] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[3] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[4] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[5] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[6] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[7] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[8] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[9] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[10] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[11] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[12] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[13] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[14] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[15] }}</div>
-            <div class="cerfa-input-cell w-[19px]">{{ vin[16] }}</div>
+            @let _vin = stringToArray(vehicle.vin, 17);
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[0] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[1] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[2] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[3] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[4] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[5] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[6] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[7] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[8] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[9] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[10] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[11] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[12] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[13] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[14] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[15] }}</div>
+            <div class="cerfa-input-cell w-[19px]">{{ _vin[16] }}</div>
           </div>
           <div class="text-[6pt] mt-[1px] tracking-[0.019em]">(E) Numéro d'identification du véhicule</div>
         </div>
         <div class="ml-[20px] flex flex-col pt-[7px]">
           <div class="flex gap-[5px]">
-            @let firstRegDate = formatDate(vehicle.firstRegistrationDate, 'short');
-            @let reg = stringToArray(firstRegDate, 10);
+            @let _firstRegDate = formatDate(vehicle.firstRegistrationDate, 'short');
+            @let _reg = stringToArray(_firstRegDate, 10);
             <div class="cerfa-input">
-              <div class="cerfa-input-cell w-[15px]">{{ reg[0] }}</div>
-              <div class="cerfa-input-cell w-[15px]">{{ reg[1] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[0] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[1] }}</div>
             </div>
             <div class="cerfa-input">
-              <div class="cerfa-input-cell w-[15px]">{{ reg[3] }}</div>
-              <div class="cerfa-input-cell w-[15px]">{{ reg[4] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[3] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[4] }}</div>
             </div>
             <div class="cerfa-input">
-              <div class="cerfa-input-cell w-[15px]">{{ reg[6] }}</div>
-              <div class="cerfa-input-cell w-[15px]">{{ reg[7] }}</div>
-              <div class="cerfa-input-cell w-[15px]">{{ reg[8] }}</div>
-              <div class="cerfa-input-cell w-[15px]">{{ reg[9] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[6] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[7] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[8] }}</div>
+              <div class="cerfa-input-cell w-[15px]">{{ _reg[9] }}</div>
             </div>
           </div>
           <div class="text-[6pt] mt-[1px] tracking-[0.019em]">
@@ -172,18 +172,18 @@
             <span class="font-bold mr-[2px] uppercase">Oui</span>
             <span>— numéro de formule</span>
             <div class="cerfa-input ml-1">
-              @let formula = stringToArray(vehicle.formulaNumber, 11);
-              <div class="cerfa-input-cell w-[19px]">{{ formula[0] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[1] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[2] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[3] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[4] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[5] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[6] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[7] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[8] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[9] }}</div>
-              <div class="cerfa-input-cell w-[19px]">{{ formula[10] }}</div>
+              @let _formula = stringToArray(vehicle.formulaNumber, 11);
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[0] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[1] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[2] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[3] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[4] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[5] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[6] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[7] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[8] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[9] }}</div>
+              <div class="cerfa-input-cell w-[19px]">{{ _formula[10] }}</div>
             </div>
           </div>
           <div class="flex flex-col ml-[49px]">
@@ -193,21 +193,21 @@
             <div class="flex items-center mt-[3px]">
               <span>ou (I) date du certificat d'immatriculation</span>
               <div class="flex gap-[5px] mr-[2px]">
-                @let regDate = formatDate(vehicle.registrationCertificateDate, 'short');
-                @let reg2 = stringToArray(regDate, 10);
+                @let _regDate = formatDate(vehicle.registrationCertificateDate, 'short');
+                @let _reg2 = stringToArray(_regDate, 10);
                 <div class="cerfa-input ml-1">
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[0] }}</div>
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[1] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[0] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[1] }}</div>
                 </div>
                 <div class="cerfa-input">
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[3] }}</div>
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[4] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[3] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[4] }}</div>
                 </div>
                 <div class="cerfa-input">
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[6] }}</div>
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[7] }}</div>
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[8] }}</div>
-                  <div class="cerfa-input-cell w-[15px]">{{ reg2[9] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[6] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[7] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[8] }}</div>
+                  <div class="cerfa-input-cell w-[15px]">{{ _reg2[9] }}</div>
                 </div>
               </div>
             </div>
@@ -222,12 +222,12 @@
             <span>— Motif d'absence de certificat d'immatriculation :</span>
           </div>
 
-          @let reason = wrapText(vehicle.absenceReason, 34, 2);
+          @let _reason = wrapText(vehicle.absenceReason, 34, 2);
           <div class="cerfa-input">
-            <span class="cerfa-text-field border-x-0 w-full px-1">{{ reason[0] }}</span>
+            <span class="cerfa-text-field border-x-0 w-full px-1">{{ _reason[0] }}</span>
           </div>
           <div class="cerfa-input mt-[2px]">
-            <span class="cerfa-text-field border-x-0 w-full px-1">{{ reason[1] }}</span>
+            <span class="cerfa-text-field border-x-0 w-full px-1">{{ _reason[1] }}</span>
           </div>
         </div>
       </div>
@@ -277,21 +277,21 @@
           <span class="cerfa-text-field w-[384px] px-1">{{ previousOwner.fullName }}</span>
         </div>
         <div class="cerfa-input ml-6">
-          @let siret = stringToArray(previousOwner.siret, 14);
-          <div class="cerfa-input-cell w-[15px]">{{ siret[0] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[1] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[2] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[3] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[4] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[5] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[6] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[7] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[8] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[9] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[10] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[11] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[12] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret[13] }}</div>
+          @let _siret = stringToArray(previousOwner.siret, 14);
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[0] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[1] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[2] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[3] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[4] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[5] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[6] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[7] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[8] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[9] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[10] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[11] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[12] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret[13] }}</div>
         </div>
       </div>
       <div class="flex items-center justify-start ml-[77px] mb-[18px]">
@@ -335,12 +335,12 @@
             <!-- Line 2 -->
             <div class="flex-none flex flex-col">
               <div class="cerfa-input">
-                @let cp = stringToArray(previousOwner.address.postalCode, 5);
-                <div class="cerfa-input-cell w-[19px]">{{ cp[0] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp[1] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp[2] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp[3] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp[4] }}</div>
+                @let _cp = stringToArray(previousOwner.address.postalCode, 5);
+                <div class="cerfa-input-cell w-[19px]">{{ _cp[0] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp[1] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp[2] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp[3] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp[4] }}</div>
               </div>
               <div class="text-[6pt] mt-[1px] tracking-[0.019em]">Code postal</div>
             </div>
@@ -377,34 +377,34 @@
       <div class="flex items-center gap-[4px] mb-[15px]">
         <span>Le</span>
         <div class="flex gap-[4px]">
-          @let cessionDate = formatDate(previousOwner.cessionDate, 'short');
-          @let cession = stringToArray(cessionDate, 10);
+          @let _cessionDate = formatDate(previousOwner.cessionDate, 'short');
+          @let _cession = stringToArray(_cessionDate, 10);
           <div class="cerfa-input">
-            <div class="cerfa-input-cell w-[15px]">{{ cession[0] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ cession[1] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[0] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[1] }}</div>
           </div>
           <div class="cerfa-input">
-            <div class="cerfa-input-cell w-[15px]">{{ cession[3] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ cession[4] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[3] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[4] }}</div>
           </div>
           <div class="cerfa-input">
-            <div class="cerfa-input-cell w-[15px]">{{ cession[6] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ cession[7] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ cession[8] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ cession[9] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[6] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[7] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[8] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _cession[9] }}</div>
           </div>
         </div>
         <span>à</span>
 
-        @let cessionTime = stringToArray(previousOwner.cessionTime, 5);
+        @let _cessionTime = stringToArray(previousOwner.cessionTime, 5);
         <div class="cerfa-input">
-          <div class="cerfa-input-cell w-[15px]">{{ cessionTime[0] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ cessionTime[1] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _cessionTime[0] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _cessionTime[1] }}</div>
         </div>
         <span>h</span>
         <div class="cerfa-input">
-          <div class="cerfa-input-cell w-[15px]">{{ cessionTime[3] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ cessionTime[4] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _cessionTime[3] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _cessionTime[4] }}</div>
         </div>
         <span class="ml-[4px]">le véhicule désigné ci-dessus.</span>
       </div>
@@ -528,21 +528,21 @@
           <span class="cerfa-text-field w-[384px] px-1">{{ newOwner.fullName }}</span>
         </div>
         <div class="cerfa-input ml-6">
-          @let siret2 = stringToArray(newOwner.siret, 14);
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[0] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[1] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[2] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[3] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[4] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[5] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[6] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[7] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[8] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[9] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[10] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[11] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[12] }}</div>
-          <div class="cerfa-input-cell w-[15px]">{{ siret2[13] }}</div>
+          @let _siret2 = stringToArray(newOwner.siret, 14);
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[0] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[1] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[2] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[3] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[4] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[5] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[6] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[7] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[8] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[9] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[10] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[11] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[12] }}</div>
+          <div class="cerfa-input-cell w-[15px]">{{ _siret2[13] }}</div>
         </div>
       </div>
       <div class="flex items-center justify-start ml-[77px] mb-[7px]">
@@ -554,21 +554,21 @@
       <div class="flex items-center gap-[6px] mb-4">
         <span>Né(e) le</span>
         <div class="flex gap-[4px]">
-          @let birthDate = formatDate(newOwner.birthDate, 'short');
-          @let birth = stringToArray(birthDate, 10);
+          @let _birthDate = formatDate(newOwner.birthDate, 'short');
+          @let _birth = stringToArray(_birthDate, 10);
           <div class="cerfa-input">
-            <div class="cerfa-input-cell w-[15px]">{{ birth[0] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ birth[1] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[0] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[1] }}</div>
           </div>
           <div class="cerfa-input">
-            <div class="cerfa-input-cell w-[15px]">{{ birth[3] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ birth[4] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[3] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[4] }}</div>
           </div>
           <div class="cerfa-input">
-            <div class="cerfa-input-cell w-[15px]">{{ birth[6] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ birth[7] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ birth[8] }}</div>
-            <div class="cerfa-input-cell w-[15px]">{{ birth[9] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[6] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[7] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[8] }}</div>
+            <div class="cerfa-input-cell w-[15px]">{{ _birth[9] }}</div>
           </div>
         </div>
         <span>à</span>
@@ -610,12 +610,12 @@
             <!-- Line 2 -->
             <div class="flex-none flex flex-col">
               <div class="cerfa-input">
-                @let cp2 = stringToArray(newOwner.address.postalCode, 5);
-                <div class="cerfa-input-cell w-[19px]">{{ cp2[0] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp2[1] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp2[2] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp2[3] }}</div>
-                <div class="cerfa-input-cell w-[19px]">{{ cp2[4] }}</div>
+                @let _cp2 = stringToArray(newOwner.address.postalCode, 5);
+                <div class="cerfa-input-cell w-[19px]">{{ _cp2[0] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp2[1] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp2[2] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp2[3] }}</div>
+                <div class="cerfa-input-cell w-[19px]">{{ _cp2[4] }}</div>
               </div>
               <div class="text-[6pt] mt-[1px] tracking-[0.019em]">Code postal</div>
             </div>

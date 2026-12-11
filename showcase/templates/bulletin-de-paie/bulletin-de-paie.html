@@ -15,18 +15,18 @@
   la part salariale aussi en A6 portrait (colonnes repliées avec
   `cell-dropped`, voir le tailwind.css de la collection).
 -->
-@let brut = sum(remuneration, 'aPayer') - sum(remuneration, 'aDeduire');
-@let totalSalarial = sum(cotisations, 'aDeduire');
-@let totalPatronal = sum(cotisations, 'chargePatronale');
-@let totalDu = brut - totalSalarial;
-@let netAvantImpot = totalDu - acompte.montant;
-@let impotPreleve = round(impot.base * impot.taux / 100, 2);
-@let netPaye = netAvantImpot - impotPreleve;
-@let coutGlobal = brut + totalPatronal;
-@let num = 'text-right tabular-nums whitespace-nowrap';
-@let th = 'font-display font-semibold text-[length:--spacing(2)] uppercase tracking-wide whitespace-nowrap';
-@let small = 'a5-portrait:cell-dropped a6:cell-dropped';
-@let tiny = 'a6-portrait:cell-dropped';
+@let _brut = sum(remuneration, 'aPayer') - sum(remuneration, 'aDeduire');
+@let _totalSalarial = sum(cotisations, 'aDeduire');
+@let _totalPatronal = sum(cotisations, 'chargePatronale');
+@let _totalDu = _brut - _totalSalarial;
+@let _netAvantImpot = _totalDu - acompte.montant;
+@let _impotPreleve = round(impot.base * impot.taux / 100, 2);
+@let _netPaye = _netAvantImpot - _impotPreleve;
+@let _coutGlobal = _brut + _totalPatronal;
+@let _num = 'text-right tabular-nums whitespace-nowrap';
+@let _th = 'font-display font-semibold text-[length:--spacing(2)] uppercase tracking-wide whitespace-nowrap';
+@let _small = 'a5-portrait:cell-dropped a6:cell-dropped';
+@let _tiny = 'a6-portrait:cell-dropped';
 
 <div
   class="flex flex-col font-sans text-neutral-900 text-[length:--spacing(2.5)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
@@ -98,14 +98,14 @@
     <table class="w-full border-collapse border border-neutral-300 leading-tight text-[length:--spacing(2.25)] [&_td]:border-x [&_td]:border-neutral-200">
       <thead class="poli-table-header">
         <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-1.5">
-          <th class="{{ th }} text-left">Éléments de paie</th>
-          <th class="{{ th }} {{ tiny }} text-right ">Base</th>
-          <th class="{{ th }} {{ tiny }} text-right ">Taux</th>
-          <th class="{{ th }} text-right ">À déduire</th>
-          <th class="{{ th }} text-right ">À payer</th>
-          <th class="{{ th }} {{ small }} text-right">Base pat.</th>
-          <th class="{{ th }} {{ small }} text-right">Taux pat.</th>
-          <th class="{{ th }} text-right">Charges pat.</th>
+          <th class="{{ _th }} text-left">Éléments de paie</th>
+          <th class="{{ _th }} {{ _tiny }} text-right ">Base</th>
+          <th class="{{ _th }} {{ _tiny }} text-right ">Taux</th>
+          <th class="{{ _th }} text-right ">À déduire</th>
+          <th class="{{ _th }} text-right ">À payer</th>
+          <th class="{{ _th }} {{ _small }} text-right">Base pat.</th>
+          <th class="{{ _th }} {{ _small }} text-right">Taux pat.</th>
+          <th class="{{ _th }} text-right">Charges pat.</th>
         </tr>
       </thead>
       <tbody class="[&>tr>td]:py-px [&>tr>td]:px-1.5 [&>tr:nth-child(even)]:bg-ledger-faint">
@@ -113,49 +113,49 @@
         @for (ligne of remuneration; track ligne.libelle) {
           <tr class="{{ ligne.sousTotal ? 'font-semibold' : '' }}">
             <td>{{ ligne.libelle }}</td>
-            <td class="{{ num }} {{ tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
-            <td class="{{ num }} {{ tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
-            <td class="{{ num }}">{{ ligne.aDeduire ? formatNumber(ligne.aDeduire, 2) : '' }}</td>
-            <td class="{{ num }}">{{ ligne.aPayer ? formatNumber(ligne.aPayer, 2) : ligne.sousTotal ? formatNumber(ligne.sousTotal, 2) : '' }}</td>
-            <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+            <td class="{{ _num }} {{ _tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
+            <td class="{{ _num }} {{ _tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
+            <td class="{{ _num }}">{{ ligne.aDeduire ? formatNumber(ligne.aDeduire, 2) : '' }}</td>
+            <td class="{{ _num }}">{{ ligne.aPayer ? formatNumber(ligne.aPayer, 2) : ligne.sousTotal ? formatNumber(ligne.sousTotal, 2) : '' }}</td>
+            <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
           </tr>
         }
         <tr class="font-display font-bold text-[length:--spacing(2.5)]">
           <td>Salaire brut</td>
-          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
-          <td class="{{ num }}">{{ formatNumber(brut, 2) }}</td>
-          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td><td></td>
+          <td class="{{ _num }}">{{ formatNumber(_brut, 2) }}</td>
+          <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
 
         <!-- Cotisations et contributions -->
         @for (ligne of cotisations; track ligne.libelle) {
-          @let nouvelleRubrique = $index === 0 || ligne.rubrique !== cotisations[$index - 1].rubrique;
-          @if (nouvelleRubrique && ligne.rubrique !== ligne.libelle) {
+          @let _nouvelleRubrique = $index === 0 || ligne.rubrique !== cotisations[$index - 1].rubrique;
+          @if (_nouvelleRubrique && ligne.rubrique !== ligne.libelle) {
             <tr class="poli-title">
               <!-- One cell per column, not a colspan: the column rules run on unbroken -->
               <td class="pt-1! font-medium">{{ ligne.rubrique }}</td>
-              <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td><td></td>
-              <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+              <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td><td></td><td></td>
+              <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
             </tr>
           }
           <tr>
             <td class="{{ ligne.rubrique !== ligne.libelle ? 'pl-4!' : 'pt-1! font-medium' }}">{{ ligne.libelle }}</td>
-            <td class="{{ num }} {{ tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
-            <td class="{{ num }} {{ tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
-            <td class="{{ num }}">{{ ligne.aDeduire ? formatNumber(ligne.aDeduire, 2) : '' }}</td>
+            <td class="{{ _num }} {{ _tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
+            <td class="{{ _num }} {{ _tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
+            <td class="{{ _num }}">{{ ligne.aDeduire ? formatNumber(ligne.aDeduire, 2) : '' }}</td>
             <td></td>
-            <td class="{{ num }} {{ small }} text-neutral-600">{{ ligne.basePatronale ? formatNumber(ligne.basePatronale, 2) : '' }}</td>
-            <td class="{{ num }} {{ small }} text-neutral-600">{{ ligne.tauxPatronal ? formatNumber(ligne.tauxPatronal, 4) : '' }}</td>
-            <td class="{{ num }} text-neutral-600">{{ ligne.chargePatronale ? formatNumber(ligne.chargePatronale, 2) : '' }}</td>
+            <td class="{{ _num }} {{ _small }} text-neutral-600">{{ ligne.basePatronale ? formatNumber(ligne.basePatronale, 2) : '' }}</td>
+            <td class="{{ _num }} {{ _small }} text-neutral-600">{{ ligne.tauxPatronal ? formatNumber(ligne.tauxPatronal, 4) : '' }}</td>
+            <td class="{{ _num }} text-neutral-600">{{ ligne.chargePatronale ? formatNumber(ligne.chargePatronale, 2) : '' }}</td>
           </tr>
         }
         <tr class="font-display font-bold text-[length:--spacing(2.5)]">
           <td>Total des cotisations et contributions</td>
-          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td>
-          <td class="{{ num }}">{{ formatNumber(totalSalarial, 2) }}</td>
+          <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td>
+          <td class="{{ _num }}">{{ formatNumber(_totalSalarial, 2) }}</td>
           <td></td>
-          <td class="{{ small }}"></td><td class="{{ small }}"></td>
-          <td class="{{ num }}">{{ formatNumber(totalPatronal, 2) }}</td>
+          <td class="{{ _small }}"></td><td class="{{ _small }}"></td>
+          <td class="{{ _num }}">{{ formatNumber(_totalPatronal, 2) }}</td>
         </tr>
 
         <!-- Informations fiscales et sociales, net -->
@@ -165,92 +165,92 @@
               {{ info.libelle }}
               <span class="hidden a6-portrait:inline">: {{ formatNumber(info.montant, 2) }}</span>
             </td>
-            <td class="{{ num }} {{ tiny }}">{{ formatNumber(info.montant, 2) }}</td>
-            <td class="{{ tiny }}"></td><td></td><td></td>
-            <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+            <td class="{{ _num }} {{ _tiny }}">{{ formatNumber(info.montant, 2) }}</td>
+            <td class="{{ _tiny }}"></td><td></td><td></td>
+            <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
           </tr>
         }
         <tr class="font-semibold">
           <td class="pt-1!">Total dû</td>
-          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
-          <td class="{{ num }} pt-1!">{{ formatNumber(totalDu, 2) }}</td>
-          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td><td></td>
+          <td class="{{ _num }} pt-1!">{{ formatNumber(_totalDu, 2) }}</td>
+          <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
         <tr>
           <td>{{ acompte.libelle }}</td>
-          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td>
-          <td class="{{ num }}">{{ formatNumber(acompte.montant, 2) }}</td>
-          <td></td><td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td>
+          <td class="{{ _num }}">{{ formatNumber(acompte.montant, 2) }}</td>
+          <td></td><td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
         <tr class="poli-avoid-break font-display font-bold text-[length:--spacing(3)]">
           <td class="py-1!">Net à payer avant impôt sur le revenu</td>
-          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
-          <td class="{{ num }} py-1!">{{ formatNumber(netAvantImpot, 2) }}</td>
-          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td><td></td>
+          <td class="{{ _num }} py-1!">{{ formatNumber(_netAvantImpot, 2) }}</td>
+          <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
         <tr class="text-neutral-600">
           <td>
             dont évolution de la rémunération liée à la suppression des cotisations chômage et maladie
             <span class="hidden a6-portrait:inline">: {{ formatNumber(evolutionRemuneration, 2) }}</span>
           </td>
-          <td class="{{ num }} {{ tiny }}">{{ formatNumber(evolutionRemuneration, 2) }}</td>
-          <td class="{{ tiny }}"></td><td></td><td></td>
-          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _num }} {{ _tiny }}">{{ formatNumber(evolutionRemuneration, 2) }}</td>
+          <td class="{{ _tiny }}"></td><td></td><td></td>
+          <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
         <tr>
           <td class="pt-1!">
             Impôt sur le revenu prélevé à la source, taux personnalisé
             <span class="hidden a6-portrait:inline">: {{ formatNumber(impot.taux, 2) }} % de {{ formatNumber(impot.base, 2) }}</span>
           </td>
-          <td class="{{ num }} {{ tiny }} pt-1!">{{ formatNumber(impot.base, 2) }}</td>
-          <td class="{{ num }} {{ tiny }} pt-1!">{{ formatNumber(impot.taux, 4) }}</td>
-          <td class="{{ num }} pt-1!">{{ formatNumber(impotPreleve, 2) }}</td>
-          <td></td><td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _num }} {{ _tiny }} pt-1!">{{ formatNumber(impot.base, 2) }}</td>
+          <td class="{{ _num }} {{ _tiny }} pt-1!">{{ formatNumber(impot.taux, 4) }}</td>
+          <td class="{{ _num }} pt-1!">{{ formatNumber(_impotPreleve, 2) }}</td>
+          <td></td><td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
         <tr class="text-neutral-600">
           <td>
             Impôt sur le revenu : cumul annuel prélevé
             <span class="hidden a6-portrait:inline">: {{ formatNumber(impot.cumulAnnuel, 2) }}</span>
           </td>
-          <td class="{{ num }} {{ tiny }}">{{ formatNumber(impot.cumulAnnuel, 2) }}</td>
-          <td class="{{ tiny }}"></td><td></td><td></td>
-          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          <td class="{{ _num }} {{ _tiny }}">{{ formatNumber(impot.cumulAnnuel, 2) }}</td>
+          <td class="{{ _tiny }}"></td><td></td><td></td>
+          <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
       </tbody>
     </table>
 
     <!-- Cumuls -->
-    @let mensuel = cumuls.mensuel;
-    @let annuel = cumuls.annuel;
+    @let _mensuel = cumuls.mensuel;
+    @let _annuel = cumuls.annuel;
     <table class="poli-avoid-break w-full border-collapse text-[length:--spacing(2.25)]">
       <thead>
         <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-1.5">
-          <th class="{{ th }} text-left"></th>
-          <th class="{{ th }} text-right">Heures</th>
-          <th class="{{ th }} {{ tiny }} text-right">Heures sup.</th>
-          <th class="{{ th }} text-right">Brut</th>
-          <th class="{{ th }} {{ small }} text-right">Plafond S.S.</th>
-          <th class="{{ th }} text-right">Net imposable</th>
-          <th class="{{ th }} {{ tiny }} text-right">Ch. patronales</th>
-          <th class="{{ th }} text-right">Coût global</th>
-          <th class="{{ th }} {{ small }} text-right">Allègements</th>
+          <th class="{{ _th }} text-left"></th>
+          <th class="{{ _th }} text-right">Heures</th>
+          <th class="{{ _th }} {{ _tiny }} text-right">Heures sup.</th>
+          <th class="{{ _th }} text-right">Brut</th>
+          <th class="{{ _th }} {{ _small }} text-right">Plafond S.S.</th>
+          <th class="{{ _th }} text-right">Net imposable</th>
+          <th class="{{ _th }} {{ _tiny }} text-right">Ch. patronales</th>
+          <th class="{{ _th }} text-right">Coût global</th>
+          <th class="{{ _th }} {{ _small }} text-right">Allègements</th>
         </tr>
       </thead>
       <tbody class="[&>tr>td]:py-0.5 [&>tr>td]:px-1.5">
         @for (row of [
-          { label: 'Mensuel', heures: mensuel.heures, heuresSup: mensuel.heuresSup, brut: brut, plafond: mensuel.plafondSecu, netImposable: mensuel.netImposable, charges: totalPatronal, cout: coutGlobal, allegements: mensuel.allegements },
-          { label: 'Annuel', heures: annuel.heures, heuresSup: annuel.heuresSup, brut: annuel.brut, plafond: annuel.plafondSecu, netImposable: annuel.netImposable, charges: annuel.chargesPatronales, cout: annuel.coutGlobal, allegements: annuel.allegements },
+          { label: 'Mensuel', heures: _mensuel.heures, heuresSup: _mensuel.heuresSup, brut: _brut, plafond: _mensuel.plafondSecu, netImposable: _mensuel.netImposable, charges: _totalPatronal, cout: _coutGlobal, allegements: _mensuel.allegements },
+          { label: 'Annuel', heures: _annuel.heures, heuresSup: _annuel.heuresSup, brut: _annuel.brut, plafond: _annuel.plafondSecu, netImposable: _annuel.netImposable, charges: _annuel.chargesPatronales, cout: _annuel.coutGlobal, allegements: _annuel.allegements },
         ]; track row.label) {
           <tr class="border-b border-neutral-300">
             <td class="font-display font-semibold">{{ row.label }}</td>
-            <td class="{{ num }}">{{ formatNumber(row.heures, 2) }}</td>
-            <td class="{{ num }} {{ tiny }}">{{ formatNumber(row.heuresSup, 2) }}</td>
-            <td class="{{ num }}">{{ formatNumber(row.brut, 2) }}</td>
-            <td class="{{ num }} {{ small }}">{{ formatNumber(row.plafond, 2) }}</td>
-            <td class="{{ num }}">{{ formatNumber(row.netImposable, 2) }}</td>
-            <td class="{{ num }} {{ tiny }}">{{ formatNumber(row.charges, 2) }}</td>
-            <td class="{{ num }}">{{ formatNumber(row.cout, 2) }}</td>
-            <td class="{{ num }} {{ small }}">{{ formatNumber(row.allegements, 2) }}</td>
+            <td class="{{ _num }}">{{ formatNumber(row.heures, 2) }}</td>
+            <td class="{{ _num }} {{ _tiny }}">{{ formatNumber(row.heuresSup, 2) }}</td>
+            <td class="{{ _num }}">{{ formatNumber(row.brut, 2) }}</td>
+            <td class="{{ _num }} {{ _small }}">{{ formatNumber(row.plafond, 2) }}</td>
+            <td class="{{ _num }}">{{ formatNumber(row.netImposable, 2) }}</td>
+            <td class="{{ _num }} {{ _tiny }}">{{ formatNumber(row.charges, 2) }}</td>
+            <td class="{{ _num }}">{{ formatNumber(row.cout, 2) }}</td>
+            <td class="{{ _num }} {{ _small }}">{{ formatNumber(row.allegements, 2) }}</td>
           </tr>
         }
       </tbody>
@@ -261,29 +261,29 @@
       <table class="border-collapse text-[length:--spacing(2.25)]">
         <thead>
           <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-2">
-            <th class="{{ th }} text-left">Congés</th>
+            <th class="{{ _th }} text-left">Congés</th>
             @for (c of conges; track c.periode) {
-              <th class="{{ th }} text-right">{{ c.periode }}</th>
+              <th class="{{ _th }} text-right">{{ c.periode }}</th>
             }
           </tr>
         </thead>
         <tbody class="[&>tr>td]:py-0.5 [&>tr>td]:px-2">
           <tr class="border-b border-neutral-300">
             <td>Acquis</td>
-            @for (c of conges; track c.periode) { <td class="{{ num }}">{{ formatNumber(c.acquis, 2) }}</td> }
+            @for (c of conges; track c.periode) { <td class="{{ _num }}">{{ formatNumber(c.acquis, 2) }}</td> }
           </tr>
           <tr class="border-b border-neutral-300">
             <td>Pris</td>
-            @for (c of conges; track c.periode) { <td class="{{ num }}">{{ formatNumber(c.pris, 2) }}</td> }
+            @for (c of conges; track c.periode) { <td class="{{ _num }}">{{ formatNumber(c.pris, 2) }}</td> }
           </tr>
           <tr class="font-semibold">
             <td>Solde</td>
-            @for (c of conges; track c.periode) { <td class="{{ num }}">{{ formatNumber(c.acquis - c.pris, 2) }}</td> }
+            @for (c of conges; track c.periode) { <td class="{{ _num }}">{{ formatNumber(c.acquis - c.pris, 2) }}</td> }
           </tr>
         </tbody>
       </table>
       <div class="self-end flex items-baseline justify-between gap-x-4 flex-wrap px-4 py-2 border border-neutral-900">
-        <span class="font-display font-bold text-[length:--spacing(4.5)] tabular-nums">Net payé : {{ formatMoney(netPaye, 'EUR') }}</span>
+        <span class="font-display font-bold text-[length:--spacing(4.5)] tabular-nums">Net payé : {{ formatMoney(_netPaye, 'EUR') }}</span>
         <span class="text-[length:--spacing(2.25)] text-neutral-500">Paiement le {{ formatDate(paiement.date, 'dd/MM/yyyy') }} par {{ paiement.mode.toLowerCase() }}</span>
       </div>
     </section>

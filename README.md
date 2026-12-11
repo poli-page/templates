@@ -11,6 +11,7 @@ All official Poli Page templates
 - In `crazy`, every variable a template declares with `@let` starts with `_` (`_palette`, `_labels`…), so it never hides a field of the data; `_` alone holds the labels.
 - Adds the IBM Plex Mono and Stardos Stencil fonts, used by `crazy`.
 - Every fonts folder ships an `OFL.txt`: the SIL Open Font License, with the copyright line of each family.
+- In `showcase`, `getting-started` and `playground`, every variable a template declares with `@let` starts with `_` (`_total`, `_rows`…), so it never hides a field of the data. Lesson 02 of `getting-started` teaches it.
 
 ### 0.11.0
 

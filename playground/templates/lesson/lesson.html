@@ -199,8 +199,8 @@
 						}
 					}
 
-					@let taxAmount = invoice.subtotal * invoice.taxRate;
-					@let totalDue = invoice.subtotal + taxAmount;
+					@let _taxAmount = invoice.subtotal * invoice.taxRate;
+					@let _totalDue = invoice.subtotal + _taxAmount;
 
 					<tr class="border-t-2 border-gray-200">
 						<td colspan="5" class="py-2.5 px-4 text-right font-medium text-slate-500">
@@ -215,7 +215,7 @@
 							Sales Tax ({{ formatPercent(invoice.taxRate) }})
 						</td>
 						<td class="py-1.5 pr-5 pl-4 text-right text-slate-600">
-							{{ formatMoney(taxAmount, invoice.currency) }}
+							{{ formatMoney(_taxAmount, invoice.currency) }}
 						</td>
 					</tr>
 					<tr>
@@ -228,7 +228,7 @@
 						<td
 							class="bg-teal-600 py-3 pr-5 pl-4 text-right font-extrabold text-sm text-white rounded-br-md"
 						>
-							{{ formatMoney(totalDue, invoice.currency) }}
+							{{ formatMoney(_totalDue, invoice.currency) }}
 						</td>
 					</tr>
 				</tbody>

@@ -16,9 +16,9 @@
 
   Totals are computed from the lines: subtotal = sum of the line amounts.
 -->
-@let subtotal = sum(invoice.items, 'amount');
-@let taxAmount = round(subtotal * invoice.taxRate, 2);
-@let totalDue = subtotal + taxAmount;
+@let _subtotal = sum(invoice.items, 'amount');
+@let _taxAmount = round(_subtotal * invoice.taxRate, 2);
+@let _totalDue = _subtotal + _taxAmount;
 
 <div
   class="flex font-sans text-slate-700 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
@@ -202,17 +202,17 @@
         <div class="w-80 a6-portrait:w-full">
           <div class="flex justify-between py-2 px-5 border-b border-stone-200">
             <span class="font-medium text-slate-500">Subtotal</span>
-            <span class="font-semibold text-navy">{{ formatMoney(subtotal, invoice.currency) }}</span>
+            <span class="font-semibold text-navy">{{ formatMoney(_subtotal, invoice.currency) }}</span>
           </div>
           <div class="flex justify-between py-1.5 px-5 text-slate-500">
             <span>{{ invoice.taxLabel }} ({{ formatPercent(invoice.taxRate, 1) }})</span>
-            <span>{{ formatMoney(taxAmount, invoice.currency) }}</span>
+            <span>{{ formatMoney(_taxAmount, invoice.currency) }}</span>
           </div>
           <div
             class="flex justify-between items-baseline mt-1.5 py-3 px-5 bg-accent rounded-md text-white text-[length:--spacing(3.5)]"
           >
             <span class="font-bold">Total due</span>
-            <span class="font-extrabold">{{ formatMoney(totalDue, invoice.currency) }}</span>
+            <span class="font-extrabold">{{ formatMoney(_totalDue, invoice.currency) }}</span>
           </div>
         </div>
       </div>

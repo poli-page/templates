@@ -16,9 +16,9 @@
 
   The totals under the table are computed from the lines.
 -->
-@let lineCount = delivery.items.length;
-@let shippedUnits = sum(delivery.items, 'shipped');
-@let backorderUnits = sum(delivery.items, 'backorder');
+@let _lineCount = delivery.items.length;
+@let _shippedUnits = sum(delivery.items, 'shipped');
+@let _backorderUnits = sum(delivery.items, 'backorder');
 
 <div
   class="flex flex-col font-body text-slate-600 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
@@ -103,11 +103,11 @@
   <div class="flex-1 flex">
     <main class="flex-1 flex flex-col px-10 py-5 gap-5 a6:px-6 a6:py-4 a6:gap-4 min-w-0">
       <!-- Ship from, ship to -->
-      @let parties = [
+      @let _parties = [
         { label: 'From', icon: 'warehouse', tone: 'border-sky text-sky', name: company.name, address: company.address + ', ' + company.city, extraIcon: 'call', extra: company.phone },
         { label: 'Ship to', icon: 'location_on', tone: 'border-graphite/30 text-graphite/50', name: recipient.name, address: recipient.address + ', ' + recipient.city + ' ' + recipient.postalCode, extraIcon: 'person', extra: recipient.contact ? 'Attn: ' + recipient.contact : '' }
       ];
-      @for (p of parties; track p.label) {
+      @for (p of _parties; track p.label) {
         <div class="border-l-[3px] {{ p.tone }} pl-4 py-2">
           <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.22em] font-semibold mb-1 flex items-center gap-1">
             <poli-icon name="{{ p.icon }}" class="size-3.5" />
@@ -171,16 +171,16 @@
       <!-- Totals, computed from the lines -->
       <div class="poli-avoid-break -mt-2 pt-3 border-t-2 border-graphite flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[length:--spacing(2.5)]">
         <span class="flex items-baseline gap-1.5">
-          <span class="font-display font-bold text-graphite text-[length:--spacing(3.5)]">{{ lineCount }}</span>
+          <span class="font-display font-bold text-graphite text-[length:--spacing(3.5)]">{{ _lineCount }}</span>
           <span class="text-slate-400">lines</span>
         </span>
         <span class="flex items-center gap-1.5 text-slate-500">
           <span class="size-2 rounded-full bg-sky"></span>
-          Units shipped <strong class="text-graphite font-semibold">{{ shippedUnits }}</strong>
+          Units shipped <strong class="text-graphite font-semibold">{{ _shippedUnits }}</strong>
         </span>
         <span class="flex items-center gap-1.5 text-slate-500">
           <span class="size-2 rounded-full bg-amber-400"></span>
-          On backorder <strong class="text-amber-600 font-semibold">{{ backorderUnits }}</strong>
+          On backorder <strong class="text-amber-600 font-semibold">{{ _backorderUnits }}</strong>
         </span>
       </div>
 

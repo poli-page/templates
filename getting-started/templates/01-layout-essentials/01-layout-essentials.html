@@ -5,7 +5,7 @@
 	current part with page conditionals. Type and spacing follow the page
 	format through --poli-scale (see tailwind.css).
 -->
-@let outline = ['Intro', 'Headers', 'Conditionals', 'Numbers', 'Icons', 'Assets', 'Breaks'];
+@let _outline = ['Intro', 'Headers', 'Conditionals', 'Numbers', 'Icons', 'Assets', 'Breaks'];
 <div class="flex flex-col font-inter text-base text-ink px-8 py-6">
 	<header class="poli-header poli-first flex items-center justify-between gap-4 pb-4">
 		<span class="py-1 px-3 rounded-full bg-primary text-sm tracking-widest text-white">LESSON 01 · LAYOUT ESSENTIALS</span>
@@ -22,17 +22,17 @@
 			<p class="text-5xl">{{ poli.currentPage }}</p>
 			<!-- Three outlines, one per part: each page shows the one its conditionals allow. -->
 			<ul class="poli-first flex flex-col gap-1 pt-6 text-sm font-semibold text-muted">
-				@for (item of outline; track item) {
+				@for (item of _outline; track item) {
 					<li class="{{ $index === 0 ? 'text-primary' : '' }}">{{ item }}</li>
 				}
 			</ul>
 			<ul class="poli-not-first poli-not-last flex flex-col gap-1 pt-6 text-sm font-semibold text-muted">
-				@for (item of outline; track item) {
+				@for (item of _outline; track item) {
 					<li class="{{ $index >= 1 && $index <= 3 ? 'text-primary' : '' }}">{{ item }}</li>
 				}
 			</ul>
 			<ul class="poli-last flex flex-col gap-1 pt-6 text-sm font-semibold text-muted">
-				@for (item of outline; track item) {
+				@for (item of _outline; track item) {
 					<li class="{{ $index >= 4 ? 'text-primary' : '' }}">{{ item }}</li>
 				}
 			</ul>

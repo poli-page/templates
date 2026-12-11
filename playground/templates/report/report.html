@@ -16,7 +16,7 @@
 	The chart scale is the largest quarterly revenue of the products, so the
 	longest bar always fills the row.
 -->
-@let chartMax = max(sortBy(report.products, 'q1', 'desc')[0].q1, sortBy(report.products, 'q2', 'desc')[0].q2);
+@let _chartMax = max(sortBy(report.products, 'q1', 'desc')[0].q1, sortBy(report.products, 'q2', 'desc')[0].q2);
 
 <div
 	class="flex flex-col font-sans text-gray-800 text-[length:--spacing(3.5)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
@@ -92,16 +92,16 @@
 			</div>
 			<div class="space-y-2">
 				@for (product of report.products; track product.name) {
-					@let change = product.q2 / product.q1 - 1;
-					@let bar = change >= 0 ? 'bg-indigo-600' : 'bg-red-600';
+					@let _change = product.q2 / product.q1 - 1;
+					@let _bar = _change >= 0 ? 'bg-indigo-600' : 'bg-red-600';
 					<div class="flex items-center gap-3 text-[length:--spacing(3)]">
 						<div class="w-20 text-slate-600 text-right shrink-0 font-medium">{{ product.shortName }}</div>
 						<div class="flex-1 flex flex-col gap-0.5">
-							<div class="h-2.5 {{ bar }}/40 rounded-sm w-[{{ product.q1 / chartMax * 100 }}%]"></div>
-							<div class="h-2.5 {{ bar }} rounded-sm w-[{{ product.q2 / chartMax * 100 }}%]"></div>
+							<div class="h-2.5 {{ _bar }}/40 rounded-sm w-[{{ product.q1 / _chartMax * 100 }}%]"></div>
+							<div class="h-2.5 {{ _bar }} rounded-sm w-[{{ product.q2 / _chartMax * 100 }}%]"></div>
 						</div>
-						<div class="w-14 text-right shrink-0 font-semibold {{ change >= 0 ? 'text-green-600' : 'text-red-600' }}">
-							{{ change >= 0 ? '+' : '' }}{{ formatPercent(change) }}
+						<div class="w-14 text-right shrink-0 font-semibold {{ _change >= 0 ? 'text-green-600' : 'text-red-600' }}">
+							{{ _change >= 0 ? '+' : '' }}{{ formatPercent(_change) }}
 						</div>
 					</div>
 				}
@@ -125,23 +125,23 @@
 				</thead>
 				<tbody>
 					@for (product of report.products; track product.name) {
-						@let change = product.q2 / product.q1 - 1;
+						@let _change = product.q2 / product.q1 - 1;
 						<tr class="border-b border-slate-100 even:bg-indigo-50/50 [&>td]:py-2 [&>td]:px-3">
 							<td class="font-medium">{{ product.name }}</td>
 							<td class="text-right whitespace-nowrap">{{ formatMoney(product.q1, report.currency, 0) }}</td>
 							<td class="text-right whitespace-nowrap">{{ formatMoney(product.q2, report.currency, 0) }}</td>
-							<td class="text-right font-semibold {{ change >= 0 ? 'text-green-600' : 'text-red-600' }}">
-								{{ change >= 0 ? '+' : '' }}{{ formatPercent(change) }}
+							<td class="text-right font-semibold {{ _change >= 0 ? 'text-green-600' : 'text-red-600' }}">
+								{{ _change >= 0 ? '+' : '' }}{{ formatPercent(_change) }}
 							</td>
 						</tr>
 					}
 					<tr class="font-bold text-indigo-700 border-t-2 border-indigo-600 [&>td]:py-2 [&>td]:px-3">
-						@let q1Total = sum(report.products, 'q1');
-						@let q2Total = sum(report.products, 'q2');
+						@let _q1Total = sum(report.products, 'q1');
+						@let _q2Total = sum(report.products, 'q2');
 						<td>Total</td>
-						<td class="text-right whitespace-nowrap">{{ formatMoney(q1Total, report.currency, 0) }}</td>
-						<td class="text-right whitespace-nowrap">{{ formatMoney(q2Total, report.currency, 0) }}</td>
-						<td class="text-right">+{{ formatPercent(q2Total / q1Total - 1) }}</td>
+						<td class="text-right whitespace-nowrap">{{ formatMoney(_q1Total, report.currency, 0) }}</td>
+						<td class="text-right whitespace-nowrap">{{ formatMoney(_q2Total, report.currency, 0) }}</td>
+						<td class="text-right">+{{ formatPercent(_q2Total / _q1Total - 1) }}</td>
 					</tr>
 				</tbody>
 			</table>
@@ -176,20 +176,20 @@
 				</thead>
 				<tbody>
 					@for (region of report.regions; track region.name) {
-						@let h1 = region.q1 + region.q2;
+						@let _h1 = region.q1 + region.q2;
 						<tr class="border-b border-slate-100 even:bg-indigo-50/50 [&>td]:py-2 [&>td]:px-2 [&>td]:text-right">
 							<td class="text-left! font-medium">{{ region.name }}</td>
 							<td class="a5:w-0! a5:p-0! a5:border-0! a5:text-[0px]! a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ formatMoney(region.q1, report.currency, 0) }}</td>
 							<td class="a5:w-0! a5:p-0! a5:border-0! a5:text-[0px]! a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ formatMoney(region.q2, report.currency, 0) }}</td>
-							<td class="font-bold whitespace-nowrap">{{ formatMoney(h1, report.currency, 0) }}</td>
+							<td class="font-bold whitespace-nowrap">{{ formatMoney(_h1, report.currency, 0) }}</td>
 							<td class="font-semibold {{ region.yoyGrowth > 0 ? 'text-green-600' : 'text-red-600' }}">
 								{{ region.yoyGrowth > 0 ? '+' : '' }}{{ formatPercent(region.yoyGrowth / 100) }}
 							</td>
 							<td class="a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ formatPercent(region.margin / 100) }}</td>
 							<td class="a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ region.headcount }}</td>
-							<td class="a5:w-0! a5:p-0! a5:border-0! a5:text-[0px]! a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ formatMoney(h1 / region.headcount, report.currency, 0) }}</td>
+							<td class="a5:w-0! a5:p-0! a5:border-0! a5:text-[0px]! a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ formatMoney(_h1 / region.headcount, report.currency, 0) }}</td>
 							<td class="a6:w-0! a6:p-0! a6:border-0! a6:text-[0px]!">{{ formatMoney(region.pipeline, report.currency, 0) }}</td>
-							<td class="a6-portrait:w-0! a6-portrait:p-0! a6-portrait:border-0! a6-portrait:text-[0px]!">{{ formatNumber(region.pipeline / h1, 1) }}&times;</td>
+							<td class="a6-portrait:w-0! a6-portrait:p-0! a6-portrait:border-0! a6-portrait:text-[0px]!">{{ formatNumber(region.pipeline / _h1, 1) }}&times;</td>
 							<td>{{ region.nps }}</td>
 						</tr>
 					}
