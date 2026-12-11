@@ -1,0 +1,25 @@
+{
+  "template": {
+    "name": "pg-tournesol",
+    "template": "pg-tournesol.html",
+    "mock": "pg-tournesol.json"
+  },
+  "images": [],
+  "fonts": [
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 800
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+<!--
+	Synesthetic scores: each piece from the data as a coloured staff (one hue
+	per note name), then the same notes as a piano roll. One piece per page
+	or more; the header and the page numbers repeat from page 2.
+
+	Scale: --spacing is 1 mm in A4, 1.414 mm in A3 (A4 scaled by √2), 0.86 mm
+	in A5 and 0.74 mm in A6. The staff svg takes the full width, so its height
+	follows the format; the number of measures per row is set per format so
+	that the notes keep a readable size: 6 in A3, A4 and A5 landscape, 2 in
+	A6 portrait, 4 elsewhere. A row never splits.
+
+	The treble clef is drawn in the staff svg (no icon or font needed).
+-->
+<div
+	class="relative z-10 flex flex-col font-sans text-[#1b1b22] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
+>
+	<!-- Paper, on every page. -->
+	<div class="poli-watermark absolute inset-0 bg-[#fdfcf8]" aria-hidden="true"></div>
+	@let steps = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+	<div
+		class="poli-header poli-not-first flex justify-between border-b border-[#1b1b22]/10 px-14 pt-8 pb-2 text-[length:--spacing(2.4)] a6:px-9 a6:pt-6 uppercase tracking-[0.35em] text-[#1b1b22]/50"
+	>
+		<span>{{ collection }}</span>
+		<span>do ré mi fa sol la si</span>
+	</div>
+	<div class="poli-footer flex justify-center px-14 pt-2 pb-7 text-[length:--spacing(2.4)] a6:pb-5 text-[#1b1b22]/50">
+		<poli-page-numbers />
+	</div>
+
+	<main class="px-14 a6:px-9">
+		@for (piece of pieces; track $index) {
+			<section class="{{ $first ? 'pt-10 a6:pt-7' : 'poli-break pt-6' }}">
+				<div class="poli-avoid-break">
+					<div
+						class="font-script text-[length:--spacing(13)] leading-tight a6:text-[length:--spacing(11)] a3-landscape:text-[length:--spacing(10)] a4-landscape:text-[length:--spacing(10)] a5-landscape:text-[length:--spacing(10)]"
+					>
+						{{ piece.title }}
+					</div>
+					<div class="flex flex-wrap justify-between gap-x-4 text-[length:--spacing(2.8)] text-[#1b1b22]/60">
+						<span class="italic">{{ piece.composer }}</span>
+						<span class="font-mono">{{ piece.tempo }} · {{ piece.measures.length }} mesures</span>
+					</div>
+					<div class="mt-3 flex gap-1.2">
+						@for (k of ['C', 'D', 'E', 'F', 'G', 'A', 'B']; track k) {
+							<div class="h-1.4 flex-1 rounded-full bg-[oklch(0.68_0.17_{{ palette[k] }})]"></div>
+						}
+					</div>
+				</div>
+				<!--
+					The staff, laid out three ways (only one shows): 6 measures a row
+					in A3, A4 and A5 landscape, 2 a row in A6 portrait, 4 elsewhere.
+				-->
+				@for (
+					layout of [
+						{ per: 6, show: 'hidden a3-landscape:block a4-landscape:block a5-landscape:block' },
+						{ per: 4, show: 'a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-portrait:hidden' },
+						{ per: 2, show: 'hidden a6-portrait:block' },
+					];
+					track $index
+				) {
+					@let perRow = layout.per;
+					<div class="{{ layout.show }}">
+						@for (row of range(ceil(piece.measures.length / perRow)); track row) {
+							<div class="poli-avoid-break mt-5 a6:mt-2 a3-landscape:mt-1 a4-landscape:mt-1 a5-landscape:mt-1">
+								<svg viewBox="-18 -8 {{ 30 + perRow * 82 }} 74" class="block w-full">
+									@for (y of [20, 25, 30, 35, 40]; track y) {
+										<line
+											x1="-16"
+											y1="{{ y }}"
+											x2="{{ 12 + min(perRow, piece.measures.length - row * perRow) * 82 }}"
+											y2="{{ y }}"
+											stroke="#1b1b22"
+											stroke-width="0.45"
+										/>
+									}
+									<!-- Treble clef, curled around the G line (y = 35). -->
+									<g transform="translate(-8 35)">
+										<path
+											d="M1.5 1.5 C-1 2 -2.5 -1 0 -2.5 C3.5 -4 6.5 -1 5.5 2.5 C4.5 6 -1 7 -4 4 C-7 1 -5.5 -5 -1.5 -9 C2 -12.5 4.5 -16 3.5 -20 C2.8 -23 0.5 -22.5 0 -19 L2.5 10 C3 13.5 0 15 -2 13.5"
+											fill="none"
+											stroke="#1b1b22"
+											stroke-width="1.2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+										<circle cx="-1.6" cy="12.2" r="1.5" fill="#1b1b22" />
+									</g>
+									@if (row === 0) {
+										<text x="2" y="29" class="fill-[#1b1b22] font-serif text-[10px]">4</text>
+										<text x="2" y="39.5" class="fill-[#1b1b22] font-serif text-[10px]">4</text>
+									}
+									@for (j of range(perRow); track j) {
+										@let mi = row * perRow + j;
+										@if (mi < piece.measures.length) {
+											@let m = piece.measures[mi];
+											@let mx = 12 + j * 82;
+											<text x="{{ mx + 1 }}" y="15" class="fill-[#1b1b22]/40 font-mono text-[3.4px]">{{ mi + 1 }}</text>
+											@for (note of m.notes; track $index) {
+												@let beat = sum(m.notes.slice(0, $index), 'd');
+												@let letter = note.n[0];
+												@let sharp = note.n[1] === '#';
+												@let step = steps[letter] + 7 * +note.n[note.n.length - 1];
+												@let x = mx + 9 + beat * 17.5;
+												@let y = 40 - (step - 30) * 2.5;
+												@let up = step < 34;
+												@let color = 'oklch(0.6 0.19 ' + palette[letter] + ')';
+												@let open = note.d >= 2;
+												@if (step <= 28) {
+													@for (k of range(floor((28 - step) / 2) + 1); track k) {
+														<line
+															x1="{{ x - 5.5 }}"
+															x2="{{ x + 5.5 }}"
+															y1="{{ 45 + k * 5 }}"
+															y2="{{ 45 + k * 5 }}"
+															stroke="#1b1b22"
+															stroke-width="0.45"
+														/>
+													}
+												}
+												@if (step >= 40) {
+													@for (k of range(floor((step - 40) / 2) + 1); track k) {
+														<line
+															x1="{{ x - 5.5 }}"
+															x2="{{ x + 5.5 }}"
+															y1="{{ 15 - k * 5 }}"
+															y2="{{ 15 - k * 5 }}"
+															stroke="#1b1b22"
+															stroke-width="0.45"
+														/>
+													}
+												}
+												<circle cx="{{ x }}" cy="{{ y }}" r="9" fill="{{ color }}" opacity="0.13" />
+												@if (sharp) {
+													<text x="{{ x - 9 }}" y="{{ y + 2.2 }}" class="fill-[#1b1b22] text-[7px] font-semibold">
+														#
+													</text>
+												}
+												<ellipse
+													cx="{{ x }}"
+													cy="{{ y }}"
+													rx="3.3"
+													ry="2.4"
+													class="[transform-box:fill-box] [transform-origin:center] rotate-[-20deg]"
+													fill="{{ open ? '#fdfcf8' : color }}"
+													stroke="{{ color }}"
+													stroke-width="{{ open ? 1.1 : 0 }}"
+												/>
+												@if (note.d === 1.5 || note.d === 3) {
+													<circle cx="{{ x + 5.5 }}" cy="{{ y - 1 }}" r="0.9" fill="{{ color }}" />
+												}
+												@if (note.d < 4) {
+													<line
+														x1="{{ up ? x + 3.1 : x - 3.1 }}"
+														x2="{{ up ? x + 3.1 : x - 3.1 }}"
+														y1="{{ y }}"
+														y2="{{ up ? y - 17 : y + 17 }}"
+														stroke="{{ color }}"
+														stroke-width="0.8"
+													/>
+													@if (note.d === 0.5) {
+														<path
+															d="M{{ up ? x + 3.1 : x - 3.1 }} {{ up ? y - 17 : y + 17 }} q 5 {{ up ? 4 : -4 }} 3.5 {{
+																up ? 10 : -10
+															}}"
+															fill="none"
+															stroke="{{ color }}"
+															stroke-width="0.9"
+														/>
+													}
+												}
+												@if (note.l) {
+													<text x="{{ x }}" y="60" text-anchor="middle" class="fill-[#1b1b22]/80 text-[4.2px] italic">
+														{{ note.l }}
+													</text>
+												}
+											}
+											@let last = mi === piece.measures.length - 1;
+											<line
+												x1="{{ mx + 80 }}"
+												x2="{{ mx + 80 }}"
+												y1="20"
+												y2="40"
+												stroke="#1b1b22"
+												stroke-width="{{ last ? 0.6 : 0.45 }}"
+											/>
+											@if (last) {
+												<rect x="{{ mx + 80.8 }}" y="20" width="1.6" height="20" fill="#1b1b22" />
+											}
+										}
+									}
+								</svg>
+							</div>
+						}
+					</div>
+				}
+				<div class="poli-avoid-break mt-8 a3-landscape:mt-4 a4-landscape:mt-4 a5-landscape:mt-4 a6:mt-4">
+					<div class="mb-2 text-[length:--spacing(2.4)] uppercase tracking-[0.35em] text-[#1b1b22]/50">
+						Piano roll · le même JSON, vu de côté
+					</div>
+					@let totalBeats = piece.measures.length * 4;
+					<svg
+						viewBox="0 0 {{ totalBeats * 4 }} 54"
+						preserveAspectRatio="none"
+						class="block h-26 w-full rounded-[--spacing(1.5)] bg-[#1b1b22] a3-landscape:h-14 a4-landscape:h-14 a5-landscape:h-14 a6:h-16 a6-landscape:h-11"
+					>
+						@for (mm of piece.measures; track $index) {
+							@let mIndex = $index;
+							@for (note of mm.notes; track $index) {
+								@let beat = mIndex * 4 + sum(mm.notes.slice(0, $index), 'd');
+								@let step = steps[note.n[0]] + 7 * +note.n[note.n.length - 1];
+								<rect
+									x="{{ beat * 4 + 0.3 }}"
+									y="{{ 50 - (step - 24) * 2.4 }}"
+									width="{{ note.d * 4 - 0.6 }}"
+									height="2.2"
+									rx="0.8"
+									fill="oklch(0.72 0.18 {{ palette[note.n[0]] }})"
+								/>
+							}
+						}
+					</svg>
+				</div>
+			</section>
+		}
+	</main>
+</div>

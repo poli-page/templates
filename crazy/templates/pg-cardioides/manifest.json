@@ -1,0 +1,15 @@
+{
+  "template": {
+    "name": "pg-cardioides",
+    "template": "pg-cardioides.html",
+    "mock": "pg-cardioides.json"
+  },
+  "images": [],
+  "fonts": [
+    {
+      "family": "DM Serif Display",
+      "src": "fonts/dm-serif-display-latin.woff2",
+      "weight": 400
+    }
+  ]
+}

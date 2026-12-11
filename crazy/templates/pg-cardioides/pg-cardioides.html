@@ -1,0 +1,59 @@
+<!--
+	Multiplication tables on a circle: for each k, 200 chords join point i to
+	point k·i mod 200. Twelve drawings (k = 2 to 13), drawn by CSS alone.
+
+	Scale: --spacing is 1 mm in A4, 1.414 mm in A3 (A4 scaled by √2), 0.86 mm
+	in A5 and 0.74 mm in A6; margins, gaps and type follow it. No container
+	has a fixed height: the format gives the page and the engine paginates.
+
+	Each drawing is an unbreakable figure; the format sets how many columns and
+	how big a drawing is, so that whole rows fit a page:
+	- A3 and A4 portrait: 3 x 4, one page;
+	- A3 and A4 landscape: 4 x 3, one page;
+	- A5 portrait: 2 x 2 per page, 3 pages;
+	- A5 landscape: 3 x 2 per page, 2 pages;
+	- A6 portrait: 2 x 2 per page, 3 pages;
+	- A6 landscape: 3 per page, 4 pages.
+	From page 2 a slim header recalls the title; the caption closes every page.
+-->
+<div class="relative z-10 flex flex-col font-serif text-[#1d1a16] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
+	<!-- Paper, on every page. -->
+	<div class="poli-watermark absolute inset-0 bg-[#f4efe6]" aria-hidden="true"></div>
+
+	<!-- Pages 2 and after: a reminder of the title. -->
+	<div class="poli-header poli-not-first mx-12 flex items-baseline justify-between border-b-[length:--spacing(0.3)] border-[#1d1a16]/50 pt-8 pb-2 a6:mx-8 a6:pt-6">
+		<div class="text-[length:--spacing(4.5)] italic">Tables de multiplication</div>
+		<div class="text-[length:--spacing(2.6)] tracking-[0.3em] uppercase">i → k·i mod 200</div>
+	</div>
+
+	<header class="mx-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-[length:--spacing(0.4)] border-[#1d1a16] pt-11 pb-3 a6:mx-8 a6:pt-8">
+		<div class="text-[length:--spacing(11)] leading-none font-bold italic a6:text-[length:--spacing(9)] a6-landscape:text-[length:--spacing(8)]">Tables de multiplication</div>
+		<div class="text-[length:--spacing(3)] tracking-[0.3em] uppercase">i → k·i mod 200</div>
+	</header>
+
+	<main
+		class="mx-12 grid justify-center gap-x-6 gap-y-3 pt-6 pb-2 [grid-template-columns:repeat(3,auto)] a6:mx-8 a3-landscape:[grid-template-columns:repeat(4,auto)] a4-landscape:[grid-template-columns:repeat(4,auto)] a5-portrait:[grid-template-columns:repeat(2,auto)] a6-portrait:[grid-template-columns:repeat(2,auto)] a3-landscape:gap-x-10 a4-landscape:gap-x-10 a5:gap-x-10 a5:gap-y-6 a6:gap-x-8 a6:gap-y-5"
+	>
+		@for (k of range(2, 14); track k) {
+			@let hue = (k * 31) % 360;
+			<figure class="poli-avoid-break flex flex-col items-center">
+				<div class="size-49 a3-landscape:size-46 a4-landscape:size-46 a5-portrait:size-62 a5-landscape:size-44 a6-portrait:size-56 a6-landscape:size-54">
+					<svg viewBox="-52 -52 104 104" class="block size-full">
+						<circle r="50" class="fill-none stroke-[#1d1a16]/20" stroke-width="0.3" />
+						@for (i of range(200); track i) {
+							@let a = i * 1.8;
+							@let d = ((k * i) % 200) * 1.8 - a;
+							<line x1="0" y1="0" x2="1" y2="0" vector-effect="non-scaling-stroke" class="stroke-[oklch(0.5_0.15_{{ hue + i * 0.6 }})] [stroke-width:0.25px] [transform:rotate({{ a }}deg)_translateX(50px)_rotate({{ 90 + d / 2 }}deg)_scaleX(calc(100*sin({{ d / 2 }}deg)))]" />
+						}
+					</svg>
+				</div>
+				<figcaption class="mt-1 text-[length:--spacing(3.2)] tracking-[0.2em]">× {{ k }}</figcaption>
+			</figure>
+		}
+	</main>
+
+	<!-- Every page: the caption, which also keeps the bottom margin. -->
+	<div class="poli-footer mx-12 pt-2 pb-8 text-center text-[length:--spacing(2.6)] text-[#1d1a16]/60 italic a6:mx-8 a6:pb-6">
+		2 400 cordes, dessinées par le CSS : rotate · translate · sin()
+	</div>
+</div>

@@ -1,0 +1,17 @@
+{
+	"locale": "fr-FR",
+	"data": {
+		"title": "Rebonds",
+		"frames": 24,
+		"bounces": 3,
+		"sky": "#f2d9b8",
+		"ball": "#d9412b",
+		"captions": [
+			"Chaque page est une image. Découpez, empilez dans l'ordre, agrafez à gauche, feuilletez.",
+			"La hauteur suit une parabole, 4·u·(1−u), amortie à chaque rebond.",
+			"Au sol, la balle s'écrase : scale(1,45 ; 0,65), posée sur son point de contact.",
+			"Les points derrière la balle marquent sa place sur les images précédentes.",
+			"Le même livre s'imprime en A6, ou à plusieurs images par feuille, de l'A5 à l'A3."
+		]
+	}
+}

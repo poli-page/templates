@@ -299,6 +299,122 @@
           ]
         }
       ]
+    },
+    "crazy": {
+      "title": "Crazy",
+      "description": "Generative art and oddities, drawn by the engine alone",
+      "templates": [
+        {
+          "name": "pg-tournesol",
+          "description": "Sunflower: 1,400 seeds placed by the golden angle",
+          "suggestions": [
+            "Change 137.508 in the template to 137.6: the spirals fall apart.",
+            "Change range(1400) to range(400): a young flower with fewer seeds.",
+            "Switch to landscape: the caption moves beside the flower.",
+            "Switch to A6, then A3: the flower fills the page in both.",
+            "Change 0.27 in the seed colour: the rainbow tightens or spreads out."
+          ]
+        },
+        {
+          "name": "pg-cardioides",
+          "description": "Multiplication tables on a circle: twelve drawings in CSS alone",
+          "suggestions": [
+            "Change range(2, 14) to range(14, 26): twelve new drawings.",
+            "Change range(200) to range(60): fewer chords, the figures open up.",
+            "Switch to landscape: the grid turns from 3 x 4 to 4 x 3.",
+            "Switch to A6 portrait: the drawings flow onto more pages, one row at a time.",
+            "Change the 31 in the hue: the colour sequence changes."
+          ]
+        },
+        {
+          "name": "pg-sierpinski",
+          "description": "Pascal's triangle mod 2: a Sierpinski triangle, cell by cell",
+          "suggestions": [
+            "Change range(64) to range(32): a smaller triangle with bigger cells.",
+            "Switch to landscape: the triangle still fits the page whole.",
+            "Switch to A6, then A3: the composition fills the page in both.",
+            "Change 250 in the cell colour: the fractal changes hue.",
+            "Read the rule under the triangle: carry-free binary sums draw the fractal."
+          ]
+        },
+        {
+          "name": "pg-vortex",
+          "description": "Rings of text that shrink towards the centre, Poli Page in the eye",
+          "suggestions": [
+            "Change phrase in the template: every ring repeats your words.",
+            "Switch to A6, then A3: the page shows 6 rings, then 12.",
+            "Switch to landscape: the vortex stays centred on the page.",
+            "Change 0.84 to 0.9 in radius: the rings come closer together.",
+            "Change 22 in the ring colour: the hues spread differently from ring to ring."
+          ]
+        },
+        {
+          "name": "pg-vasarely",
+          "description": "Op art after Vasarely: a swelling checkerboard of 529 cells",
+          "suggestions": [
+            "Change cx and cy: the lens moves across the board.",
+            "Change n to 15: fewer, bigger cells.",
+            "Change 6.8 to 10: the bulge grows.",
+            "Switch to landscape: the caption moves beside the board.",
+            "Switch to A6, then A3: the board scales with the page."
+          ]
+        },
+        {
+          "name": "car-inspection",
+          "description": "Car inspection report: the car drawn from above, part by part",
+          "suggestions": [
+            "Set a part's status to repair in parts: it turns red on the car and in the table.",
+            "Set options.mode to wear: the car becomes a heat map of the wear values.",
+            "Set options.xray to false, then options.callouts to false: the drawing gets simpler.",
+            "Add a line to notes: it shows under the table.",
+            "Switch to A6 portrait: the car and the table split over the pages."
+          ]
+        },
+        {
+          "name": "radial-year",
+          "description": "A year on a circle: days, Moon phases and events around a wheel",
+          "suggestions": [
+            "Add an event to events with a date and a colour: it lands on its day.",
+            "Change year to 2028: the leap day appears and the Moon phases move.",
+            "Render the PDF today: an arrow points at today on the wheel.",
+            "Switch to landscape: the wheel moves left and the legend right.",
+            "Switch to A6 portrait: the legend and notes move to a second page."
+          ]
+        },
+        {
+          "name": "flipbook",
+          "description": "Flipbook: cut the cards, stack them, flip a bouncing ball",
+          "suggestions": [
+            "Change frames to 36: a smoother animation on more cards.",
+            "Change bounces to 5: the ball bounces more often.",
+            "Change ball and sky: the colours of every card follow.",
+            "Switch to A3 landscape: 8 cards per sheet.",
+            "Switch to A6 portrait: one card per page, ready to print."
+          ]
+        },
+        {
+          "name": "synesthesia",
+          "description": "Synesthetic scores: each note gets a colour, then a piano roll",
+          "suggestions": [
+            "Change a hue in palette: every note of that name changes colour.",
+            "Add a measure to a piece: the staff and the piano roll grow.",
+            "Add a piece to pieces: it starts on a new page.",
+            "Switch to A6 portrait: two measures per row, the notes stay readable.",
+            "Switch to landscape: six measures per row."
+          ]
+        },
+        {
+          "name": "code-city",
+          "description": "Code City: a night city where every floor is a barcode",
+          "suggestions": [
+            "Add a building to buildings with a name, a code and a height: it joins the skyline.",
+            "Change a roof to spire, peak, step or flat.",
+            "Change moon to your own URL: the QR code moon follows.",
+            "Change stars: the sky gets more crowded or emptier.",
+            "Switch to portrait, then A6: the city fills the page in every format."
+          ]
+        }
+      ]
     }
   }
 }

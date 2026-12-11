@@ -1,0 +1,110 @@
+{
+	"project": {
+		"name": "crazy",
+		"description": "Poli Page Crazy: generative art and oddities, drawn by the engine alone"
+	},
+	"fonts": [
+		{
+			"family": "Sora",
+			"src": "fonts/sora-latin.woff2",
+			"weight": 400
+		},
+		{
+			"family": "Sora",
+			"src": "fonts/sora-latin.woff2",
+			"weight": 600
+		},
+		{
+			"family": "Sora",
+			"src": "fonts/sora-latin.woff2",
+			"weight": 800
+		},
+		{
+			"family": "IBM Plex Mono",
+			"src": "fonts/ibm-plex-mono-400-latin.woff2",
+			"weight": 400
+		},
+		{
+			"family": "IBM Plex Mono",
+			"src": "fonts/ibm-plex-mono-600-latin.woff2",
+			"weight": 600
+		},
+		{
+			"family": "DM Serif Display",
+			"src": "fonts/dm-serif-display-latin.woff2",
+			"weight": 400
+		},
+		{
+			"family": "Dancing Script",
+			"src": "fonts/dancing-script-latin.woff2",
+			"weight": 400
+		},
+		{
+			"family": "Stardos Stencil",
+			"src": "fonts/stardos-stencil-400.woff2",
+			"weight": 400
+		}
+	],
+	"templates": [
+		{
+			"name": "pg-tournesol",
+			"template": "pg-tournesol.html",
+			"mock": "pg-tournesol.json"
+		},
+		{
+			"name": "pg-cardioides",
+			"template": "pg-cardioides.html",
+			"mock": "pg-cardioides.json"
+		},
+		{
+			"name": "pg-sierpinski",
+			"template": "pg-sierpinski.html",
+			"mock": "pg-sierpinski.json"
+		},
+		{
+			"name": "pg-vortex",
+			"template": "pg-vortex.html",
+			"mock": "pg-vortex.json"
+		},
+		{
+			"name": "pg-vasarely",
+			"template": "pg-vasarely.html",
+			"mock": "pg-vasarely.json"
+		},
+		{
+			"name": "car-inspection",
+			"template": "car-inspection.html",
+			"mock": "car-inspection.json",
+			"format": "A4",
+			"orientation": "portrait"
+		},
+		{
+			"name": "radial-year",
+			"template": "radial-year.html",
+			"mock": "radial-year.json",
+			"format": "A4",
+			"orientation": "portrait"
+		},
+		{
+			"name": "flipbook",
+			"template": "flipbook.html",
+			"mock": "flipbook.json",
+			"format": "A4",
+			"orientation": "portrait"
+		},
+		{
+			"name": "synesthesia",
+			"template": "synesthesia.html",
+			"mock": "synesthesia.json",
+			"format": "A4",
+			"orientation": "portrait"
+		},
+		{
+			"name": "code-city",
+			"template": "code-city.html",
+			"mock": "code-city.json",
+			"format": "A4",
+			"orientation": "landscape"
+		}
+	]
+}

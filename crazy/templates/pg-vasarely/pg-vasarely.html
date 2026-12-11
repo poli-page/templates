@@ -1,0 +1,48 @@
+<!--
+	Op-art after Vasarely: a 23 x 23 checkerboard whose rows and columns swell
+	under a lens, each cell holding a dot that turns round and warm inside it.
+	529 cells, no image.
+
+	The whole composition is a page-1 watermark, centred on the page in every
+	format without a fixed height. Every size is in --spacing units, set from
+	the short side of the page: 1 mm in A4, 1.414 mm in A3, 0.707 mm in A5,
+	0.5 mm in A6. The board is about 169 units square; the caption sits below
+	it in portrait and beside it in landscape.
+-->
+<div class="relative">
+<div class="poli-watermark poli-first absolute inset-0 grid place-content-center place-items-center gap-8 bg-[#e9e4d8] font-sans text-[#1c2541] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.707mm] a6:[--spacing:0.5mm] a3-landscape:grid-flow-col a4-landscape:grid-flow-col a5-landscape:grid-flow-col a6-landscape:grid-flow-col a3-landscape:gap-12 a4-landscape:gap-12 a5-landscape:gap-12 a6-landscape:gap-12">
+	@let n = 23;
+	@let cx = 13.2;
+	@let cy = 9.6;
+	<div class="flex flex-col shadow-[0_calc(var(--spacing)*2)_calc(var(--spacing)*6)_rgb(28_37_65/0.25)]" aria-label="Damier déformé par une loupe">
+		@for (y of range(n); track y) {
+			@let dy = (y - cy) / 7.5;
+			@let h = 4.4 + 6.8 * max(0, 1 - dy * dy);
+			<div class="flex">
+				@for (x of range(n); track x) {
+					@let dx = (x - cx) / 7.5;
+					@let w = 4.4 + 6.8 * max(0, 1 - dx * dx);
+					@let bulge = max(0, 1 - dx * dx - dy * dy);
+					@let dark = (x + y) % 2;
+					@let cell = dark ? 'bg-[#1c2541]' : 'bg-[#f1ead9]';
+					@let dot = dark ? 'bg-[oklch(0.74_0.17_' + round(30 + bulge * 90) + ')]' : 'bg-[#1c2541]';
+					<div class="flex h-[calc(var(--spacing)*{{ h }})] w-[calc(var(--spacing)*{{ w }})] items-center justify-center {{ cell }}">
+						<div class="size-[calc(var(--spacing)*{{ min(w, h) * (0.25 + bulge * 0.6) }})] {{ bulge > 0.05 ? 'rounded-full' : 'rotate-45' }} {{ dot }}"></div>
+					</div>
+				}
+			</div>
+		}
+	</div>
+
+	<div class="text-[length:--spacing(3)] tracking-[0.5em] uppercase a3-landscape:self-end a4-landscape:self-end a5-landscape:self-end a6-landscape:self-end a3-landscape:leading-[2.4] a4-landscape:leading-[2.4] a5-landscape:leading-[2.4] a6-landscape:leading-[2.4] a3-landscape:tracking-[0.4em] a4-landscape:tracking-[0.4em] a5-landscape:tracking-[0.4em] a6-landscape:tracking-[0.4em]">
+		529 cases<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />une loupe<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />zéro image
+	</div>
+</div>
+
+<!--
+	The page is the watermark above. The flow still needs one element with
+	text, or the engine emits no page at all: an empty div does not count, and
+	a watermark alone does not either.
+-->
+<h1 class="sr-only">Vasarely : 529 cases, une loupe, zéro image</h1>
+</div>
