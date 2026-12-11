@@ -4,6 +4,18 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.11.0
+
+Every template except the IRS Form W-9 and the Cerfa now lays out cleanly in every page format and orientation, from A6 to A3, Letter included.
+
+- `index.json`: each template carries `suggestions`: five things to try in it.
+- Showcase: invoice, contract, report, certificate, delivery note and pay slip scale their type and spacing to the page format; wide tables drop secondary columns on small pages instead of overflowing.
+- Showcase: new `bulletin-de-paie`, a French pay slip written in French. `pay-slip` is a US pay statement in English.
+- Showcase: `pay-slip` and `bulletin-de-paie` show a watermark under any locale but `en-US` and `fr-FR` respectively; `form-w9` and `cerfa-15776` show one off US Letter portrait and A4 portrait, or off their locale.
+- Playground: the demos fit every format; `header-sidebar-main-footer` no longer puts `poli-flow` on its main column, which the editor rejects; new `lesson`, the invoice the playground Learn panel walks through.
+- Structures: the layouts fit every format.
+- Getting started: the three lessons are rewritten. Each shows its results live, fits one page in every format, and lesson 03 explains how a template adapts to the page format.
+
 ### 0.10.4
 
 - The getting-started `welcome` template greets the `name` sent in the render data ("Welcome, <name>"), and falls back to "Welcome to Poli Page" when it is absent. Its mock now sends `{ "name": "SDK Demo" }`, as the SDK demos do.
