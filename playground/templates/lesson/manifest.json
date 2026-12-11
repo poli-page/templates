@@ -1,0 +1,11 @@
+{
+  "template": {
+    "name": "lesson",
+    "template": "lesson.html",
+    "mock": "lesson.json",
+    "format": "A4",
+    "orientation": "portrait"
+  },
+  "images": [],
+  "fonts": []
+}

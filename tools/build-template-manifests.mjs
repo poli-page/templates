@@ -174,6 +174,16 @@ const CONFIG = {
 						'Change report.date: the year in the footer and the date follow.',
 					],
 				},
+				lesson: {
+					description: 'Invoice used by the playground Learn panel, with a marker for each step',
+					suggestions: [
+						'Follow the Learn panel: each step tells you which line to change.',
+						'Replace the step 3 comment with a poli-watermark element: it shows on every page.',
+						'Add an item to a group in invoice.groups: a new row appears in the table.',
+						'Switch to Letter: the invoice keeps its layout.',
+						'Set paid to true in the data: a PAID stamp appears on the first page.',
+					],
+				},
 			},
 		},
 		'getting-started': {
