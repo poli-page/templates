@@ -21,73 +21,90 @@
 	class="relative z-10 flex flex-col font-sans text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
 	@let palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
-	<!-- Labels in English and French, picked by the document locale (English otherwise). -->
-	@let labels = {
-		en: {
-			parts: {
-				bumperFront: 'Front bumper',
-				hood: 'Hood',
-				windshield: 'Windshield',
-				roof: 'Glass roof',
-				rearWindow: 'Rear window',
-				trunk: 'Trunk',
-				bumperRear: 'Rear bumper',
-				doorFrontLeft: 'Front left door',
-				doorRearLeft: 'Rear left door',
-				doorFrontRight: 'Front right door',
-				doorRearRight: 'Rear right door',
-				wheelFL: 'Front left tyre',
-				wheelFR: 'Front right tyre',
-				wheelRL: 'Rear left tyre',
-				wheelRR: 'Rear right tyre',
-				mirrorLeft: 'Left mirror',
-				mirrorRight: 'Right mirror',
-				headlights: 'Headlights',
-				taillights: 'Taillights'
+	<!-- Labels in English and French, picked by the document locale (English otherwise). The data gives the mileage in kilometres: English shows it in miles. -->
+	@let labels =
+		{
+			en: {
+				parts: {
+					bumperFront: 'Front bumper',
+					hood: 'Hood',
+					windshield: 'Windshield',
+					roof: 'Glass roof',
+					rearWindow: 'Rear window',
+					trunk: 'Trunk',
+					bumperRear: 'Rear bumper',
+					doorFrontLeft: 'Front left door',
+					doorRearLeft: 'Rear left door',
+					doorFrontRight: 'Front right door',
+					doorRearRight: 'Rear right door',
+					wheelFL: 'Front left tyre',
+					wheelFR: 'Front right tyre',
+					wheelRL: 'Rear left tyre',
+					wheelRR: 'Rear right tyre',
+					mirrorLeft: 'Left mirror',
+					mirrorRight: 'Right mirror',
+					headlights: 'Headlights',
+					taillights: 'Taillights',
+				},
+				words: {
+					ok: 'Compliant',
+					watch: 'To monitor',
+					repair: 'To repair',
+					replaced: 'Replaced',
+					unknown: 'Not checked',
+				},
+				report: 'Inspection report',
+				wearMap: 'wear map',
+				partStatus: 'part status',
+				battery: 'BATTERY 82 kWh',
+				noWear: '0 % wear',
+				part: 'Part',
+				wear: 'Wear',
+				inspectedBy: 'Inspected by',
+				distanceUnit: 'mi',
+				distanceFactor: 0.621371,
 			},
-			words: { ok: 'Compliant', watch: 'To monitor', repair: 'To repair', replaced: 'Replaced', unknown: 'Not checked' },
-			report: 'Inspection report',
-			wearMap: 'wear map',
-			partStatus: 'part status',
-			battery: 'BATTERY 82 kWh',
-			noWear: '0 % wear',
-			part: 'Part',
-			wear: 'Wear',
-			inspectedBy: 'Inspected by'
-		},
-		fr: {
-			parts: {
-				bumperFront: 'Pare-chocs avant',
-				hood: 'Capot',
-				windshield: 'Pare-brise',
-				roof: 'Toit vitré',
-				rearWindow: 'Lunette arrière',
-				trunk: 'Coffre',
-				bumperRear: 'Pare-chocs arrière',
-				doorFrontLeft: 'Porte AVG',
-				doorRearLeft: 'Porte ARG',
-				doorFrontRight: 'Porte AVD',
-				doorRearRight: 'Porte ARD',
-				wheelFL: 'Pneu AVG',
-				wheelFR: 'Pneu AVD',
-				wheelRL: 'Pneu ARG',
-				wheelRR: 'Pneu ARD',
-				mirrorLeft: 'Rétro gauche',
-				mirrorRight: 'Rétro droit',
-				headlights: 'Phares',
-				taillights: 'Feux arrière'
+			fr: {
+				parts: {
+					bumperFront: 'Pare-chocs avant',
+					hood: 'Capot',
+					windshield: 'Pare-brise',
+					roof: 'Toit vitré',
+					rearWindow: 'Lunette arrière',
+					trunk: 'Coffre',
+					bumperRear: 'Pare-chocs arrière',
+					doorFrontLeft: 'Porte AVG',
+					doorRearLeft: 'Porte ARG',
+					doorFrontRight: 'Porte AVD',
+					doorRearRight: 'Porte ARD',
+					wheelFL: 'Pneu AVG',
+					wheelFR: 'Pneu AVD',
+					wheelRL: 'Pneu ARG',
+					wheelRR: 'Pneu ARD',
+					mirrorLeft: 'Rétro gauche',
+					mirrorRight: 'Rétro droit',
+					headlights: 'Phares',
+					taillights: 'Feux arrière',
+				},
+				words: {
+					ok: 'Conforme',
+					watch: 'À surveiller',
+					repair: 'À réparer',
+					replaced: 'Remplacé',
+					unknown: 'Non contrôlé',
+				},
+				report: "Rapport d'inspection",
+				wearMap: 'carte d’usure',
+				partStatus: 'état des pièces',
+				battery: 'BATTERIE 82 kWh',
+				noWear: '0 % usure',
+				part: 'Pièce',
+				wear: 'Usure',
+				inspectedBy: 'Inspecté par',
+				distanceUnit: 'km',
+				distanceFactor: 1,
 			},
-			words: { ok: 'Conforme', watch: 'À surveiller', repair: 'À réparer', replaced: 'Remplacé', unknown: 'Non contrôlé' },
-			report: 'Rapport d\'inspection',
-			wearMap: 'carte d’usure',
-			partStatus: 'état des pièces',
-			battery: 'BATTERIE 82 kWh',
-			noWear: '0 % usure',
-			part: 'Pièce',
-			wear: 'Usure',
-			inspectedBy: 'Inspecté par'
-		}
-	};
+		};
 	@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 	@let words = _.words;
 	@let icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
@@ -101,11 +118,32 @@
 		[
 			{ id: 'bumperFront', d: 'M52 30 Q100 8 148 30 L150 46 Q100 32 50 46 Z', lx: 100, ly: 22, side: 'R', ty: 22 },
 			{ id: 'hood', d: 'M50 48 Q100 34 150 48 L156 128 Q100 120 44 128 Z', lx: 100, ly: 86, side: 'R', ty: 76 },
-			{ id: 'windshield', d: 'M46 134 Q100 126 154 134 L146 172 Q100 166 54 172 Z', lx: 100, ly: 152, side: 'L', ty: 158 },
+			{
+				id: 'windshield',
+				d: 'M46 134 Q100 126 154 134 L146 172 Q100 166 54 172 Z',
+				lx: 100,
+				ly: 152,
+				side: 'L',
+				ty: 158,
+			},
 			{ id: 'roof', d: 'M56 176 Q100 170 144 176 L144 262 Q100 268 56 262 Z', lx: 100, ly: 220, side: 'L', ty: 220 },
-			{ id: 'rearWindow', d: 'M56 266 Q100 272 144 266 L150 296 Q100 304 50 296 Z', lx: 100, ly: 284, side: 'L', ty: 286 },
+			{
+				id: 'rearWindow',
+				d: 'M56 266 Q100 272 144 266 L150 296 Q100 304 50 296 Z',
+				lx: 100,
+				ly: 284,
+				side: 'L',
+				ty: 286,
+			},
 			{ id: 'trunk', d: 'M48 300 Q100 308 152 300 L150 372 Q100 384 50 372 Z', lx: 100, ly: 340, side: 'R', ty: 346 },
-			{ id: 'bumperRear', d: 'M50 376 Q100 388 150 376 L146 394 Q100 410 54 394 Z', lx: 100, ly: 396, side: 'R', ty: 400 },
+			{
+				id: 'bumperRear',
+				d: 'M50 376 Q100 388 150 376 L146 394 Q100 410 54 394 Z',
+				lx: 100,
+				ly: 396,
+				side: 'R',
+				ty: 400,
+			},
 			{ id: 'doorFrontLeft', d: 'M40 132 L52 132 L52 218 L36 218 Z', lx: 44, ly: 175, side: 'L', ty: 182 },
 			{ id: 'doorRearLeft', d: 'M36 222 L52 222 L52 298 L42 298 Z', lx: 45, ly: 260, side: 'L', ty: 262 },
 			{ id: 'doorFrontRight', d: 'M148 132 L160 132 L164 218 L148 218 Z', lx: 156, ly: 175, side: 'R', ty: 175 },
@@ -143,7 +181,14 @@
 				ty: 322,
 			},
 			{ id: 'mirrorLeft', d: 'M24 138 Q30 132 40 136 L40 146 Q30 148 24 144 Z', lx: 32, ly: 141, side: 'L', ty: 134 },
-			{ id: 'mirrorRight', d: 'M176 138 Q170 132 160 136 L160 146 Q170 148 176 144 Z', lx: 168, ly: 141, side: 'R', ty: 138 },
+			{
+				id: 'mirrorRight',
+				d: 'M176 138 Q170 132 160 136 L160 146 Q170 148 176 144 Z',
+				lx: 168,
+				ly: 141,
+				side: 'R',
+				ty: 138,
+			},
 			{
 				id: 'headlights',
 				d: 'M56 36 Q66 30 78 32 L76 42 Q66 42 56 44 Z M144 36 Q134 30 122 32 L124 42 Q134 42 144 44 Z',
@@ -169,9 +214,7 @@
 	<!-- Pages 2 and after: a slim reminder of the vehicle and the page number. -->
 	<div class="poli-header poli-not-first flex items-center justify-between bg-[#16181d] px-12 py-3 text-white a6:px-8">
 		<div class="font-bold">{{ vehicle.model }}</div>
-		<div class="font-mono text-white/70">
-			{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}
-		</div>
+		<div class="font-mono text-white/70">{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}</div>
 	</div>
 
 	<header
@@ -191,7 +234,7 @@
 			>
 				{{ vehicle.plate }}
 			</div>
-			<div>{{ formatNumber(vehicle.mileage, 0) }} km · {{ formatDate(vehicle.inspectedAt, 'd MMM y') }}</div>
+			<div>{{ formatNumber(vehicle.mileage * _.distanceFactor, 0) }} {{ _.distanceUnit }} · {{ formatDate(vehicle.inspectedAt, 'd MMM y') }}</div>
 		</div>
 	</header>
 
@@ -328,11 +371,7 @@
 						@let p = parts[s.id] ?? { status: 'unknown', wear: 0 };
 						<tr class="border-b border-[#16181d]/10">
 							<td>
-								<poli-icon
-									name="{{ icons[p.status] }}"
-									fill
-									class="block size-3.5 text-[{{ palette[p.status] }}]"
-								/>
+								<poli-icon name="{{ icons[p.status] }}" fill class="block size-3.5 text-[{{ palette[p.status] }}]" />
 							</td>
 							<td class="pr-3 font-semibold whitespace-nowrap">{{ _.parts[s.id] ?? s.id }}</td>
 							<td>
@@ -349,7 +388,9 @@
 			</table>
 
 			@if (notes.length) {
-				<div class="mt-5 rounded-[--spacing(2)] a5:mt-3 a6:mt-3 bg-white p-3 text-[length:--spacing(2.6)] leading-relaxed">
+				<div
+					class="mt-5 rounded-[--spacing(2)] a5:mt-3 a6:mt-3 bg-white p-3 text-[length:--spacing(2.6)] leading-relaxed"
+				>
 					@for (n of notes; track $index) {
 						<div>
 							<span class="font-mono text-[#d94a3d]">{{ $index + 1 }}.</span>
@@ -370,6 +411,9 @@
 			<br />
 			{{ formatDateTime(vehicle.inspectedAt, 'long', 'short') }}
 		</div>
-		<poli-qr value="https://example.com/inspection/{{ vehicle.plate }}" class="size-18 a3-landscape:size-15 a4-landscape:size-15 a5:size-15 a6:size-15" />
+		<poli-qr
+			value="https://example.com/inspection/{{ vehicle.plate }}"
+			class="size-18 a3-landscape:size-15 a4-landscape:size-15 a5:size-15 a6:size-15"
+		/>
 	</footer>
 </div>
