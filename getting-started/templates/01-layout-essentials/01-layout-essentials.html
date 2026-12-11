@@ -1,217 +1,169 @@
-<div class="flex flex-col p-8 text-lg text-ink">
-  <header class="poli-header poli-first flex justify-between items-center pb-4">
-    <span class="bg-primary text-white rounded-2xl tracking-widest py-1 px-4">LESSON 01 · LAYOUT ESSENTIALS</span>
-    <span class="text-muted text-xs">BEGINNER · {{ poli.totalPages }} PAGES</span>
-  </header>
+<!--
+	Lesson 01: layout essentials.
+	Three parts, each starting on a new page (poli-break). The sidebar is a
+	poli-aside: it repeats beside every page, and its outline highlights the
+	current part with page conditionals. Type and spacing follow the page
+	format through --poli-scale (see tailwind.css).
+-->
+@let outline = ['Intro', 'Headers', 'Conditionals', 'Numbers', 'Icons', 'Assets', 'Breaks'];
+<div class="flex flex-col font-inter text-base text-ink px-8 py-6">
+	<header class="poli-header poli-first flex items-center justify-between gap-4 pb-4">
+		<span class="py-1 px-3 rounded-full bg-primary text-sm tracking-widest text-white">LESSON 01 · LAYOUT ESSENTIALS</span>
+		<span class="text-xs text-muted">BEGINNER · {{ poli.totalPages }} PAGES</span>
+	</header>
+	<header class="poli-header poli-not-first flex items-center justify-between gap-4 pb-3 mb-4 border-b-2 border-surface text-xs text-muted">
+		<span class="tracking-widest">LAYOUT ESSENTIALS</span>
+		<span>LESSON 01</span>
+	</header>
 
-  <header
-    class="poli-header text-xs poli-not-first flex justify-between border-b-2 border-surface mb-3 items-center pb-4"
-  >
-    <span class="text-muted tracking-widest py-1 px-4">LAYOUT ESSENTIALS</span>
-    <span class="text-muted">BEGINNER · {{ poli.totalPages }} PAGES</span>
-  </header>
+	<div class="flex-1 flex gap-6">
+		<aside class="poli-aside w-28 shrink-0 pr-4 border-r-2 border-surface">
+			<p class="text-sm font-bold tracking-widest text-primary">PAGE</p>
+			<p class="text-5xl">{{ poli.currentPage }}</p>
+			<!-- Three outlines, one per part: each page shows the one its conditionals allow. -->
+			<ul class="poli-first flex flex-col gap-1 pt-6 text-sm font-semibold text-muted">
+				@for (item of outline; track item) {
+					<li class="{{ $index === 0 ? 'text-primary' : '' }}">{{ item }}</li>
+				}
+			</ul>
+			<ul class="poli-not-first poli-not-last flex flex-col gap-1 pt-6 text-sm font-semibold text-muted">
+				@for (item of outline; track item) {
+					<li class="{{ $index >= 1 && $index <= 3 ? 'text-primary' : '' }}">{{ item }}</li>
+				}
+			</ul>
+			<ul class="poli-last flex flex-col gap-1 pt-6 text-sm font-semibold text-muted">
+				@for (item of outline; track item) {
+					<li class="{{ $index >= 4 ? 'text-primary' : '' }}">{{ item }}</li>
+				}
+			</ul>
+		</aside>
 
-  <main class="flex-1 flex gap-5">
-    <aside class="poli-aside space-x-aside shrink-0 p-6 border-r-2 border-surface">
-      <div class="text-lg tracking-widest text-primary font-bold">STEP</div>
-      <div class="text-5xl">0{{ poli.currentPage }}</div>
+		<main class="flex-1 flex flex-col gap-8">
+			<!-- Part 1: intro -->
+			<section class="flex flex-col gap-3">
+				<h1 class="text-5xl font-bold">Layout <span class="text-primary">Essentials.</span></h1>
+				<p>The building blocks every Poli Page template uses: running headers and footers, page conditionals, page numbers, icons, assets and page breaks.</p>
+			</section>
 
-      <ul class="poli-first font-semibold py-10 text-muted">
-        <li class="poli-first list-disc text-primary">Intro</li>
-        <li>Headers</li>
-        <li>Conditionals</li>
-        <li>Icons</li>
-        <li>Assets</li>
-        <li>Partials</li>
-      </ul>
+			<section class="flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">SCOPE</span>
+					What you'll learn
+				</h2>
+				<ul class="flex flex-col gap-1 pl-5 list-disc">
+					<li>Headers and footers that repeat on every page: <code>poli-header</code>, <code>poli-footer</code></li>
+					<li>Page conditionals: <code>poli-first</code>, <code>poli-not-first</code>, <code>poli-last</code>, <code>poli-not-last</code></li>
+					<li>Page numbers: <code>&lt;poli-page-numbers /&gt;</code></li>
+					<li>Icons and assets: <code>&lt;poli-icon /&gt;</code>, <code>poli-asset</code></li>
+					<li>Sidebars and page breaks: <code>poli-aside</code>, <code>poli-break</code></li>
+				</ul>
+			</section>
 
-      <ul class="poli-not-first poli-not-last font-semibold py-10 text-muted">
-        <li>Intro</li>
-        <li class="list-disc text-primary">Headers</li>
-        <li class="list-disc text-primary">Conditionals</li>
-        <li>Conditionals</li>
-        <li>Icons</li>
-        <li>Assets</li>
-        <li>Partials</li>
-      </ul>
+			<div class="poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft">
+				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+				<p>Open <code>01-layout-essentials.html</code> in the editor and edit while you read: the preview updates as you type.</p>
+			</div>
 
-      <ul class="poli-last font-semibold py-10 text-muted">
-        <li>Intro</li>
-        <li>Headers</li>
-        <li>Conditionals</li>
-        <li class="list-disc text-primary">Icons</li>
-        <li class="list-disc text-primary">Assets</li>
-        <li class="list-disc text-primary">Partials</li>
-      </ul>
-    </aside>
+			<p class="text-muted">Each lesson ships with its template and its mock data. Turn the page to start.</p>
 
-    <div class="grid w-full">
-      <article class="m-5 flex flex-col gap-10">
-        <span class="grid gap-3">
-          <h1 class="text-5xl font-bold">
-            Layout
-            <span class="text-primary">Essentials.</span>
-          </h1>
-          <p>
-            The structural building blocks for pagination, headers, footers, and embedded assets — the things every Poli
-            Page template uses.
-          </p>
-        </span>
+			<!-- Part 2: headers, conditionals, page numbers -->
+			<section class="poli-break flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">A</span>
+					Two headers, one template
+				</h2>
+				<p>The first page shows the lesson badge, the next pages a slim header. Both are in the template, each with its own condition:</p>
+				<pre class="poli-avoid-break p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap"><code>&lt;header class="poli-header poli-first"&gt;…&lt;/header&gt;
+&lt;header class="poli-header poli-not-first"&gt;…&lt;/header&gt;</code></pre>
+			</section>
 
-        <section class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">SCOPE</span>
-            <span>What you'll learn</span>
-          </div>
-          <ul class="list-disc pl-4">
-            <li>Headers/footers that repeat per page</li>
-            <li>poli-first, poli-not-first, poli-last</li>
-            <li><code>&lt;poli-page-numbers /&gt;</code></li>
-            <li>
-              <code>&lt;poli-icon /&gt;</code>
-              and poli-asset
-            </li>
-            <li><code>&lt;poli-partial /&gt;</code></li>
-          </ul>
+			<section class="flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">B</span>
+					Page conditionals
+				</h2>
+				<p>A conditional class shows an element on some pages only, in a header, in the sidebar or in the content:</p>
+				<div class="poli-avoid-break grid grid-cols-2 gap-2 text-sm">
+					@for (rule of [
+						{ name: 'poli-first', pages: 'first page only' },
+						{ name: 'poli-not-first', pages: 'every page but the first' },
+						{ name: 'poli-last', pages: 'last page only' },
+						{ name: 'poli-not-last', pages: 'every page but the last' },
+					]; track rule.name) {
+						<div class="flex flex-col p-3 rounded-lg border border-info bg-info-soft">
+							<code class="font-bold text-info">{{ rule.name }}</code>
+							<span class="text-muted">{{ rule.pages }}</span>
+						</div>
+					}
+				</div>
+				<p>The outline in the sidebar is three lists: one <code>poli-first</code>, one <code>poli-not-first poli-not-last</code>, one <code>poli-last</code>. Each page shows the one that matches it.</p>
+				<div class="poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft">
+					<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+					<p>Add <code>poli-last</code> to the classes of this box: it disappears, because this is not the last page.</p>
+				</div>
+			</section>
 
-          <div class="border-2 border-warning bg-warning-soft p-4 gap-3 grid rounded-lg">
-            <span class="text-warning flex items-center">
-              <poli-icon name="electric_bolt" class="w-4 h-4" />
-              <span>TRY THIS</span>
-            </span>
-            <p>
-              Open templates/01-layout-essentials/01-layout-essentials.html in the editor. Edit while you read — preview
-              updates live.
-            </p>
-          </div>
-        </section>
+			<section class="flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">C</span>
+					Page numbers
+				</h2>
+				<p>The footer shows <code>&lt;poli-page-numbers /&gt;</code>. To write your own wording, use the page variables in any text:</p>
+				<!-- The empty span keeps the engine from replacing the example below (poli-page/poli-page#2231). -->
+				<pre class="poli-avoid-break p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap"><code poli-raw>Page {<span></span>{ poli.currentPage }} of {<span></span>{ poli.totalPages }}</code></pre>
+				<p>The page number at the top of the sidebar is <code poli-raw>{<span></span>{ poli.currentPage }}</code>.</p>
+			</section>
 
-        <section class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">GO</span>
-            <span>Start at page 2</span>
-          </div>
+			<!-- Part 3: icons, assets, page breaks -->
+			<section class="poli-break flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">D</span>
+					Icons
+				</h2>
+				<p>More than 3,000 Material Symbols, drawn by the engine without any network request:</p>
+				<div class="poli-avoid-break grid grid-cols-3 gap-3 text-center">
+					@for (icon of [
+						{ name: 'check', label: 'Available' },
+						{ name: 'bolt', label: 'Fast' },
+						{ name: 'contrast', label: 'Styled' },
+					]; track icon.name) {
+						<div class="flex flex-col items-center gap-2 p-3 rounded-lg border-2 border-surface">
+							<poli-icon name="{{ icon.name }}" class="size-10 p-2 rounded-full bg-info-soft text-primary" />
+							<span class="font-bold">{{ icon.label }}</span>
+							<code class="text-sm text-muted">{{ icon.name }}</code>
+						</div>
+					}
+				</div>
+			</section>
 
-          <p>Each lesson ships with mock data and a working template. Nothing extra to install.</p>
-        </section>
-      </article>
+			<section class="flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">E</span>
+					Assets
+				</h2>
+				<p>Files in the project's <code>assets/</code> folder are embedded in the PDF with <code>poli-asset</code>:</p>
+				<div class="poli-avoid-break flex items-center gap-4 p-4 rounded-lg bg-surface">
+					<img poli-asset="images/logo.svg" class="size-12" />
+					<code class="text-sm">&lt;img poli-asset="images/logo.svg" /&gt;</code>
+				</div>
+			</section>
 
-      <article class="poli-break m-5 flex flex-col gap-10">
-        <section class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">A</span>
-            <span>Two headers, one template</span>
-          </div>
+			<section class="flex flex-col gap-3">
+				<h2 class="poli-title flex items-center gap-3 text-xl font-bold">
+					<span class="py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary">F</span>
+					Page breaks
+				</h2>
+				<p>Parts 2 and 3 start with <code>poli-break</code>: they always open a new page. <code>poli-avoid-break</code> keeps a block whole, and <code>poli-title</code> keeps a heading with what follows it.</p>
+				<div class="poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft">
+					<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+					<p>Switch the preview to A6 landscape: the parts take more pages, and the headers, the sidebar and the footer follow. Then open <code>02-data-and-content</code>.</p>
+				</div>
+			</section>
+		</main>
+	</div>
 
-          <p>The first-page header used poli-first; this one uses poli-not-first.</p>
-
-          <div class="border-2 border-primary bg-info-soft p-4 gap-3 grid rounded-lg w-full">
-            <div class="flex gap-3">
-              <div class="rounded-full p-2 bg-error"></div>
-              <div class="rounded-full p-2 bg-warning"></div>
-              <div class="rounded-full p-2 bg-success"></div>
-            </div>
-
-            <code>
-              &lt;header class="poli-header poli-first"&gt;...&lt;/header&gt;
-              <br />
-              &lt;header class="poli-header poli-not-first"&gt;...&lt;/header&gt;
-            </code>
-          </div>
-        </section>
-
-        <section class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">B</span>
-            <span>Page conditionals</span>
-          </div>
-
-          <div class="flex text-center gap-3">
-            <div class="grid border-1 border-info bg-info-soft rounded-lg p-4 opacity-50 w-full">
-              <span class="text-info uppercase">poli-first</span>
-              <span class="text-muted text-xs">Box A — page 1 only</span>
-            </div>
-            <div class="grid border-1 border-success bg-success-soft rounded-lg p-4 w-full">
-              <span class="text-success uppercase">poli-not-first</span>
-              <span class="text-xs">Box B — pages 2+</span>
-            </div>
-          </div>
-          <div class="border-2 border-warning bg-warning-soft p-4 gap-3 grid rounded-lg">
-            <span class="text-warning flex items-center">
-              <poli-icon name="electric_bolt" class="w-4 h-4" />
-              <span>TRY THIS</span>
-            </span>
-            <p>Add a third box with poli-last. Save. It appears only on page 3.</p>
-          </div>
-        </section>
-      </article>
-
-      <article class="poli-break m-5 flex flex-col gap-10">
-        <section class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">C</span>
-            <span>Icons</span>
-          </div>
-
-          <p>Material Symbols, 3,000+ glyphs. No external requests.</p>
-          <div class="flex text-center gap-3">
-            <div class="grid justify-items-center gap-3 border-2 border-surface w-full rounded-lg p-4">
-              <poli-icon class="text-primary p-2 w-10 h-10 bg-info-soft rounded-full gap-3" name="check" />
-              <div class="font-bold">Available</div>
-              <code>check</code>
-            </div>
-            <div class="grid justify-items-center gap-3 border-2 border-surface w-full rounded-lg p-4">
-              <poli-icon class="text-primary p-2 w-10 h-10 bg-info-soft rounded-full gap-3" name="bolt" />
-              <div class="font-bold">Fast</div>
-              <code>bolt</code>
-            </div>
-            <div class="grid justify-items-center gap-3 border-2 border-surface w-full rounded-lg p-4">
-              <poli-icon class="text-primary p-2 w-10 h-10 bg-info-soft rounded-full gap-3" name="contrast" />
-              <div class="font-bold">Styled</div>
-              <code>contrast</code>
-            </div>
-          </div>
-        </section>
-
-        <section class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">D</span>
-            <span>Assets & partials</span>
-          </div>
-
-          <p>
-            The wordmark below loads via poli-asset="logo.png" and the footer is a
-            <code>&lt;poli-partial&gt;</code>
-            .
-          </p>
-
-          <div class="border-2 border-primary bg-info-soft p-4 gap-3 grid rounded-lg">
-            <div class="flex gap-3">
-              <div class="rounded-full p-2 bg-error"></div>
-              <div class="rounded-full p-2 bg-warning"></div>
-              <div class="rounded-full p-2 bg-success"></div>
-            </div>
-
-            <div>
-              <code>&lt;img poli-asset="logo.png" /&gt;</code>
-              <br />
-              <code>&lt;poli-partial src="partials/lesson-footer.html" /&gt;</code>
-            </div>
-          </div>
-
-          <div class="border-2 border-warning bg-warning-soft p-4 gap-3 grid rounded-lg">
-            <span class="text-warning flex items-center">
-              <poli-icon name="electric_bolt" class="w-4 h-4" />
-              <span>TRY THIS</span>
-            </span>
-            <p>Next: open 02-data-and-content in the editor.</p>
-          </div>
-        </section>
-      </article>
-    </div>
-  </main>
-  <footer class="poli-footer flex justify-between pt-4 text-muted text-xs border-t-2 border-surface">
-    <p>Layout Essentials</p>
-    <poli-page-numbers />
-  </footer>
+	<footer class="poli-footer flex justify-between pt-3 mt-4 border-t-2 border-surface text-xs text-muted">
+		<span>Layout Essentials</span>
+		<poli-page-numbers />
+	</footer>
 </div>

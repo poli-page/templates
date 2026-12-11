@@ -231,19 +231,47 @@
       "templates": [
         {
           "name": "welcome",
-          "description": "Welcome page — start here"
+          "description": "Welcome page: start here",
+          "suggestions": [
+            "Change name in the data panel: the heading greets you by that name.",
+            "Delete name from the data: the heading falls back to \"Welcome to Poli Page\".",
+            "Switch to A6 portrait: the page stays on one sheet, every size scaled down.",
+            "Switch to A5 landscape: the welcome text and the QR code sit side by side.",
+            "Change the value of <poli-qr> to your own URL: the QR code follows."
+          ]
         },
         {
           "name": "01-layout-essentials",
-          "description": "Lesson 1 — layout essentials"
+          "description": "Lesson 1: headers, footers, page conditionals, icons and assets",
+          "suggestions": [
+            "Look at the sidebar on each page: the highlighted part changes with poli-first, poli-not-first and poli-last.",
+            "Add poli-last to a box on page 2: it disappears, because page 2 is not the last page.",
+            "Change the name of a <poli-icon>, for example to rocket_launch.",
+            "Remove poli-break from section D: it follows section C on the same page when there is room.",
+            "Switch to A6 landscape: the parts take more pages, the headers and the sidebar follow."
+          ]
         },
         {
           "name": "02-data-and-content",
-          "description": "Lesson 2 — data binding and content"
+          "description": "Lesson 2: data, loops, conditions, tables and formatting helpers",
+          "suggestions": [
+            "Change customer.name in the data panel: the Interpolation output follows.",
+            "Copy a few items in the data: the table runs onto the next page and its header row repeats.",
+            "Set \"discount\": 0.15 on an item: it gets a badge in the conditions example and in the table.",
+            "Set status to \"paid\", then \"overdue\": the badge changes colour and label.",
+            "Set the locale to fr-FR: every amount, date and percentage switches to French formatting."
+          ]
         },
         {
           "name": "03-multi-format-and-flow",
-          "description": "Lesson 3 — multi-format and flow"
+          "description": "Lesson 3: format prefixes, orientation changes and page breaks",
+          "suggestions": [
+            "Switch the format: the dashed box on page 1 names the page it is printed on.",
+            "Switch between A3, A4 and A6: the scale in tailwind.css keeps every page in proportion.",
+            "Remove poli-landscape from part 3: the format table stays in the document orientation.",
+            "Add a6-portrait:hidden to the COMMON USE column cells and header: the table narrows on A6.",
+            "Add rows to formats in the data: the landscape table runs onto a second page with its header."
+          ]
         }
       ]
     }

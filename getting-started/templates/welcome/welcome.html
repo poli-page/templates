@@ -1,79 +1,78 @@
-<div class="flex flex-col font-inter p-8 text-lg text-body text-ink">
-  <header class="poli-header flex items-center justify-between pb-3 border-b-1 border-surface">
-    <span class="flex gap-3 items-center">
-      <img poli-asset="images/logo.svg" class="w-10 h-10" />
-      <h2 class="text-xl font-bold">Poli Page</h2>
-    </span>
-    <h2 class="text-sm text-muted">Welcome</h2>
-  </header>
-  <main class="flex-1 flex flex-col gap-3 p-10 text-center">
-    <div
-      class="inline-flex items-center gap-3 text-md text-primary tracking-widest justify-center font-medium before:content-[''] before:inline-block before:w-10 before:h-[1.7px] before:opacity-30 before:bg-primary after:content-[''] after:inline-block after:w-10 after:h-[1.7px] after:opacity-30 after:bg-primary"
-    >
-      A WARM WELCOME
-    </div>
-    <h1 class="text-5xl font-bold">
-      @if (name) {
-        Welcome,
-        <span class="text-primary">{{ name }}</span>
-      } @else {
-        Welcome to
-        <span class="text-primary">Poli Page</span>
-      }
-    </h1>
-    <p class="italic text-muted">Your first PDF, generated in just a few seconds.</p>
-    <section class="grid gap-10 py-10">
-      <p>
-        If you're reading this, your SDK call succeeded. Your API key is valid, the network is fine, and the Poli Page
-        rendering engine returned a PDF — exactly what your code expected.
-      </p>
-      <p>This is a simple template. Three richer ones ship alongside it in your getting-started project:</p>
-      <ul class="mx-auto text-left list-disc">
-        <li><a class="text-primary underline cursor-pointer">01-layout-essentials</a></li>
-        <li><a class="text-primary underline cursor-pointer">02-data-and-content</a></li>
-        <li><a class="text-primary underline cursor-pointer">03-multi-format-and-flow</a></li>
-      </ul>
-      <p>
-        Each is an interactive tutorial — open them in the desktop editor to learn Poli Page features hands-on, with
-        live preview as you edit.
-      </p>
-      <p>
-        Full documentation:
-        <a href="https://docs.poli.page/" target="_blank" rel="noopener noreferrer">docs.poli.page</a>
-      </p>
-    </section>
-    <section class="flex flex-col items-center gap-3 pb-6">
-      <div
-        class="inline-flex items-center gap-3 text-md text-primary tracking-widest justify-center font-medium before:content-[''] before:inline-block before:w-10 before:h-[1.7px] before:opacity-30 before:bg-primary after:content-[''] after:inline-block after:w-10 after:h-[1.7px] after:opacity-30 after:bg-primary"
-      >
-        KEEP EXPLORING
-      </div>
-      <poli-qr value="https://docs.poli.page/" class="w-32 h-32 text-primary" />
-      <p class="italic text-muted text-md">Scan to open the docs on your phone.</p>
-    </section>
-    <section class="flex justify-around w-full">
-      <div class="grid justify-items-center">
-        <poli-icon name="sdk" class="mb-3 w-10 h-10 text-primary border-2 border-primary rounded-full p-1" />
-        <div class="font-bold text-md">SDK</div>
-        <div class="font-thin text-md text-muted">Node · Go · PHP · Python</div>
-      </div>
-      <div class="grid justify-items-center">
-        <poli-icon name="palette" class="mb-3 w-10 h-10 text-primary border-2 border-primary rounded-full p-1" />
-        <div class="font-bold text-md">THEMED</div>
-        <div class="font-thin text-md text-muted">Font & Brand</div>
-      </div>
-      <div class="grid justify-items-center">
-        <poli-icon
-          name="space_dashboard"
-          class="mb-3 w-10 h-10 text-primary border-2 border-primary rounded-full p-1"
-        />
-        <div class="font-bold text-md">MULTI-FORMAT</div>
-        <div class="font-thin text-md text-muted">A4 · A5 · And 10 more</div>
-      </div>
-    </section>
-  </main>
-  <footer class="poli-footer flex justify-between text-xs text-muted border-t-1 border-surface pt-4">
-    <p class="uppercase">{{ poli.environment }} · {{ formatDate(poli.generatedAt) }}</p>
-    <poli-page-numbers />
-  </footer>
+<!--
+	Welcome page, returned by the first SDK call of a new account.
+	One page in every format: the type and the spacing follow the page format
+	through --poli-scale (see tailwind.css), and landscape pages put the
+	welcome text and the "keep exploring" block side by side.
+-->
+@let lessons = [
+	{ name: '01-layout-essentials', topic: 'headers, footers, page conditionals' },
+	{ name: '02-data-and-content', topic: 'data, loops, tables, formatting' },
+	{ name: '03-multi-format-and-flow', topic: 'formats, page breaks, orientation' },
+];
+@let features = [
+	{ icon: 'sdk', title: 'SDK', detail: 'Node · Go · PHP · Python' },
+	{ icon: 'palette', title: 'THEMED', detail: 'Fonts and brand' },
+	{ icon: 'space_dashboard', title: 'MULTI-FORMAT', detail: '12 page formats' },
+];
+<div class="flex flex-col font-inter text-base text-ink px-8 py-6">
+	<header class="poli-header flex items-center justify-between pb-3 border-b border-surface">
+		<span class="flex items-center gap-2">
+			<img poli-asset="images/logo.svg" class="size-8" />
+			<span class="text-lg font-bold">Poli Page</span>
+		</span>
+		<span class="text-sm text-muted">Welcome</span>
+	</header>
+
+	<main class="flex-1 flex flex-col justify-center gap-8 py-6 text-center">
+		<section class="flex flex-col gap-2">
+			<p class="text-sm font-medium tracking-widest text-primary">A WARM WELCOME</p>
+			<h1 class="text-5xl font-bold">
+				@if (name) {
+					Welcome, <span class="text-primary">{{ name }}</span>
+				} @else {
+					Welcome to <span class="text-primary">Poli Page</span>
+				}
+			</h1>
+			<p class="italic text-muted">Your first PDF, generated in a few seconds.</p>
+		</section>
+
+		<div class="grid any-landscape:grid-cols-2 gap-8">
+			<section class="flex flex-col gap-4">
+				<p>
+					If you're reading this, your SDK call succeeded: your API key is valid, the network is fine,
+					and the Poli Page rendering engine returned a PDF, exactly as your code expected.
+				</p>
+				<p>Three tutorials ship with this page in your getting-started project:</p>
+				<ol class="mx-auto flex flex-col gap-1 text-left">
+					@for (lesson of lessons; track lesson.name) {
+						<li>
+							<span class="font-bold text-primary">{{ lesson.name }}</span>
+							<span class="text-muted">· {{ lesson.topic }}</span>
+						</li>
+					}
+				</ol>
+				<p>Open them in the desktop editor: the preview updates as you edit.</p>
+			</section>
+
+			<section class="flex flex-col items-center gap-4">
+				<p class="text-sm font-medium tracking-widest text-primary">KEEP EXPLORING</p>
+				<poli-qr value="https://docs.poli.page/" class="size-24 text-primary" />
+				<p class="text-sm italic text-muted">Scan to open docs.poli.page on your phone.</p>
+				<div class="grid w-full grid-cols-3 gap-4">
+					@for (feature of features; track feature.title) {
+						<div class="flex flex-col items-center gap-1">
+							<poli-icon name="{{ feature.icon }}" class="size-8 p-1 rounded-full border-2 border-primary text-primary" />
+							<span class="text-sm font-bold">{{ feature.title }}</span>
+							<span class="text-xs text-muted">{{ feature.detail }}</span>
+						</div>
+					}
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer class="poli-footer flex justify-between pt-3 border-t border-surface text-xs text-muted">
+		<span class="uppercase">{{ poli.environment }} · {{ formatDate(poli.generatedAt, 'medium') }}</span>
+		<poli-page-numbers />
+	</footer>
 </div>

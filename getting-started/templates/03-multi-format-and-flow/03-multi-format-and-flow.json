@@ -1,12 +1,19 @@
 {
-  "locale": "en",
+  "locale": "en-US",
   "data": {
-    "title": "03-multi-format-and-flow",
     "formats": [
-      { "name": "a4", "width": "210 mm", "height": "297 mm", "commonUse": "Reports, EU", "printFit": "Universal", "recommended": "Default" },
-      { "name": "letter", "width": "216 mm", "height": "279 mm", "commonUse": "Reports, US", "printFit": "NA only", "recommended": "US" },
-      { "name": "a5", "width": "148 mm", "height": "210 mm", "commonUse": "Booklets", "printFit": "Compact", "recommended": "Mobile" },
-      { "name": "tabloid", "width": "279 mm", "height": "432 mm", "commonUse": "Posters", "printFit": "Large", "recommended": "Heavy" }
+      { "name": "A3", "prefix": "a3", "width": 297, "height": 420, "use": "Posters, large reports" },
+      { "name": "A4", "prefix": "a4", "width": 210, "height": 297, "use": "Default business format" },
+      { "name": "A5", "prefix": "a5", "width": 148, "height": 210, "use": "Booklets, flyers" },
+      { "name": "A6", "prefix": "a6", "width": 105, "height": 148, "use": "Postcards, receipts, labels" },
+      { "name": "B4", "prefix": "b4", "width": 250, "height": 353, "use": "Magazines, art prints" },
+      { "name": "B5", "prefix": "b5", "width": 176, "height": 250, "use": "Books, journals" },
+      { "name": "Letter", "prefix": "letter", "width": 216, "height": 279, "use": "US and Canada business default" },
+      { "name": "Legal", "prefix": "legal", "width": 216, "height": 356, "use": "Contracts, legal documents" },
+      { "name": "Tabloid", "prefix": "tabloid", "width": 279, "height": 432, "use": "Spreadsheets, large reports" },
+      { "name": "Executive", "prefix": "executive", "width": 184, "height": 267, "use": "Letterhead, memos" },
+      { "name": "Statement", "prefix": "statement", "width": 140, "height": 216, "use": "Statements, half-letter" },
+      { "name": "Folio", "prefix": "folio", "width": 215, "height": 330, "use": "Legal and archive documents" }
     ]
   }
 }

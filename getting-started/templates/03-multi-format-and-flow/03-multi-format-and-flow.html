@@ -1,337 +1,141 @@
-<div class="flex flex-col flex-1 text-lg a6:text-base statement:text-base font-inter px-8 py-4 text-ink">
-  <header class="poli-header poli-first flex justify-between items-center a6:text-xs pb-4 border-b-2 border-surface">
-    <span class="bg-primary text-white rounded-2xl tracking-widest py-1 px-4">LESSON 01 · MULTI-FORMAT & FLOW</span>
-    <span class="text-muted text-xs">ADVANCED · {{ poli.totalPages }} PAGES</span>
-  </header>
+<!--
+	Lesson 03: multi-format and flow.
+	Page 1 follows the document's orientation, part 2 switches to landscape
+	(poli-landscape) and part 3 back to portrait (poli-portrait). Type and
+	spacing follow the page format through --poli-scale (see tailwind.css).
+-->
+@let chip = 'py-1 px-3 rounded-full bg-primary/20 text-sm tracking-widest text-primary';
+@let h2 = 'poli-title flex items-center gap-3 text-xl font-bold';
+@let codeBox = 'poli-avoid-break p-4 rounded-lg bg-surface text-sm whitespace-pre-wrap';
+@let tryBox = 'poli-avoid-break flex flex-col gap-1 p-4 rounded-lg border-2 border-warning bg-warning-soft';
+<div class="flex flex-col font-inter text-base text-ink px-8 py-6">
+	<header class="poli-header poli-first flex items-center justify-between gap-4 pb-4">
+		<span class="py-1 px-3 rounded-full bg-primary text-sm tracking-widest text-white">LESSON 03 · MULTI-FORMAT &amp; FLOW</span>
+		<span class="text-xs text-muted">ADVANCED · {{ poli.totalPages }} PAGES</span>
+	</header>
+	<header class="poli-header poli-not-first flex items-center justify-between gap-4 pb-3 mb-4 border-b-2 border-surface text-xs text-muted">
+		<span class="tracking-widest">MULTI-FORMAT &amp; FLOW</span>
+		<span>LESSON 03</span>
+	</header>
 
-  <header
-    class="poli-header poli-not-last poli-not-first text-xs poli-not-first flex justify-between border-b-2 border-surface mb-3 items-center pb-4 a6:text-xs"
-  >
-    <span class="text-muted tracking-widest py-1">MULTI-FORMAT & FLOW</span>
-    <span class="text-muted">LESSON 03 ·</span>
-  </header>
+	<main class="flex-1 flex flex-col gap-8">
+		<!-- Part 1: format prefixes -->
+		<section class="flex flex-col gap-3">
+			<h1 class="text-5xl font-bold">Multi-Format &amp; <span class="text-primary">Flow</span></h1>
+			<p>One template, twelve page formats, both orientations. This lesson adapts to the page it is printed on, and switches orientation on the way: landscape for part 2, portrait again for part 3.</p>
+		</section>
 
-  <div class="flex-1 flex flex-col pt-4">
-    <main class="flex-1 flex flex-col px-4 gap-10">
-      <span class="grid gap-3">
-        <h1 class="text-5xl font-bold">
-          Multi-Format &
-          <span class="text-primary">Flow</span>
-        </h1>
-        <p class="text-muted">
-          This template renders the same source HTML across multiple page formats, and switches orientation
-          mid-document. Watch what happens between page 1 and page 2: the orientation flips to landscape, then back to
-          portrait on page 3.
-        </p>
-      </span>
+		<div class="poli-avoid-break flex items-center gap-4 p-4 rounded-lg border-2 border-dashed border-primary">
+			<poli-icon name="description" class="size-10 shrink-0 text-primary" />
+			<p>
+				This page is
+				<!-- Each span shows on its own format only. -->
+				<strong class="text-primary">
+					<span class="hidden a3:inline">A3</span><span class="hidden a4:inline">A4</span><span class="hidden a5:inline">A5</span><span class="hidden a6:inline">A6</span><span class="hidden b4:inline">B4</span><span class="hidden b5:inline">B5</span><span class="hidden letter:inline">Letter</span><span class="hidden legal:inline">Legal</span><span class="hidden tabloid:inline">Tabloid</span><span class="hidden executive:inline">Executive</span><span class="hidden statement:inline">Statement</span><span class="hidden folio:inline">Folio</span>
+					<span class="hidden any-portrait:inline">portrait</span><span class="hidden any-landscape:inline">landscape</span></strong>.
+				Change the format in the preview: this sentence follows.
+			</p>
+		</div>
 
-      <div class="border-2 border-primary border-dashed p-4 rounded-lg gap-3 grid">
-        <span class="text-primary text-sm font-bold tracking-widest">DOCUMENT MAP</span>
-        <div class="grid grid-cols-5 justify-items-center items-center">
-          <div class="grid border-3 border-primary rounded-lg h-14 w-10 place-items-center">1</div>
-          <span>-></span>
-          <div class="grid border-3 border-warning rounded-lg h-10 w-14 place-items-center">2</div>
-          <span>-></span>
-          <div class="grid border-3 border-primary rounded-lg h-14 w-10 place-items-center">3</div>
-          <p class="text-xs">portrait</p>
-          <span></span>
-          <p class="text-xs text-warning">landscape</p>
-          <span></span>
-          <p class="text-xs">portrait</p>
-        </div>
-        <span class="text-xs text-muted">Same source HTML, no document split, no separate render call.</span>
-      </div>
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">SCOPE</span> What you'll learn</h2>
+			<ul class="flex flex-col gap-1 pl-5 list-disc">
+				<li>Format prefixes: <code>a4:</code>, <code>letter:</code>, <code>a5-landscape:</code>…</li>
+				<li>One scale for the whole project, in <code>tailwind.css</code></li>
+				<li>Orientation changes: <code>poli-landscape</code>, <code>poli-portrait</code></li>
+				<li>Page breaks: <code>poli-break</code>, <code>poli-avoid-break</code>, <code>poli-title</code></li>
+			</ul>
+		</section>
 
-      <section class="grid gap-5">
-        <div class="font-bold flex items-center gap-3 text-xl">
-          <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">SCOPE</span>
-          <span>What you'll learn</span>
-        </div>
-        <ul class="list-disc pl-4">
-          <li>Format-responsive prefixes (a4:, letter:, a5-landscape:…)</li>
-          <li>
-            <code>poli-aside</code>
-            for repeating sidebars
-          </li>
-          <li>
-            <code>poli-break</code>
-            to force a page boundary
-          </li>
-          <li>
-            <code>poli-avoid-break</code>
-            to keep a block whole
-          </li>
-          <li>
-            <code>poli-landscape</code>
-            &
-            <code>poli-portrait</code>
-            for mid-document orientation switches
-          </li>
-        </ul>
-      </section>
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">1</span> Format prefixes</h2>
+			<p>Tailwind's <code>sm:</code>, <code>md:</code> and <code>lg:</code> follow a screen, and a PDF has none. Poli Page prefixes follow the page instead: <code>a4:</code> matches A4 in both orientations, <code>a4-portrait:</code> and <code>a4-landscape:</code> only one.</p>
+			<pre class="{{ codeBox }}"><code>&lt;p class="hidden a6:block"&gt;Printed on A6 only&lt;/p&gt;
+&lt;table class="a6-portrait:text-xs"&gt;…&lt;/table&gt;</code></pre>
+			<p>The sentence in the dashed box above is built that way: one <code>&lt;span class="hidden a4:inline"&gt;</code> per format.</p>
+		</section>
 
-      <section class="grid gap-5">
-        <div class="font-bold flex items-center gap-3 text-xl">
-          <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">1</span>
-          <span>Format-responsive prefixes</span>
-        </div>
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">2</span> One scale for the whole project</h2>
+			<p>The templates of this project write plain classes (<code>text-lg</code>, <code>p-4</code>). Their <code>tailwind.css</code> multiplies every size and spacing by a scale set per format, so an A6 page is a smaller A4 page, not a crowded one:</p>
+			<pre class="{{ codeBox }}"><code poli-raw>[data-poli-format^="a3"] { --poli-scale: 1.4; }
+[data-poli-format^="a6"] { --poli-scale: 0.7; }</code></pre>
+			<div class="{{ tryBox }}">
+				<span class="flex items-center gap-1 text-sm font-bold text-warning"><poli-icon name="electric_bolt" class="size-4" /> TRY THIS</span>
+				<p>Switch the preview between A3, A4 and A6: the layout keeps its proportions.</p>
+			</div>
+		</section>
 
-        <p class="a5:mb-22">
-          Tailwind's
-          <code>sm:</code>
-          ,
-          <code>md:</code>
-          ,
-          <code>lg:</code>
-          are useless in PDFs — there's no viewport. Poli Page provides format prefixes instead:
-        </p>
-        <span class="flex flex-col gap-5">
-          <div>
-            <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-            <div
-              class="p-4 border-muted border-2 text-sm bg-surface rounded-lg not-a6:visible a6:hidden b5:mb-53 statement:mb-22"
-            >
-              <pre><code>&lt;h1 class="text-xl a4:text-2xl letter:text-2xl a5:text-lg"&gt;
-  Adaptive title
-&lt;/h1&gt;</code></pre>
-            </div>
-          </div>
-          <div class="p-4 border-muted border-2 text-sm bg-surface rounded-lg not-a6:hidden a6:visible a6:mb-14">
-            <pre><code>&lt;h1 class="text-xl a4:text-2xl letter:text-2xl 
-  a5:text-lg"&gt;
-  Adaptive title
-&lt;/h1&gt;</code></pre>
-          </div>
-          <div class="w-full">
-            <div class="tracking-widest text-xs text-primary">OUTPUT</div>
-            <div class="p-2 border-primary space-y-2 border-dashed border-2 rounded-lg font-bold">
-              <div class="flex items-center bg-surface p-4 rounded-lg">
-                <span class="w-20 tracking-widest text-xs text-muted">A4</span>
-                <span class="text-2xl">Adaptive Title</span>
-              </div>
-              <div class="flex items-center bg-surface p-4 rounded-lg">
-                <span class="w-20 tracking-widest text-xs text-muted">LETTER</span>
-                <span class="text-2xl">Adaptive Title</span>
-              </div>
-              <div class="flex items-center bg-surface p-4 rounded-lg">
-                <span class="w-20 tracking-widest text-xs text-muted">A5</span>
-                <span class="text-lg">Adaptive Title</span>
-              </div>
-            </div>
-          </div>
-        </span>
-      </section>
+		<!-- Part 2: landscape -->
+		<section class="poli-break poli-landscape flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">3</span> Landscape, then portrait again</h2>
+			<p>This part starts with <code>poli-break poli-landscape</code>: a new page, turned to landscape, for a table that needs the width. Part 3 turns back with <code>poli-portrait</code>, in the same document and the same render.</p>
+			<pre class="{{ codeBox }}"><code>&lt;section class="poli-break poli-landscape"&gt;…&lt;/section&gt;
+&lt;section class="poli-break poli-portrait"&gt;…&lt;/section&gt;</code></pre>
+			<table class="w-full text-sm">
+				<thead class="poli-table-header bg-primary text-xs tracking-widest text-white">
+					<tr>
+						<th class="py-2 px-3 text-left">FORMAT</th>
+						<th class="py-2 px-3 text-right">WIDTH</th>
+						<th class="py-2 px-3 text-right">HEIGHT</th>
+						<th class="py-2 px-3 text-left">PREFIXES</th>
+						<th class="py-2 px-3 text-left">COMMON USE</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (format of formats; track format.name) {
+						<tr class="border-b border-surface">
+							<td class="py-1.5 px-3 font-bold">{{ format.name }}</td>
+							<td class="py-1.5 px-3 text-right">{{ format.width }} mm</td>
+							<td class="py-1.5 px-3 text-right">{{ format.height }} mm</td>
+							<td class="py-1.5 px-3"><code>{{ format.prefix }}:</code></td>
+							<td class="py-1.5 px-3 text-muted">{{ format.use }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</section>
 
-      <section class="poli-break poli-landscape flex flex-col flex-1 justify-between">
-        <div class="flex gap-3 justify-between flex-wrap">
-          <div class="grid gap-3 w-[500px] a5:w-[200px] b5:w-[400px] statement:w-[300px]">
-            <div class="font-bold flex items-center gap-3 text-xl">
-              <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">2</span>
-              <span>Format-responsive prefixes</span>
-            </div>
+		<!-- Part 3: portrait again, page breaks, recap -->
+		<section class="poli-break poli-portrait flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">4</span> Page breaks</h2>
+			<p>The engine cuts the content into pages on its own. Three classes steer the cuts:</p>
+			<pre class="{{ codeBox }}"><code>&lt;section class="poli-break"&gt;    always starts a new page
+&lt;div class="poli-avoid-break"&gt;  never cut in two
+&lt;h2 class="poli-title"&gt;         stays with what follows</code></pre>
+			<p class="text-muted">Every heading in these lessons has <code>poli-title</code>, and every code sample and TRY THIS box <code>poli-avoid-break</code>.</p>
+		</section>
 
-            <p>
-              Tailwind's
-              <code>sm:</code>
-              ,
-              <code>md:</code>
-              ,
-              <code>lg:</code>
-              are useless in PDFs — there's no viewport. Poli Page provides format prefixes instead:
-            </p>
-            <span class="grid gap-5">
-              <div class="w-full">
-                <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-                <div class="p-4 border-muted border-2 text-sm bg-surface rounded-lg">
-                  <pre><code>&lt;section class="poli-landscape"&gt;
-  &lt;h2&gt;This whole section is landscape&lt;/h2&gt;
-  ...
-&lt;/h1&gt;</code></pre>
-                </div>
-              </div>
+		<section class="flex flex-col gap-3">
+			<h2 class="{{ h2 }}"><span class="{{ chip }}">5</span> You've seen the essentials</h2>
+			<div class="poli-avoid-break grid grid-cols-3 a6-portrait:grid-cols-1 gap-3">
+				@for (lesson of [
+					{ number: '01', title: 'Layout essentials', topics: 'Headers, footers, page conditionals, icons, assets.' },
+					{ number: '02', title: 'Data & content', topics: 'Interpolation, loops, conditions, tables, helpers.' },
+					{ number: '03', title: 'Multi-format & flow', topics: 'Format prefixes, scale, orientation, page breaks.' },
+				]; track lesson.number) {
+					<div class="flex flex-col gap-1 p-4 rounded-lg border-t-4 border-primary bg-surface">
+						<span class="text-3xl font-thin text-primary">{{ lesson.number }}</span>
+						<span class="font-bold">{{ lesson.title }}</span>
+						<span class="text-sm text-muted">{{ lesson.topics }}</span>
+					</div>
+				}
+			</div>
+		</section>
 
-              <p class="a6:mb-9">
-                The reverse —
-                <code>poli-portrait</code>
-                inside a landscape document — also works. We use both: page 3 switches back to portrait via
-                <code>poli-portrait</code>
-                .
-              </p>
-            </span>
+		<section class="flex flex-col gap-3">
+			<h2 class="poli-title text-xl font-bold">What's next</h2>
+			<ul class="flex flex-col gap-2 pl-5 list-disc">
+				<li><strong>Start from a showcase template</strong>: invoice, report, contract, certificate and more, each laid out for every format.</li>
+				<li><strong>Read the poli-* class reference</strong> on docs.poli.page, including <code>poli-clone</code> for several copies on one page and <code>poli-odd</code> / <code>poli-even</code> for two-sided printing.</li>
+				<li><strong>Create your own project</strong> with <code>poli init my-templates</code>, or New Project in the editor. This project stays as it is, for reference.</li>
+			</ul>
+			<p class="italic text-primary">Happy rendering.</p>
+		</section>
+	</main>
 
-            <div class="font-bold flex items-center gap-3 text-xl">
-              <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">3</span>
-              <span>Format-responsive prefixes</span>
-            </div>
-
-            <p>
-              Tailwind's
-              <code>sm:</code>
-              ,
-              <code>md:</code>
-              ,
-              <code>lg:</code>
-              are useless in PDFs — there's no viewport. Poli Page provides format prefixes instead:
-            </p>
-          </div>
-          <div class="grid gap-3 flex-1 max-w-[50%]">
-            <table class="w-full rounded-lg text-xs text-left">
-              <thead class="border border-muted text-white font-bold">
-                <tr class="tracking-widest bg-primary">
-                  <td class="border-r border-surface p-2">FORMAT</td>
-                  <td class="border-r border-surface p-2">WIDTH</td>
-                  <td class="border-r border-surface p-2">HEIGHT</td>
-                  <td class="border-r border-surface p-2">COMMON USE</td>
-                  <td class="border-r border-surface p-2">PRINT FIT</td>
-                  <td class="p-2">RECOMMENDED</td>
-                </tr>
-              </thead>
-              <tbody>
-                @for (format of formats) {
-                  <tr>
-                    <td class="border-b-2 border-surface p-2 font-bold tracking-widest uppercase">
-                      {{ format.name }}
-                    </td>
-                    <td class="border-b-2 border-surface p-2">
-                      {{ format.width }}
-                    </td>
-                    <td class="border-b-2 border-surface p-2">
-                      {{ format.height }}
-                    </td>
-                    <td class="border-b-2 border-surface p-2">
-                      {{ format.commonUse }}
-                    </td>
-                    <td class="border-b-2 border-surface p-2">
-                      {{ format.printFit }}
-                    </td>
-                    <td class="border-b-2 border-surface p-2">
-                      {{ format.recommended }}
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-
-            <div class="border-2 border-info rounded-xl bg-info-soft flex-1 p-4 space-y-gap a6:max-w-full grid">
-              <h4 class="tracking-widest text-info font-bold uppercase text-xs">Notice the width</h4>
-              <p>
-                This 5-column table fills the landscape page. In portrait, it would overflow or shrink each column to
-                unreadable widths.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex gap-3 justify-between flex-wrap">
-          <div class="grid gap-3 w-[500px] a5:w-[200px]">
-            <div class="font-bold flex items-center gap-3 text-xl">
-              <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">4</span>
-              <span>Page break control</span>
-            </div>
-            <div>
-              <div class="tracking-widest text-xs text-muted">TEMPLATE</div>
-              <div class="p-4 border-muted border-2 text-sm bg-surface rounded-lg">
-                <pre><code>&lt;section class="poli-break"&gt;
-  &lt;h2&gt;This always starts on a new page&lt;/h2&gt;
-&lt;/section&gt;
-
-&lt;div class="poli-avoid-break"&gt;
-  &lt;h3&gt;Summary&lt;/h3&gt;
-  &lt;p&gt;Stays whole on one page.&lt;/p&gt;            
-&lt;/div&gt;</code></pre>
-              </div>
-            </div>
-          </div>
-          <div
-            class="border-2 flex-1 max-w-[50%] a6:max-w-full border-warning bg-warning-soft p-4 space-y-gap grid rounded-lg"
-          >
-            <span class="text-warning flex items-center">
-              <poli-icon name="electric_bolt" class="w-4 h-4" />
-              <span>TRY THIS</span>
-            </span>
-            <p>
-              Move the
-              <code>poli-last</code>
-              div to the first page and you'll see it still shows on the last. Now remove the
-              <code>poli-last</code>
-              - it now shows on the page you moved it to instead.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="poli-break poli-portrait grid gap-10">
-        <div class="grid gap-5">
-          <div class="font-bold flex items-center gap-3 text-xl">
-            <span class="bg-primary/30 rounded-xl text-sm tracking-widest py-1 px-4 text-primary">5</span>
-            <span>Back to portrait</span>
-          </div>
-          <p>
-            The landscape section ended at the bottom of page 2. This page is portrait again, identical to page 1's
-            orientation. You can switch back and forth as many times as a document needs.
-          </p>
-          <p class="text-muted text-sm">
-            Use the pattern thoughtfully: orientation changes are noticeable to the reader, so reserve them for content
-            that genuinely benefits.
-          </p>
-        </div>
-
-        <div class="grid gap-5">
-          <h3 class="text-xl font-bold">You've seen the full Poli Page surface</h3>
-
-          <div class="flex justify-between gap-3">
-            <div class="bg-surface w-full rounded-xl border-t-4 border-primary p-4">
-              <h5 class="text-3xl text-primary font-thin">01</h5>
-              <p class="font-bold">Layout essentials</p>
-              <span class="text-muted text-xs">Headers, footers, conditionals, icons, images, partials.</span>
-            </div>
-
-            <div class="bg-surface w-full rounded-xl border-t-4 border-primary p-4">
-              <h5 class="text-3xl text-primary font-thin">02</h5>
-              <p class="font-bold">Data & Content</p>
-              <span class="text-muted text-xs">&#64;for, &#64;if, &#64;let, format helpers, paginated tables.</span>
-            </div>
-
-            <div class="bg-surface w-full rounded-xl border-t-4 border-primary p-4">
-              <h5 class="text-3xl text-primary font-thin">03</h5>
-              <p class="font-bold">Multi-Format & Flow</p>
-              <span class="text-muted text-xs">Format prefixes, asides, page breaks, mid-document orientation.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-gap">
-          <h3 class="font-bold text-xl">What's next</h3>
-
-          <ul class="list-disc pl-4">
-            <li>
-              <strong>Browse the template gallery</strong>
-              at docs.poli.page/templates for production-ready patterns: invoices, reports, certificates, contracts.
-            </li>
-            <li>
-              <strong>Read the poli-* classes reference</strong>
-              for the exhaustive list, including poli-clone for multi-copy documents and poli-odd/poli-even for
-              book-style layouts.
-            </li>
-            <li>
-              <strong>Create your own project</strong>
-              — poli init my-templates from the CLI, or "New Project" in the editor. The getting-started project stays
-              untouched as a reference.
-            </li>
-          </ul>
-        </div>
-
-        <span class="text-primary italic">Happy rendering.</span>
-      </section>
-    </main>
-
-    <footer class="poli-footer a6:text-xs">
-      <div class="flex justify-between pt-4 mt-4 text-xs text-muted border-t-2 border-surface">
-        <span class="uppercase tracking-widest">
-          Multi-Format & Flow · Page {{ poli.currentPage }} / {{ poli.totalPages }}
-        </span>
-        <poli-page-numbers />
-      </div>
-    </footer>
-  </div>
+	<footer class="poli-footer flex justify-between pt-3 mt-4 border-t-2 border-surface text-xs text-muted">
+		<span class="tracking-widest">MULTI-FORMAT &amp; FLOW</span>
+		<poli-page-numbers />
+	</footer>
 </div>

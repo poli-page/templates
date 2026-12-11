@@ -4,6 +4,19 @@
     "template": "01-layout-essentials.html",
     "mock": "01-layout-essentials.json"
   },
-  "images": [],
-  "fonts": []
+  "images": ["/images/logo.svg"],
+  "fonts": [
+    {
+      "family": "Inter",
+      "src": "fonts/inter-400.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "family": "Inter",
+      "src": "fonts/inter-700.woff2",
+      "weight": 700,
+      "style": "normal"
+    }
+  ]
 }
