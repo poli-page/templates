@@ -31,7 +31,7 @@
   <div class="flex-1 flex flex-col min-w-0">
     <!-- First-page header -->
     <header
-      class="poli-header poli-first flex justify-between items-start gap-6 pt-12 px-12 a6:pt-8 a6:px-8 a5-portrait:flex-col a5-portrait:gap-4 a6-portrait:flex-col a6-portrait:gap-4"
+      class="poli-header poli-first flex justify-between items-start gap-6 pt-12 px-12 a6:pt-8 a6:px-8 a6-portrait:flex-col a6-portrait:gap-4"
     >
       <div class="flex items-center gap-3.5">
         <div
@@ -46,16 +46,16 @@
           </p>
         </div>
       </div>
-      <div class="text-right a5-portrait:text-left a6-portrait:text-left">
+      <div class="text-right a6-portrait:text-left">
         <div class="text-[length:--spacing(2.75)] uppercase tracking-[0.3em] text-slate-400 font-medium">Invoice</div>
-        <div class="font-serif text-[length:--spacing(9)] text-accent leading-tight tracking-tight mt-0.5">
+        <div class="font-serif text-[length:--spacing(9)] a5:text-[length:--spacing(6.5)] a6:text-[length:--spacing(6)] text-accent leading-tight tracking-tight whitespace-nowrap mt-0.5">
           #{{ invoice.number }}
         </div>
         <div class="text-[length:--spacing(2.75)] text-slate-500 mt-1.5">
           Issued
           <strong class="text-slate-700 font-semibold">{{ formatDate(invoice.issueDate, 'long') }}</strong>
-          <span class="hidden a5-portrait:inline a6-portrait:inline text-slate-300">&middot;</span>
-          <br class="a5-portrait:hidden a6-portrait:hidden" />
+          <span class="hidden a6-portrait:inline text-slate-300">&middot;</span>
+          <br class="a6-portrait:hidden" />
           Due
           <strong class="text-slate-700 font-semibold">{{ formatDate(invoice.dueDate, 'long') }}</strong>
         </div>
