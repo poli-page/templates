@@ -199,11 +199,11 @@
       </div>
 
       <!-- Terms in the flow, where the page is too narrow for the side column -->
-      <section class="hidden a5-portrait:block a6:block poli-avoid-break bg-graphite text-white/80 rounded-lg p-4 mt-2">
-        <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.3em] text-sky font-bold mb-3">Terms &amp; Conditions</div>
+      <section class="hidden a5-portrait:block a6:block bg-graphite text-white/80 rounded-lg p-4 mt-2">
+        <div class="poli-title text-[length:--spacing(2.25)] uppercase tracking-[0.3em] text-sky font-bold mb-3">Terms &amp; Conditions</div>
         <div class="columns-2 a6-portrait:columns-1 gap-5">
           @for (term of delivery.terms; track $index) {
-            <div class="break-inside-avoid mb-2.5">
+            <div class="poli-avoid-break break-inside-avoid mb-2.5">
               <p class="text-[length:--spacing(2.25)] font-semibold text-white">
                 <span class="text-sky font-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
                 {{ term.title }}
