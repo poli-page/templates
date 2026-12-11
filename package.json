@@ -4,6 +4,7 @@
   "description": "Poli Page — Official Templates",
   "main": "index.js",
   "directories": {
+    "crazy": "crazy",
     "getting-started": "getting-started",
     "playground": "playground",
     "showcase": "showcase",
@@ -14,6 +15,7 @@
     "README.md",
     "LICENSE",
     "index.json",
+    "crazy/**",
     "getting-started/**",
     "playground/**",
     "showcase/**",

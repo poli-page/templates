@@ -1,0 +1,51 @@
+<!--
+	Vortex: rings of text that shrink towards the centre (each ring is 0.84
+	times the next one out), "Poli Page" in the eye.
+
+	The rings are drawn at their real size: the svg is 300 mm square, one unit
+	per millimetre, centred on the page. The innermost ring has an 18 mm
+	radius; the format decides how many rings fit the page (a ring is shown
+	only where its radius fits the short side):
+	- A6: 6 rings, A5: 8, A4: 10, A3: 12.
+	Each ring keeps letters of about the same size: it repeats the phrase as
+	many times as its circumference allows.
+
+	The whole page is a watermark (page 1 only); the caption uses --spacing,
+	set from the short side of the page (0.74 mm in A6 to 1.414 mm in A3).
+-->
+<div class="relative">
+<div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[#111] font-sans [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
+	@let phrase = 'PAGINATION · TAILWIND · TEMPLATES · PDF · ';
+	@let rings = 12;
+	<!-- Rings shown per format, from the centre out: the first 6 everywhere, then a5, a4 and a3 add theirs. -->
+	@let shown = ['', '', '', '', '', '', 'hidden a5:inline a4:inline a3:inline', 'hidden a5:inline a4:inline a3:inline', 'hidden a4:inline a3:inline', 'hidden a4:inline a3:inline', 'hidden a3:inline', 'hidden a3:inline'];
+	<svg viewBox="-150 -150 300 300" class="absolute top-1/2 left-1/2 block size-[300mm] max-w-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+		@for (j of range(rings); track j) {
+			@let ring = rings - 1 - j;
+			@let radius = 18 / 0.84 ** j;
+			@let k = max(1, round(radius / 19));
+			@let chars = stringToArray(phrase + phrase + phrase + phrase + phrase + phrase + phrase + phrase + phrase, 42 * k);
+			@let size = radius * 6.2832 / (42 * k * 0.74);
+			@let step = 360 / chars.length;
+			<g class="{{ shown[j] }} [transform:rotate({{ ring * 23 }}deg)]">
+				@for (c of chars; track $index) {
+					<text x="0" y="0" text-anchor="middle" class="fill-[oklch(0.85_0.2_{{ ring * 22 + $index * 2 }})] text-[{{ size }}px] font-extrabold [transform:rotate({{ $index * step }}deg)_translateY({{ -radius }}px)]">{{ c }}</text>
+				}
+			</g>
+		}
+		<text x="0" y="-1" text-anchor="middle" class="fill-white text-[7px] font-extrabold tracking-[-0.02em]">Poli</text>
+		<text x="0" y="6.6" text-anchor="middle" class="fill-white text-[7px] font-extrabold tracking-[-0.02em]">Page</text>
+	</svg>
+
+	<!-- Caption: under the vortex in portrait, in the bottom-right corner in landscape. -->
+	<div class="absolute inset-x-0 bottom-10 text-center text-[length:--spacing(2.6)] tracking-[0.6em] text-white/40 uppercase a3-landscape:inset-x-auto a4-landscape:inset-x-auto a5-landscape:inset-x-auto a6-landscape:inset-x-auto a3-landscape:right-8 a4-landscape:right-8 a5-landscape:right-8 a6-landscape:right-8 a3-landscape:bottom-8 a4-landscape:bottom-8 a5-landscape:bottom-8 a6-landscape:bottom-8 a3-landscape:text-right a4-landscape:text-right a5-landscape:text-right a6-landscape:text-right a3-landscape:leading-[2.2] a4-landscape:leading-[2.2] a5-landscape:leading-[2.2] a6-landscape:leading-[2.2] a3-landscape:tracking-[0.3em] a4-landscape:tracking-[0.3em] a5-landscape:tracking-[0.3em] a6-landscape:tracking-[0.3em]">
+		<span class="a6:hidden a5:hidden a3:hidden">10</span><span class="hidden a3:inline">12</span><span class="hidden a5:inline">8</span><span class="hidden a6:inline">6</span> anneaux<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />stringToArray<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />rotate()
+	</div>
+</div>
+
+<!--
+	The page is the watermark above. The flow still needs one element with
+	text, or the engine emits no page at all (#2159).
+-->
+<h1 class="sr-only">Vortex : des anneaux de texte autour de Poli Page</h1>
+</div>

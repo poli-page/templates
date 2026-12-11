@@ -1,0 +1,25 @@
+{
+  "template": {
+    "name": "pg-vortex",
+    "template": "pg-vortex.html",
+    "mock": "pg-vortex.json"
+  },
+  "images": [],
+  "fonts": [
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 800
+    }
+  ]
+}

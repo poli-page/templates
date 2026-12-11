@@ -1,0 +1,40 @@
+<!--
+	One image of the bouncing ball, in a 200 x 120 box (the ground is at y = 108).
+	Reads from the caller: f (image index, from 0), frames, bounces, sky, ball,
+	onion (draw the trail of the previous images) and svgClass.
+
+	The height follows a parabola per bounce, 4·u·(1−u), damped over time. The
+	ball is placed at that height: its lowest point sits 92·h above the ground.
+	It squashes only in the last 12 % of height before the ground, and the
+	squash is anchored at its contact point, so it never sinks into the ground.
+-->
+@let t = f / (frames - 1);
+@let u = (t * bounces) % 1;
+@let h = 4 * u * (1 - u) * (1 - t * 0.55);
+@let squash = max(0, 0.12 - h) / 0.12;
+@let r = 9;
+@let cx = 18 + 164 * t;
+@let bottom = 108 - 92 * h;
+<svg viewBox="0 0 200 120" class="block {{ svgClass }}">
+	<rect x="0" y="0" width="200" height="120" fill="{{ sky }}" />
+	<circle cx="168" cy="22" r="9" fill="#fff" opacity="0.55" />
+	<line x1="0" y1="108" x2="200" y2="108" stroke="#1f1a17" stroke-width="0.8" />
+	@for (g of range(28); track g) {
+		<line x1="{{ g * 7.5 - ((f * 3) % 7.5) }}" y1="108" x2="{{ g * 7.5 - ((f * 3) % 7.5) - 4 }}" y2="114" stroke="#1f1a17" stroke-width="0.5" opacity="0.4" />
+	}
+	<ellipse cx="{{ cx }}" cy="109" rx="{{ r * (1.4 - h * 0.8) }}" ry="1.6" fill="#1f1a17" opacity="{{ 0.35 - h * 0.25 }}" />
+	@if (onion) {
+		@for (k of range(f); track k) {
+			@let tk = k / (frames - 1);
+			@let uk = (tk * bounces) % 1;
+			@let hk = 4 * uk * (1 - uk) * (1 - tk * 0.55);
+			<circle cx="{{ 18 + 164 * tk }}" cy="{{ 108 - r - 92 * hk }}" r="{{ r * 0.35 }}" fill="{{ ball }}" opacity="{{ 0.08 + 0.3 * k / max(1, f) }}" />
+		}
+	}
+	<g transform="translate({{ cx }} {{ bottom }}) scale({{ 1 + squash * 0.45 }} {{ 1 - squash * 0.35 }}) translate(0 {{ -r }}) rotate({{ f * 21 }})">
+		<circle r="{{ r }}" fill="{{ ball }}" />
+		<path d="M0 {{ -r }} C{{ r * 0.55 }} {{ -r * 0.5 }} {{ r * 0.55 }} {{ r * 0.5 }} 0 {{ r }} C{{ r * 0.2 }} {{ r * 0.5 }} {{ r * 0.2 }} {{ -r * 0.5 }} 0 {{ -r }} Z" fill="#f4c430" />
+		<path d="M0 {{ -r }} C{{ -r * 0.55 }} {{ -r * 0.5 }} {{ -r * 0.55 }} {{ r * 0.5 }} 0 {{ r }} C{{ -r * 0.2 }} {{ r * 0.5 }} {{ -r * 0.2 }} {{ -r * 0.5 }} 0 {{ -r }} Z" fill="#2b7bd9" />
+		<circle r="{{ r }}" fill="none" stroke="#1f1a17" stroke-width="0.6" />
+	</g>
+</svg>

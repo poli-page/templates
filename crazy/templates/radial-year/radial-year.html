@@ -1,0 +1,121 @@
+<!--
+	A year on a circle: one ray per day (weekends longer), the Moon's phase on
+	an inner ring, the events of the data around it, and an arrow on the day
+	the PDF was generated.
+
+	Scale: --spacing is 1 mm in A4, 1.414 mm in A3 (A4 scaled by √2), 0.86 mm
+	in A5 and 0.74 mm in A6; margins, gaps, type and the wheel size follow it.
+	No container has a fixed height.
+	- A3 and A4 portrait: title, wheel, then the legend and the notes in three
+	  columns, one page;
+	- A3, A4 and A5 landscape: the wheel on the left, title, legend and notes
+	  in a column on the right, one page;
+	- A5 portrait: a smaller wheel, the legend in two columns, one page;
+	- A6: the wheel fills page 1, the legend and the notes (one block that
+	  never splits) are on page 2.
+-->
+<div class="relative z-10 font-sans text-[#22201c] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
+	@let Y = year;
+	@let leap = (Y % 4 === 0 && Y % 100 !== 0) || Y % 400 === 0;
+	@let total = leap ? 366 : 365;
+	@let dims = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+	@let base = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+	@let p = Y - 1;
+	@let jan1 = (1 + 5 * (p % 4) + 4 * (p % 100) + 6 * (p % 400)) % 7;
+	@let epoch = 365 * (Y - 2000) + floor((Y - 1997) / 4) - floor((Y - 1901) / 100) + floor((Y - 1601) / 400);
+	@let gy = +formatDate(poli.generatedAt, 'yyyy');
+	@let gm = +formatDate(poli.generatedAt, 'M') - 1;
+	@let today = gy === Y ? base[gm] + (gm > 1 && leap ? 1 : 0) + +formatDate(poli.generatedAt, 'd') - 1 : -1;
+	@let hues = [250, 230, 160, 140, 110, 85, 60, 40, 25, 10, 330, 290];
+
+	<!-- Paper, on every page. -->
+	<div class="poli-watermark absolute inset-0 bg-[#fbf7ef]" aria-hidden="true"></div>
+
+	<!-- Page 2 (A6 only): a reminder of the title, which also keeps the top margin. -->
+	<div class="poli-header poli-not-first mx-8 flex items-baseline justify-between border-b border-[#22201c]/15 pt-7 pb-2">
+		<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
+		<div class="font-serif text-[length:--spacing(4.5)]">{{ Y }}</div>
+	</div>
+
+	<main class="px-12 pt-12 pb-8 a6:px-8 a6:pt-8 a6:pb-6 a3-landscape:flex a4-landscape:flex a5-landscape:flex a3-landscape:items-start a4-landscape:items-start a5-landscape:items-start a3-landscape:gap-10 a4-landscape:gap-10 a5-landscape:gap-8 a5-landscape:pt-10 a5-landscape:pb-10 a3-landscape:pt-12 a4-landscape:pt-12">
+		<!-- Title: above the wheel, except in the landscape layout where it heads the right column. -->
+		<div class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden">
+			<div class="flex flex-wrap items-baseline justify-between gap-x-4">
+				<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
+				<div class="font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ total }} jours · {{ events.length }} repères</div>
+			</div>
+		</div>
+
+		<div class="mx-auto mt-4 size-186 shrink-0 a3-landscape:mt-0 a4-landscape:mt-0 a5-landscape:mt-0 a5-portrait:size-140 a5-landscape:size-150 a6-portrait:size-126 a6-landscape:size-118 a6-landscape:mt-5">
+			<svg viewBox="-111 -111 222 222" class="block size-full" aria-label="Calendrier circulaire de {{ Y }}">
+			@for (m of range(12); track m) {
+			@let start = base[m] + (m > 1 && leap ? 1 : 0);
+			@let mid = (start + dims[m] / 2) / total * 360 - 90;
+			@let label = formatDate(Y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-15T12:00:00Z', 'MMMM');
+			@let flip = mid > 0 && mid < 180;
+			<text x="0" y="0" text-anchor="middle" dominant-baseline="middle" class="fill-[oklch(0.45_0.12_{{ hues[m] }})] font-serif text-[6.2px] capitalize [transform:rotate({{ mid }}deg)_translateX(57px)_rotate({{ flip ? -90 : 90 }}deg)]">{{ label }}</text>
+			@for (d of range(dims[m]); track d) {
+			@let i = start + d;
+			@let a = (i + 0.5) / total * 360 - 90;
+			@let wd = (jan1 + i) % 7;
+			@let weekend = wd === 0 || wd === 6;
+			@let len = weekend ? 26 : (d === 0 ? 30 : 18);
+			<rect x="{{ 66 + (weekend ? 0 : 4) }}" y="-0.42" width="{{ len }}" height="0.84" rx="0.42" class="[transform:rotate({{ a }}deg)] fill-[oklch({{ weekend ? 0.55 : 0.78 }}_{{ weekend ? 0.16 : 0.09 }}_{{ hues[m] }})]" />
+			@let phase = ((epoch + i - 5.76) % 29.5306 + 29.5306) % 29.5306 / 29.5306;
+			<circle r="0.75" class="[transform:rotate({{ a }}deg)_translateX(48px)] fill-[#22201c] [fill-opacity:calc((1_-_cos({{ phase * 360 }}deg))/2)]" />
+			@if (d === 0 || (d + 1) % 10 === 0) {
+			<text x="0" y="0" dominant-baseline="middle" text-anchor="middle" class="fill-[#22201c]/60 font-mono text-[2.2px] [transform:rotate({{ a }}deg)_translateX(99px)_rotate(90deg)]">{{ d + 1 }}</text>
+			}
+			}
+			}
+			<circle r="44" class="fill-none stroke-[#22201c]/15" stroke-width="0.3" />
+			<circle r="52" class="fill-none stroke-[#22201c]/15" stroke-width="0.3" />
+			@for (e of events; track $index) {
+			@let em = +e.date.slice(5, 7) - 1;
+			@let ei = base[em] + (em > 1 && leap ? 1 : 0) + +e.date.slice(8, 10) - 1;
+			@let ea = (ei + 0.5) / total * 360 - 90;
+			<g class="[transform:rotate({{ ea }}deg)]">
+			<line x1="66" y1="0" x2="103" y2="0" stroke="{{ e.color }}" stroke-width="0.35" />
+			<circle cx="106" r="3" fill="{{ e.color }}" />
+			<text x="0" y="0" dominant-baseline="central" text-anchor="middle" class="fill-white text-[3.2px] font-extrabold [transform:translateX(106px)_rotate({{ -ea }}deg)]">{{ $index + 1 }}</text>
+			</g>
+			}
+			@if (today >= 0) {
+			@let ta = (today + 0.5) / total * 360 - 90;
+			<g class="[transform:rotate({{ ta }}deg)]">
+			<line x1="20" y1="0" x2="100" y2="0" stroke="#22201c" stroke-width="0.5" stroke-dasharray="1 1" />
+			<polygon points="100,0 96,-2 96,2" fill="#22201c" />
+			</g>
+			}
+			<text x="0" y="6" text-anchor="middle" class="fill-[#22201c] font-serif text-[22px]">{{ Y }}</text>
+			<text x="0" y="14" text-anchor="middle" class="fill-[#22201c]/50 text-[2.6px] uppercase tracking-[0.4em]">{{ leap ? 'bissextile' : 'année commune' }}</text>
+			</svg>
+		</div>
+
+		<div class="a3-landscape:min-w-0 a4-landscape:min-w-0 a5-landscape:min-w-0 a3-landscape:flex-1 a4-landscape:flex-1 a5-landscape:flex-1">
+			<div class="hidden a3-landscape:block a4-landscape:block a5-landscape:block">
+				<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
+				<div class="mt-2 font-serif text-[length:--spacing(12)] leading-none">{{ Y }}</div>
+				<div class="mt-2 font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ total }} jours · {{ events.length }} repères</div>
+			</div>
+
+			<!-- Legend and notes: one block, never split (in A6 it moves whole to page 2). -->
+			<div class="poli-avoid-break">
+				<div class="mt-4 grid grid-cols-3 gap-x-6 gap-y-[length:--spacing(2.2)] border-y border-[#22201c]/15 py-4 text-[length:--spacing(2.8)] a5-portrait:grid-cols-2 a6-portrait:grid-cols-1 a6-landscape:grid-cols-2 a3-landscape:grid-cols-1 a4-landscape:grid-cols-1 a5-landscape:grid-cols-1 a3-landscape:mt-6 a4-landscape:mt-6 a5-landscape:mt-4 a6:mt-0 a6:border-t-0 a6:pt-1">
+					@for (e of events; track $index) {
+					<div class="flex items-center gap-2">
+					<span class="flex size-[length:--spacing(4.6)] shrink-0 items-center justify-center rounded-full bg-[{{ e.color }}] text-[length:--spacing(2.4)] font-extrabold text-white">{{ $index + 1 }}</span>
+					<span class="font-semibold">{{ e.label }}</span>
+					<span class="ml-auto font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ formatDate(e.date + 'T12:00:00Z', 'd MMM') }}</span>
+					</div>
+					}
+				</div>
+				<div class="mt-5 grid grid-cols-3 gap-4 text-[length:--spacing(2.5)] leading-snug text-[#22201c]/70 a6-portrait:grid-cols-1 a6-portrait:gap-2 a3-landscape:grid-cols-1 a4-landscape:grid-cols-1 a5-landscape:grid-cols-1 a3-landscape:gap-2 a4-landscape:gap-2 a5-landscape:gap-1.5 a5-landscape:mt-4">
+					<div><span class="font-semibold text-[#22201c]">Rayons</span> : un par jour, les week-ends plus longs. Le jour de la semaine vient d'une formule, pas d'une table.</div>
+					<div><span class="font-semibold text-[#22201c]">Lune</span> : chaque point s'éclaire selon cos() de la phase, comptée depuis la nouvelle lune du 6 janvier 2000.</div>
+					<div><span class="font-semibold text-[#22201c]">Flèche</span> : le jour où ce PDF a été généré, lu dans poli.generatedAt.</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</div>

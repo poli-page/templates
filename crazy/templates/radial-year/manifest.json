@@ -1,0 +1,42 @@
+{
+  "template": {
+    "name": "radial-year",
+    "template": "radial-year.html",
+    "mock": "radial-year.json",
+    "format": "A4",
+    "orientation": "portrait"
+  },
+  "images": [],
+  "fonts": [
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 800
+    },
+    {
+      "family": "IBM Plex Mono",
+      "src": "fonts/ibm-plex-mono-400-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "IBM Plex Mono",
+      "src": "fonts/ibm-plex-mono-600-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "DM Serif Display",
+      "src": "fonts/dm-serif-display-latin.woff2",
+      "weight": 400
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!--
+	Sunflower: 1,400 seeds placed by the golden angle (137.508°), one loop, no
+	image. The whole composition is a page-1 watermark, so it fills the page in
+	every format without a fixed height.
+
+	The unit (--spacing) follows the short side of the page: 1 mm in A6,
+	1.414 mm in A5, 2 mm in A4, 2.828 mm in A3. The flower is a square svg that
+	takes all the room the caption leaves: below it in portrait, beside it in
+	landscape.
+-->
+<div class="relative">
+<div class="poli-watermark poli-first absolute inset-0 grid bg-[#0b0820] p-6 font-sans text-white [--spacing:1mm] a5:[--spacing:1.414mm] a4:[--spacing:2mm] a3:[--spacing:2.828mm] [grid-template-rows:minmax(0,1fr)_auto] gap-5 a3-landscape:[grid-template-rows:minmax(0,1fr)] a4-landscape:[grid-template-rows:minmax(0,1fr)] a5-landscape:[grid-template-rows:minmax(0,1fr)] a6-landscape:[grid-template-rows:minmax(0,1fr)] a3-landscape:[grid-template-columns:auto_minmax(0,1fr)] a4-landscape:[grid-template-columns:auto_minmax(0,1fr)] a5-landscape:[grid-template-columns:auto_minmax(0,1fr)] a6-landscape:[grid-template-columns:auto_minmax(0,1fr)] a3-landscape:gap-6 a4-landscape:gap-6 a5-landscape:gap-6 a6-landscape:gap-6 a3-landscape:p-8 a4-landscape:p-8 a5-landscape:p-8 a6-landscape:p-8">
+	<svg viewBox="-95 -95 190 190" class="block size-full min-h-0 a3-landscape:aspect-square a4-landscape:aspect-square a5-landscape:aspect-square a6-landscape:aspect-square a3-landscape:w-auto a4-landscape:w-auto a5-landscape:w-auto a6-landscape:w-auto" aria-label="Tournesol de 1400 graines">
+		@for (i of range(1400); track i) {
+			<circle r="{{ 0.45 + i / 1150 }}" class="[transform:rotate({{ i * 137.508 }}deg)_translateX({{ 2.45 * (i + 1) ** 0.5 }}px)] fill-[oklch(0.8_0.16_{{ (i * 0.27 + 30) % 360 }})]" opacity="{{ 0.6 + i / 3500 }}" />
+		}
+	</svg>
+
+	<div class="text-center a3-landscape:self-center a4-landscape:self-center a5-landscape:self-center a6-landscape:self-center a3-landscape:text-left a4-landscape:text-left a5-landscape:text-left a6-landscape:text-left">
+		<div class="text-[length:--spacing(8.5)] leading-none font-extrabold tracking-[0.4em] a3-landscape:text-[length:--spacing(6)] a4-landscape:text-[length:--spacing(6)] a5-landscape:text-[length:--spacing(6)] a6-landscape:text-[length:--spacing(6)] a3-landscape:tracking-[0.04em] a4-landscape:tracking-[0.04em] a5-landscape:tracking-[0.04em] a6-landscape:tracking-[0.04em]">137,508°</div>
+		<div class="mt-3 text-[length:--spacing(2.6)] tracking-[0.5em] text-white/50 uppercase a3-landscape:mt-5 a4-landscape:mt-5 a5-landscape:mt-5 a6-landscape:mt-5 a3-landscape:leading-[2.2] a4-landscape:leading-[2.2] a5-landscape:leading-[2.2] a6-landscape:leading-[2.2] a3-landscape:tracking-[0.35em] a4-landscape:tracking-[0.35em] a5-landscape:tracking-[0.35em] a6-landscape:tracking-[0.35em]">
+			1400 graines<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />0 image<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />1 boucle
+		</div>
+		<div class="mx-auto mt-4 max-w-80 text-[length:--spacing(2.3)] leading-relaxed text-white/35 a3-landscape:mx-0 a4-landscape:mx-0 a5-landscape:mx-0 a6-landscape:mx-0 a3-landscape:mt-6 a4-landscape:mt-6 a5-landscape:mt-6 a6-landscape:mt-6 a3-landscape:max-w-64 a4-landscape:max-w-64 a5-landscape:max-w-64 a6-landscape:max-w-64">
+			La graine n° i tourne de i × 137,508° et s'éloigne du centre en √i : l'angle d'or ne revient jamais sur lui-même, les spirales apparaissent seules.
+		</div>
+	</div>
+</div>
+
+<!--
+	The page is the watermark above. The flow still needs one element with
+	text, or the engine emits no page at all: an empty div does not count, and
+	a watermark alone does not either.
+-->
+<h1 class="sr-only">Tournesol : 1400 graines à l'angle d'or</h1>
+</div>

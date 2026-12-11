@@ -1,0 +1,308 @@
+<!--
+	Car inspection report, laid out for every page format and orientation.
+
+	Scale: the Tailwind spacing unit (--spacing) is set per format on the root:
+	1 mm in A4, 1.414 mm in A3 (A3 is A4 scaled by the square root of 2, so it
+	keeps the A4 layout), 0.86 mm in A5, 0.74 mm in A6. Every padding, gap,
+	width and font size below (`p-12`, `w-104`, `text-[length:--spacing(2.7)]`)
+	follows it. No container has a fixed height: the format gives the page
+	height and the engine paginates the flow.
+
+	Layouts:
+	- A3 and A4, both orientations: the car on the left, the table on the
+	  right, one page;
+	- A5 and A6: the car and its legend fill page 1, the table follows on the
+	  next page(s) under a slim header that repeats the vehicle and the page
+	  number. The table header row repeats on every page the table spans.
+	The car block never splits (`poli-avoid-break`): its width, set per format,
+	gives its height, chosen so it fits page 1 whole.
+-->
+<div
+	class="relative z-10 flex flex-col font-sans text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
+>
+	@let palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
+	@let words =
+		{ ok: 'Conforme', watch: 'À surveiller', repair: 'À réparer', replaced: 'Remplacé', unknown: 'Non contrôlé' };
+	@let icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
+	<!--
+		Each part: its outline (d), the point its callout starts from (lx, ly),
+		the side its label goes to, and the label's own height (ty). The ty values
+		are spread at least 20 units apart on each side, so two labels never
+		collide whatever parts need a callout.
+	-->
+	@let shapes =
+		[
+			{ id: 'bumperFront', d: 'M52 30 Q100 8 148 30 L150 46 Q100 32 50 46 Z', lx: 100, ly: 22, side: 'R', ty: 22 },
+			{ id: 'hood', d: 'M50 48 Q100 34 150 48 L156 128 Q100 120 44 128 Z', lx: 100, ly: 86, side: 'R', ty: 76 },
+			{ id: 'windshield', d: 'M46 134 Q100 126 154 134 L146 172 Q100 166 54 172 Z', lx: 100, ly: 152, side: 'L', ty: 158 },
+			{ id: 'roof', d: 'M56 176 Q100 170 144 176 L144 262 Q100 268 56 262 Z', lx: 100, ly: 220, side: 'L', ty: 220 },
+			{ id: 'rearWindow', d: 'M56 266 Q100 272 144 266 L150 296 Q100 304 50 296 Z', lx: 100, ly: 284, side: 'L', ty: 286 },
+			{ id: 'trunk', d: 'M48 300 Q100 308 152 300 L150 372 Q100 384 50 372 Z', lx: 100, ly: 340, side: 'R', ty: 346 },
+			{ id: 'bumperRear', d: 'M50 376 Q100 388 150 376 L146 394 Q100 410 54 394 Z', lx: 100, ly: 396, side: 'R', ty: 400 },
+			{ id: 'doorFrontLeft', d: 'M40 132 L52 132 L52 218 L36 218 Z', lx: 44, ly: 175, side: 'L', ty: 182 },
+			{ id: 'doorRearLeft', d: 'M36 222 L52 222 L52 298 L42 298 Z', lx: 45, ly: 260, side: 'L', ty: 262 },
+			{ id: 'doorFrontRight', d: 'M148 132 L160 132 L164 218 L148 218 Z', lx: 156, ly: 175, side: 'R', ty: 175 },
+			{ id: 'doorRearRight', d: 'M148 222 L164 222 L158 298 L148 298 Z', lx: 155, ly: 260, side: 'R', ty: 260 },
+			{
+				id: 'wheelFL',
+				d: 'M20 72 h16 a3 3 0 0 1 3 3 v44 a3 3 0 0 1 -3 3 h-16 a3 3 0 0 1 -3 -3 v-44 a3 3 0 0 1 3 -3 Z',
+				lx: 28,
+				ly: 97,
+				side: 'L',
+				ty: 97,
+			},
+			{
+				id: 'wheelFR',
+				d: 'M164 72 h16 a3 3 0 0 1 3 3 v44 a3 3 0 0 1 -3 3 h-16 a3 3 0 0 1 -3 -3 v-44 a3 3 0 0 1 3 -3 Z',
+				lx: 172,
+				ly: 97,
+				side: 'R',
+				ty: 100,
+			},
+			{
+				id: 'wheelRL',
+				d: 'M20 300 h16 a3 3 0 0 1 3 3 v44 a3 3 0 0 1 -3 3 h-16 a3 3 0 0 1 -3 -3 v-44 a3 3 0 0 1 3 -3 Z',
+				lx: 28,
+				ly: 325,
+				side: 'L',
+				ty: 325,
+			},
+			{
+				id: 'wheelRR',
+				d: 'M164 300 h16 a3 3 0 0 1 3 3 v44 a3 3 0 0 1 -3 3 h-16 a3 3 0 0 1 -3 -3 v-44 a3 3 0 0 1 3 -3 Z',
+				lx: 172,
+				ly: 325,
+				side: 'R',
+				ty: 322,
+			},
+			{ id: 'mirrorLeft', d: 'M24 138 Q30 132 40 136 L40 146 Q30 148 24 144 Z', lx: 32, ly: 141, side: 'L', ty: 134 },
+			{ id: 'mirrorRight', d: 'M176 138 Q170 132 160 136 L160 146 Q170 148 176 144 Z', lx: 168, ly: 141, side: 'R', ty: 138 },
+			{
+				id: 'headlights',
+				d: 'M56 36 Q66 30 78 32 L76 42 Q66 42 56 44 Z M144 36 Q134 30 122 32 L124 42 Q134 42 144 44 Z',
+				lx: 67,
+				ly: 38,
+				side: 'L',
+				ty: 38,
+			},
+			{
+				id: 'taillights',
+				d: 'M56 384 L80 388 L78 396 Q66 396 58 392 Z M144 384 L120 388 L122 396 Q134 396 142 392 Z',
+				lx: 68,
+				ly: 390,
+				side: 'L',
+				ty: 392,
+			},
+		];
+	@let heat = options.mode === 'wear';
+
+	<!-- Page background, on every page, whatever the content height. -->
+	<div class="poli-watermark absolute inset-0 bg-[#f5f4f0]" aria-hidden="true"></div>
+
+	<!-- Pages 2 and after: a slim reminder of the vehicle and the page number. -->
+	<div class="poli-header poli-not-first flex items-center justify-between bg-[#16181d] px-12 py-3 text-white a6:px-8">
+		<div class="font-bold">{{ vehicle.model }}</div>
+		<div class="font-mono text-white/70">
+			{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}
+		</div>
+	</div>
+
+	<header
+		class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 bg-[#16181d] px-12 pt-10 pb-7 text-white a6:px-8 a3-landscape:pt-7 a3-landscape:pb-5 a4-landscape:pt-7 a4-landscape:pb-5 a5-landscape:pt-7 a5-landscape:pb-5 a6-landscape:pt-6 a6-landscape:pb-4"
+	>
+		<div>
+			<div class="text-[length:--spacing(2.6)] tracking-[0.4em] text-white/50 uppercase">
+				Rapport d'inspection · {{ heat ? 'carte d’usure' : 'état des pièces' }}
+			</div>
+			<div class="mt-1 text-[length:--spacing(8)] leading-none font-extrabold">{{ vehicle.model }}</div>
+		</div>
+		<div
+			class="text-right font-mono text-[length:--spacing(3)] leading-relaxed text-white/80 a5-portrait:flex a5-portrait:items-center a5-portrait:gap-3 a6-portrait:flex a6-portrait:items-center a6-portrait:gap-3"
+		>
+			<div
+				class="inline-block rounded-[--spacing(1)] border-[length:--spacing(0.4)] border-white px-2 text-[length:--spacing(4.4)] font-semibold text-white"
+			>
+				{{ vehicle.plate }}
+			</div>
+			<div>{{ formatNumber(vehicle.mileage, 0) }} km · {{ formatDate(vehicle.inspectedAt, 'd MMM y') }}</div>
+		</div>
+	</header>
+
+	<main class="flex gap-8 px-12 pt-8 a6:px-8 a5:flex-col a5:gap-10 a5:pt-6 a6:flex-col a6:gap-10 a6:pt-6">
+		<!--
+			The car and its legend never split. The width of the car sets its
+			height (the drawing is 332 x 420). In A5 and A6 it is chosen so that
+			the car fills page 1 and the table starts on page 2.
+		-->
+		<section
+			class="poli-avoid-break flex w-104 shrink-0 a3-portrait:w-110 a4-portrait:w-110 flex-wrap content-start items-center justify-center gap-x-8 gap-y-4 a5:w-auto a6:w-auto"
+		>
+			<div
+				class="w-104 a3-portrait:w-110 a4-portrait:w-110 a5-portrait:w-141 a5-landscape:w-108 a6-portrait:w-106 a6-landscape:w-85"
+			>
+				<svg viewBox="-66 0 332 420" class="block aspect-[332/420] w-[100%]">
+					<defs>
+						<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+							<rect width="5" height="5" fill="{{ palette.repair }}" />
+							<line x1="0" y1="0" x2="0" y2="5" stroke="#fff" stroke-width="2" opacity="0.5" />
+						</pattern>
+					</defs>
+					<path
+						d="M50 30 Q100 2 150 30 L164 130 L166 300 L152 398 Q100 418 48 398 L34 300 L36 130 Z"
+						fill="#fff"
+						stroke="#16181d"
+						stroke-width="1.2"
+					/>
+					@for (s of shapes; track s.id) {
+						@let p = parts[s.id] ?? { status: 'unknown', wear: 0 };
+						@let fill =
+							heat
+								? 'oklch(0.66 0.17 ' + round(150 - p.wear * 1.25) + ')'
+								: p.status === 'repair'
+									? 'url(#hatch)'
+									: palette[p.status];
+						<path
+							d="{{ s.d }}"
+							fill="{{ fill }}"
+							fill-opacity="{{ heat ? 0.35 + p.wear / 160 : 0.85 }}"
+							stroke="#16181d"
+							stroke-width="0.8"
+							stroke-linejoin="round"
+						/>
+					}
+					@if (options.xray) {
+						<g fill="none" stroke="#3d6fd9" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.9">
+							<rect x="62" y="150" width="76" height="140" rx="6" />
+							@for (c of range(6); track c) {
+								<line x1="62" y1="{{ 170 + c * 20 }}" x2="138" y2="{{ 170 + c * 20 }}" />
+							}
+							<circle cx="100" cy="96" r="14" />
+							<circle cx="100" cy="328" r="14" />
+							<line x1="28" y1="97" x2="172" y2="97" />
+							<line x1="28" y1="325" x2="172" y2="325" />
+						</g>
+						<text x="100" y="224" text-anchor="middle" fill="#3d6fd9" font-size="6.5" class="font-mono">
+							BATTERIE 82 kWh
+						</text>
+					}
+					@if (options.callouts) {
+						@for (s of shapes; track s.id) {
+							@let p = parts[s.id];
+							@if (p && p.status !== 'ok') {
+								@let left = s.side === 'L';
+								@let elbow = left ? 8 : 192;
+								@let knee = left ? -26 : 226;
+								@let tx = left ? -64 : 264;
+								<circle cx="{{ s.lx }}" cy="{{ s.ly }}" r="2.2" fill="#16181d" />
+								<polyline
+									points="{{ s.lx }},{{ s.ly }} {{ elbow }},{{ s.ly }} {{ knee }},{{ s.ty }} {{ tx }},{{ s.ty }}"
+									fill="none"
+									stroke="#16181d"
+									stroke-width="0.5"
+								/>
+								<text
+									x="{{ tx }}"
+									y="{{ s.ty - 2 }}"
+									text-anchor="{{ left ? 'start' : 'end' }}"
+									fill="#16181d"
+									font-size="7.5"
+									font-weight="600"
+								>
+									{{ p.label }}
+								</text>
+							}
+						}
+					}
+				</svg>
+			</div>
+
+			<!-- Legend: under the car, or beside it on a small landscape page. -->
+			@if (heat) {
+				<div class="w-60 text-[length:--spacing(2.6)]">
+					<div
+						class="h-3 rounded-full bg-[linear-gradient(90deg,oklch(0.66_0.17_150),oklch(0.66_0.17_85),oklch(0.66_0.17_25))]"
+					></div>
+					<div class="mt-1 flex justify-between">
+						<span>0 % usure</span>
+						<span>100 %</span>
+					</div>
+				</div>
+			} @else {
+				<div
+					class="grid grid-cols-2 gap-x-5 gap-y-2 text-[length:--spacing(2.6)] a5-landscape:grid-cols-1 a6-landscape:grid-cols-1"
+				>
+					@for (k of ['ok', 'watch', 'repair', 'replaced']; track k) {
+						<div class="flex items-center gap-1.5">
+							<span class="size-3 shrink-0 rounded-[--spacing(0.6)] bg-[{{ palette[k] }}]"></span>
+							{{ words[k] }}
+						</div>
+					}
+				</div>
+			}
+		</section>
+
+		<section class="min-w-0 flex-1">
+			<!-- A real table: its header row repeats on every page it spans. -->
+			<table
+				class="w-full border-collapse [&_td]:py-1.25 a3-portrait:[&_td]:py-1.75 a4-portrait:[&_td]:py-1.75 a3-landscape:[&_td]:py-0.75 a4-landscape:[&_td]:py-0.75 a5-landscape:[&_td]:py-0.5 a6:[&_td]:py-0.75"
+			>
+				<thead class="poli-table-header">
+					<tr
+						class="border-b border-[#16181d]/30 text-left text-[length:--spacing(2.2)] tracking-[0.2em] text-[#16181d]/60 uppercase"
+					>
+						<th class="w-5 pb-1.5"></th>
+						<th class="pr-3 pb-1.5 font-normal">Pièce</th>
+						<th class="pb-1.5 font-normal">Usure</th>
+						<th class="w-11 pb-1.5 text-right font-normal">%</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (s of shapes; track s.id) {
+						@let p = parts[s.id] ?? { label: s.id, status: 'unknown', wear: 0 };
+						<tr class="border-b border-[#16181d]/10">
+							<td>
+								<poli-icon
+									name="{{ icons[p.status] }}"
+									fill
+									class="block size-3.5 text-[{{ palette[p.status] }}]"
+								/>
+							</td>
+							<td class="pr-3 font-semibold whitespace-nowrap">{{ p.label }}</td>
+							<td>
+								<div class="h-1.5 rounded-full bg-[#16181d]/10">
+									<div
+										class="h-full rounded-full w-[{{ p.wear }}%] bg-[oklch(0.66_0.17_{{ round(150 - p.wear * 1.25) }})]"
+									></div>
+								</div>
+							</td>
+							<td class="text-right font-mono">{{ p.wear }} %</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+
+			@if (notes.length) {
+				<div class="mt-5 rounded-[--spacing(2)] a5:mt-3 a6:mt-3 bg-white p-3 text-[length:--spacing(2.6)] leading-relaxed">
+					@for (n of notes; track $index) {
+						<div>
+							<span class="font-mono text-[#d94a3d]">{{ $index + 1 }}.</span>
+							{{ n }}
+						</div>
+					}
+				</div>
+			}
+		</section>
+	</main>
+
+	<footer
+		class="poli-footer poli-last mx-12 flex items-center justify-between gap-4 border-t border-[#16181d]/20 py-5 a3-landscape:py-3 a4-landscape:py-3 a5:py-3 a6:mx-8 a6:py-3"
+	>
+		<poli-barcode value="{{ vehicle.vin }}" format="code128" class="h-13 w-70 a5:h-11 a6:h-11 a6:w-50" />
+		<div class="text-center text-[length:--spacing(2.4)] text-[#16181d]/60">
+			Inspecté par {{ vehicle.inspector }}
+			<br />
+			{{ formatDateTime(vehicle.inspectedAt, 'long', 'short') }}
+		</div>
+		<poli-qr value="https://example.com/inspection/{{ vehicle.plate }}" class="size-18 a3-landscape:size-15 a4-landscape:size-15 a5:size-15 a6:size-15" />
+	</footer>
+</div>

@@ -1,0 +1,137 @@
+{
+ "locale": "fr-FR",
+ "data": {
+  "title": "CODE CITY",
+  "subtitle": "Une ville en perspective isométrique où chaque étage est un code-barres Code 128 qui encode le nom de l'immeuble. Les étoiles sont tirées par modulo, la lune est un QR code, et rien n'est une image.",
+  "moon": "https://poli.page",
+  "stars": 260,
+  "buildings": [
+   {
+    "name": "Gratte-ciel PDF",
+    "code": "PDF-1.7",
+    "h": 110,
+    "w": 19,
+    "roof": "spire",
+    "color": "#25315e",
+    "windows": "#ffd36b"
+   },
+   {
+    "name": "Tour poli-break",
+    "code": "POLI-BREAK",
+    "h": 96,
+    "w": 18,
+    "roof": "spire",
+    "color": "#22284a",
+    "windows": "#c7ff9f"
+   },
+   {
+    "name": "Le Header",
+    "code": "HEADER",
+    "h": 70,
+    "w": 14,
+    "roof": "peak",
+    "color": "#1f3b4d",
+    "windows": "#ffb4e1"
+   },
+   {
+    "name": "Villa Clone",
+    "code": "CLONE-x2",
+    "h": 34,
+    "w": 17,
+    "roof": "peak",
+    "color": "#1d2d4f",
+    "windows": "#ffe9b0"
+   },
+   {
+    "name": "Phare Barcode",
+    "code": "CODE128",
+    "h": 88,
+    "w": 13,
+    "roof": "spire",
+    "color": "#22284a",
+    "windows": "#c7ff9f"
+   },
+   {
+    "name": "Hôtel Watermark",
+    "code": "WATERMARK",
+    "h": 80,
+    "w": 21,
+    "roof": "step",
+    "color": "#3a2441",
+    "windows": "#9fe7ff"
+   },
+   {
+    "name": "Tour Helpers",
+    "code": "FORMAT-MONEY",
+    "h": 74,
+    "w": 15,
+    "roof": "peak",
+    "color": "#1f3b4d",
+    "windows": "#ffb4e1"
+   },
+   {
+    "name": "Immeuble Footer",
+    "code": "FOOTER-01",
+    "h": 38,
+    "w": 22,
+    "roof": "step",
+    "color": "#3b2a4f",
+    "windows": "#ffd36b"
+   },
+   {
+    "name": "Tour Pagination",
+    "code": "TOUR-PAGINATION",
+    "h": 62,
+    "w": 16,
+    "roof": "spire",
+    "color": "#25315e",
+    "windows": "#ffd36b"
+   },
+   {
+    "name": "Cité des Partials",
+    "code": "PARTIALS",
+    "h": 58,
+    "w": 23,
+    "roof": "flat",
+    "color": "#2f2550",
+    "windows": "#9fe7ff"
+   },
+   {
+    "name": "Les Asides",
+    "code": "ASIDE-FLOW",
+    "h": 52,
+    "w": 15,
+    "roof": "flat",
+    "color": "#2b3e5c",
+    "windows": "#ffd36b"
+   },
+   {
+    "name": "Bloc QR",
+    "code": "QR-H",
+    "h": 42,
+    "w": 18,
+    "roof": "step",
+    "color": "#3b2a4f",
+    "windows": "#ffd36b"
+   },
+   {
+    "name": "Les Meta",
+    "code": "POLI.LOCALE",
+    "h": 48,
+    "w": 20,
+    "roof": "flat",
+    "color": "#2b3e5c",
+    "windows": "#ffd36b"
+   },
+   {
+    "name": "Résidence Tailwind",
+    "code": "TAILWIND-42",
+    "h": 44,
+    "w": 20,
+    "roof": "flat",
+    "color": "#2f2550",
+    "windows": "#9fe7ff"
+   }
+  ]
+ }
+}

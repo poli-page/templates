@@ -1,0 +1,27 @@
+{
+  "template": {
+    "name": "flipbook",
+    "template": "flipbook.html",
+    "mock": "flipbook.json",
+    "format": "A4",
+    "orientation": "portrait"
+  },
+  "images": [],
+  "fonts": [
+    {
+      "family": "IBM Plex Mono",
+      "src": "fonts/ibm-plex-mono-400-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "IBM Plex Mono",
+      "src": "fonts/ibm-plex-mono-600-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "Stardos Stencil",
+      "src": "fonts/stardos-stencil-400.woff2",
+      "weight": 400
+    }
+  ]
+}

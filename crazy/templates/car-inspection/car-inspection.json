@@ -1,0 +1,40 @@
+{
+	"locale": "fr-FR",
+	"data": {
+		"vehicle": {
+			"model": "Coupé électrique Type-7",
+			"plate": "GT-427-PZ",
+			"vin": "VF7XZ123456789012",
+			"mileage": 48213,
+			"inspectedAt": "2026-12-10T09:30:00+01:00",
+			"inspector": "Atelier Lumière"
+		},
+		"options": { "mode": "status", "xray": true, "callouts": true },
+		"parts": {
+			"bumperFront": { "label": "Pare-chocs avant", "status": "repair", "wear": 78 },
+			"hood": { "label": "Capot", "status": "ok", "wear": 12 },
+			"windshield": { "label": "Pare-brise", "status": "watch", "wear": 46 },
+			"roof": { "label": "Toit vitré", "status": "ok", "wear": 5 },
+			"rearWindow": { "label": "Lunette arrière", "status": "ok", "wear": 9 },
+			"trunk": { "label": "Coffre", "status": "ok", "wear": 18 },
+			"bumperRear": { "label": "Pare-chocs arrière", "status": "replaced", "wear": 2 },
+			"doorFrontLeft": { "label": "Porte AVG", "status": "watch", "wear": 38 },
+			"doorRearLeft": { "label": "Porte ARG", "status": "ok", "wear": 14 },
+			"doorFrontRight": { "label": "Porte AVD", "status": "ok", "wear": 10 },
+			"doorRearRight": { "label": "Porte ARD", "status": "repair", "wear": 64 },
+			"wheelFL": { "label": "Pneu AVG", "status": "watch", "wear": 55 },
+			"wheelFR": { "label": "Pneu AVD", "status": "watch", "wear": 57 },
+			"wheelRL": { "label": "Pneu ARG", "status": "repair", "wear": 91 },
+			"wheelRR": { "label": "Pneu ARD", "status": "ok", "wear": 33 },
+			"mirrorLeft": { "label": "Rétro gauche", "status": "replaced", "wear": 0 },
+			"mirrorRight": { "label": "Rétro droit", "status": "ok", "wear": 8 },
+			"headlights": { "label": "Phares", "status": "ok", "wear": 21 },
+			"taillights": { "label": "Feux arrière", "status": "ok", "wear": 15 }
+		},
+		"notes": [
+			"Pare-chocs avant fendu sur 12 cm, côté passager.",
+			"Pneu arrière gauche sous le témoin d'usure : remplacement avant 500 km.",
+			"Rétroviseur gauche remplacé le 2 décembre (pièce d'origine)."
+		]
+	}
+}
