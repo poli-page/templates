@@ -47,13 +47,13 @@
             <div class="flex-[0.95]"></div>
 
             <div>
-              <span class="text-[length:--spacing(2)] text-[#888] italic font-sans">est décerné à</span>
+              <span class="text-[length:--spacing(2.75)] text-[#777] italic font-sans">est décerné à</span>
               <div class="mt-2 text-[length:--spacing(7)] font-bold text-[#333] font-cursive">
                 {{ cert.recipientName }}
               </div>
             </div>
 
-            <p class="text-[length:--spacing(2.25)] text-[#777] mt-5 max-w-132 leading-relaxed italic font-sans">
+            <p class="text-[length:--spacing(3.25)] text-[#555] mt-4 max-w-150 leading-snug italic font-sans">
               {{ cert.description }}
             </p>
 
@@ -71,19 +71,19 @@
                   <img poli-asset="images/signature-1.png" class="h-17.5 object-contain opacity-80" />
                 </div>
                 <div class="w-24 mx-auto border-t border-[#999] mb-0.5"></div>
-                <div class="text-[length:--spacing(1.75)] text-[#888] italic font-sans">{{ signerTitle }}</div>
+                <div class="text-[length:--spacing(2.25)] text-[#777] italic font-sans">{{ signerTitle }}</div>
               </div>
 
               <div
-                class="flex flex-wrap justify-end items-baseline gap-x-6 gap-y-1 text-[length:--spacing(2.25)] text-[#666] font-sans"
+                class="flex flex-wrap justify-end items-baseline gap-x-6 gap-y-1 text-[length:--spacing(2.75)] text-[#666] font-sans"
               >
                 <div>
                   <span class="italic">Fait à</span>
-                  <span class="ml-2 font-semibold text-[#333] text-[length:--spacing(2.75)]">{{ cert.location }}</span>
+                  <span class="ml-2 font-semibold text-[#333] text-[length:--spacing(3.25)]">{{ cert.location }}</span>
                 </div>
                 <div>
                   <span class="italic">le</span>
-                  <span class="ml-2 font-semibold text-[#333] text-[length:--spacing(2.75)] whitespace-nowrap">
+                  <span class="ml-2 font-semibold text-[#333] text-[length:--spacing(3.25)] whitespace-nowrap">
                     {{ formatDate(cert.date, 'long') }}
                   </span>
                 </div>
