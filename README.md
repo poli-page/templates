@@ -4,6 +4,12 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.12.0
+
+- New `crazy` collection: ten generative and odd templates (sunflower, cardioids, Sierpinski triangle, text vortex, Vasarely op art, car inspection, radial year, flipbook, synesthetic scores, Code City), each laid out for every page format, with five suggestions in `index.json`.
+- Adds the IBM Plex Mono and Stardos Stencil fonts, used by `crazy`.
+- Every fonts folder ships an `OFL.txt`: the SIL Open Font License, with the copyright line of each family.
+
 ### 0.11.0
 
 Every template except the IRS Form W-9 and the Cerfa now lays out cleanly in every page format and orientation, from A6 to A3, Letter included.
