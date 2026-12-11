@@ -7,7 +7,14 @@
       "templates": [
         {
           "name": "invoice",
-          "description": "Modern invoice with brand accent stripe"
+          "description": "Modern invoice with brand accent stripe",
+          "suggestions": [
+            "Add lines to invoice.items: the table flows onto the next page and its header row repeats there.",
+            "Switch to A6 portrait: the table keeps the description and the amount, with the quantity and unit price on a second line.",
+            "Change taxRate to 0.2: the tax and the total due are recomputed from the lines.",
+            "Give a line a new group name: a group heading appears above it and never stays alone at the bottom of a page.",
+            "Set the locale to fr-FR and the currency to EUR: dates and amounts follow the French conventions."
+          ]
         },
         {
           "name": "contract",
