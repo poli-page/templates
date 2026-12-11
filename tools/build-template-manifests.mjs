@@ -64,7 +64,16 @@ const CONFIG = {
 						'Rename a party in provider or client: the party card, the signature block and the footer all follow.',
 					],
 				},
-				report: 'Multi-page business report',
+				report: {
+					description: 'Multi-page business report',
+					suggestions: [
+						'Render in A4 portrait: the regional table gets a landscape page of its own, then the conclusions go back to portrait.',
+						'Raise a product\'s q2 above the others: the chart rescales so the longest bar still fills the row.',
+						'Lower a product\'s q2 below its q1: its bars turn red and its change turns negative.',
+						'Switch to A6 portrait: the KPI cards go two by two and the regional table keeps its key columns.',
+						'Add a region to report.regions: the table grows and its header row repeats if it runs onto a new page.',
+					],
+				},
 				certificate: 'A5 landscape achievement certificate',
 				'delivery-note': 'Delivery note with itemized table',
 				'pay-slip': 'French-style monthly pay slip',

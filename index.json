@@ -29,7 +29,14 @@
         },
         {
           "name": "report",
-          "description": "Multi-page business report"
+          "description": "Multi-page business report",
+          "suggestions": [
+            "Render in A4 portrait: the regional table gets a landscape page of its own, then the conclusions go back to portrait.",
+            "Raise a product's q2 above the others: the chart rescales so the longest bar still fills the row.",
+            "Lower a product's q2 below its q1: its bars turn red and its change turns negative.",
+            "Switch to A6 portrait: the KPI cards go two by two and the regional table keeps its key columns.",
+            "Add a region to report.regions: the table grows and its header row repeats if it runs onto a new page."
+          ]
         },
         {
           "name": "certificate",

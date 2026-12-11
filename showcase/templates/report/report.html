@@ -1,253 +1,245 @@
-<!-- Quarterly Business Report — demonstrates poli-landscape / poli-portrait switching -->
-<div class="flex flex-col text-sm text-gray-800 font-sans">
-  <!-- Header from page 2 -->
+<!--
+  Business report, laid out for every page format and orientation. The wide
+  regional table switches a portrait document to a landscape page
+  (`poli-landscape`), then the conclusions switch back (`poli-portrait`).
+
+  Scale: the Tailwind spacing unit (--spacing) is set per format on the root:
+  0.25rem in A4 and Letter, 0.354rem in A3, 0.22rem in A5 and 0.19rem in A6.
+  Paddings, gaps, icons, bars and font sizes (`text-[length:--spacing(3.5)]`)
+  follow it.
+
+  Small formats: the KPI cards go two by two in A5 and A6 portrait; the
+  regional table drops its secondary columns in A5 and A6 (collapsed with
+  `cell-dropped`, see the collection's tailwind.css).
+
+  The chart scale is the largest quarterly revenue of the products, so the
+  longest bar always fills the row.
+-->
+@let chartMax = max(sortBy(report.products, 'q1', 'desc')[0].q1, sortBy(report.products, 'q2', 'desc')[0].q2);
+
+<div
+  class="flex flex-col font-sans text-gray-800 text-[length:--spacing(3.5)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+>
+  <!-- Running header, pages 2+ -->
   <header class="poli-header poli-not-first">
-    <div
-      class="flex justify-between items-center px-10 a5-portrait:px-6 pt-6 a5-portrait:pt-4 pb-3 a5-portrait:pb-2 border-b-2 border-indigo"
-    >
-      <div class="flex items-center gap-2">
-        <poli-icon name="analytics" class="w-4 h-4 text-indigo" />
-        <span class="font-bold text-indigo">{{ report.title }}</span>
+    <div class="flex justify-between items-center gap-4 px-10 pt-6 pb-3 a6:px-6 a6:pt-4 a6:pb-2 border-b-2 border-indigo">
+      <div class="flex items-center gap-2 min-w-0">
+        <poli-icon name="analytics" class="size-4 shrink-0 text-indigo" />
+        <span class="font-bold text-indigo truncate">{{ report.title }}</span>
       </div>
-      <span class="text-xs text-slate-500">
-        {{ report.period }} —
-        <poli-page-numbers />
-      </span>
+      <span class="text-[length:--spacing(3)] text-slate-500 whitespace-nowrap">{{ report.period }}</span>
     </div>
   </header>
 
-  <!-- Footer all pages -->
+  <!-- Footer, all pages -->
   <footer class="poli-footer">
     <div
-      class="flex justify-between items-center px-10 py-3 a5-portrait:px-6 border-t border-slate-200 text-xs text-slate-400"
+      class="flex justify-between items-center gap-4 px-10 py-3 a6:px-6 a6:py-2 border-t border-slate-200 text-[length:--spacing(3)] text-slate-400"
     >
-      <span>{{ company.name }} — {{ report.classification }}</span>
-      <span class="text-indigo font-semibold"><poli-page-numbers /></span>
+      <span>{{ company.name }} &middot; {{ report.classification }}</span>
+      <span class="text-indigo font-semibold whitespace-nowrap"><poli-page-numbers /></span>
     </div>
   </footer>
 
-  <!-- Main content -->
-  <main class="flex-1 flex flex-col px-10 a5-portrait:px-6 py-6 a5-portrait:py-2 gap-6">
-    <!-- Cover section -->
-    <div class="text-center py-12">
-      <p class="text-xs uppercase tracking-widest text-indigo-light mb-2">{{ company.name }}</p>
-      <h1 class="text-3xl font-bold text-indigo mb-2">{{ report.title }}</h1>
-      <p class="text-lg text-slate-600">{{ report.period }}</p>
+  <main class="flex-1 flex flex-col px-10 py-6 gap-6 a6:px-6 a6:py-4 a6:gap-4">
+    <!-- Cover -->
+    <div class="text-center py-12 a6:py-6">
+      <p class="text-[length:--spacing(3)] uppercase tracking-widest text-indigo-light mb-2">{{ company.name }}</p>
+      <h1 class="text-[length:--spacing(7.5)] leading-tight font-bold text-indigo mb-2">{{ report.title }}</h1>
+      <p class="text-[length:--spacing(4.5)] text-slate-600">{{ report.period }}</p>
       <div class="w-16 border-t-2 border-indigo mx-auto mt-4 mb-3"></div>
-      <p class="text-xs text-slate-400">Prepared by {{ report.author }} — {{ formatDate(report.date, 'long') }}</p>
+      <p class="text-[length:--spacing(3)] text-slate-400">
+        Prepared by {{ report.author }} &middot; {{ formatDate(report.date, 'long') }}
+      </p>
     </div>
 
-    <!-- Executive Summary -->
-    <div>
-      <h2 class="text-xl font-bold text-indigo mb-3 flex items-center gap-2">
-        <poli-icon name="summarize" class="w-5 h-5 text-indigo" />
+    <!-- Executive summary -->
+    <section>
+      <h2 class="poli-title text-[length:--spacing(5)] font-bold text-indigo mb-3 flex items-center gap-2">
+        <poli-icon name="summarize" class="size-5" />
         Executive Summary
       </h2>
       <p class="text-gray-700 leading-relaxed mb-3">{{ report.summary }}</p>
 
-      <!-- KPI cards -->
-      <div class="grid grid-cols-4 gap-3 mt-4">
-        @for (kpi of report.highlights) {
+      <div class="grid grid-cols-4 gap-3 mt-4 a5-portrait:grid-cols-2 a6-portrait:grid-cols-2">
+        @for (kpi of report.highlights; track kpi.label) {
           <div class="poli-avoid-break bg-indigo-soft rounded-lg p-3 text-center border border-indigo/10">
-            <poli-icon name="{{ kpi.icon }}" class="w-5 h-5 text-indigo-light mx-auto mb-1" />
-            <p class="text-2xl font-bold text-slate-900">{{ kpi.value }}</p>
-            <p class="text-xs text-slate-500 mt-1">{{ kpi.label }}</p>
+            <poli-icon name="{{ kpi.icon }}" class="size-5 text-indigo-light mx-auto mb-1" />
+            <p class="text-[length:--spacing(6)] leading-tight font-bold text-slate-900">{{ kpi.value }}</p>
+            <p class="text-[length:--spacing(3)] text-slate-500 mt-1">{{ kpi.label }}</p>
             @if (kpi.trend) {
-              <p class="text-xs mt-1 font-semibold {{ kpi.trend === 'up' ? 'text-green-600' : 'text-red-600' }}">
-                {{ kpi.trend === 'up' ? '+' : '' }}{{ kpi.change }}
+              <p
+                class="text-[length:--spacing(3)] mt-1 font-semibold {{ kpi.trend === 'up' ? 'text-green-600' : 'text-red-600' }}"
+              >
+                {{ kpi.trend === 'up' ? '+' : '-' }}{{ kpi.change }}
               </p>
             }
           </div>
         }
       </div>
-    </div>
+    </section>
 
-    <!-- Revenue Chart (horizontal bars) -->
-    <div class="poli-avoid-break">
-      <h2 class="text-xl font-bold text-indigo mb-3 flex items-center gap-2">
-        <poli-icon name="bar_chart" class="w-5 h-5 text-indigo" />
-        Revenue Comparison — Q1 vs Q2
+    <!-- Revenue chart -->
+    <section class="poli-avoid-break">
+      <h2 class="text-[length:--spacing(5)] font-bold text-indigo mb-3 flex items-center gap-2">
+        <poli-icon name="bar_chart" class="size-5" />
+        Revenue by Product, Q1 and Q2
       </h2>
-      <div class="flex gap-4 text-xs text-slate-500 mb-3">
-        <span class="flex items-center gap-1.5">
-          <span class="w-3 h-3 rounded-sm bg-indigo/40"></span>
-          Q1
-        </span>
-        <span class="flex items-center gap-1.5">
-          <span class="w-3 h-3 rounded-sm bg-indigo"></span>
-          Q2
-        </span>
+      <div class="flex gap-4 text-[length:--spacing(3)] text-slate-500 mb-3">
+        <span class="flex items-center gap-1.5"><span class="size-3 rounded-sm bg-indigo/40"></span>Q1</span>
+        <span class="flex items-center gap-1.5"><span class="size-3 rounded-sm bg-indigo"></span>Q2</span>
       </div>
       <div class="space-y-2">
-        @for (product of report.products) {
-          @let q1Pct = (product.q1 / report.chartMaxRevenue) * 100;
-          @let q2Pct = (product.q2 / report.chartMaxRevenue) * 100;
-          @let quarterOverQuarter = (product.q2 / product.q1 - 1) * 100;
-          <div class="flex items-center gap-3">
-            <div class="w-20 text-xs text-slate-600 text-right shrink-0 font-medium">{{ product.shortName }}</div>
+        @for (product of report.products; track product.name) {
+          @let change = product.q2 / product.q1 - 1;
+          @let bar = change >= 0 ? 'bg-indigo' : 'bg-red-600';
+          <div class="flex items-center gap-3 text-[length:--spacing(3)]">
+            <div class="w-20 text-slate-600 text-right shrink-0 font-medium">{{ product.shortName }}</div>
             <div class="flex-1 flex flex-col gap-0.5">
-              <div
-                class="h-2.5 {{ quarterOverQuarter >= 0 ? 'bg-indigo' : 'bg-red-600' }}/40 rounded-sm w-[{{ q1Pct }}%]"
-              ></div>
-              <div
-                class="h-2.5 {{ quarterOverQuarter >= 0 ? 'bg-indigo' : 'bg-red-600' }} rounded-sm w-[{{ q2Pct }}%]"
-              ></div>
+              <div class="h-2.5 {{ bar }}/40 rounded-sm w-[{{ product.q1 / chartMax * 100 }}%]"></div>
+              <div class="h-2.5 {{ bar }} rounded-sm w-[{{ product.q2 / chartMax * 100 }}%]"></div>
             </div>
-            @if (quarterOverQuarter >= 0) {
-              <div
-                class="w-16 text-xs text-right shrink-0 font-semibold {{
-                  quarterOverQuarter > 50 ? 'text-indigo' : 'text-green-600'
-                }}"
-              >
-                +{{ formatPercent(quarterOverQuarter / 100) }}
-              </div>
-            } @else {
-              <div class="w-16 text-xs text-right shrink-0 font-semibold text-red-600">
-                {{ formatPercent(quarterOverQuarter / 100) }}
-              </div>
-            }
+            <div class="w-14 text-right shrink-0 font-semibold {{ change >= 0 ? 'text-green-600' : 'text-red-600' }}">
+              {{ change >= 0 ? '+' : '' }}{{ formatPercent(change) }}
+            </div>
           </div>
         }
       </div>
-    </div>
+    </section>
 
-    <!-- Revenue by Product table -->
-    <div class="poli-break">
-      <h2 class="text-xl font-bold text-indigo mb-3 flex items-center gap-2">
-        <poli-icon name="table_chart" class="w-5 h-5 text-indigo" />
+    <!-- Revenue by product line -->
+    <section class="poli-break">
+      <h2 class="poli-title text-[length:--spacing(5)] font-bold text-indigo mb-3 flex items-center gap-2">
+        <poli-icon name="table_chart" class="size-5" />
         Revenue by Product Line
       </h2>
-      <table class="w-full text-xs border-collapse">
+      <table class="w-full text-[length:--spacing(3)] border-collapse">
         <thead class="poli-table-header">
-          <tr class="bg-indigo text-white">
-            <th class="text-left py-2 px-3 font-semibold">Product</th>
-            <th class="text-right py-2 px-3 font-semibold">Q1</th>
-            <th class="text-right py-2 px-3 font-semibold">Q2</th>
-            <th class="text-right py-2 px-3 font-semibold">YoY</th>
+          <tr class="bg-indigo text-white [&>th]:py-2 [&>th]:px-3 [&>th]:font-semibold">
+            <th class="text-left">Product</th>
+            <th class="text-right">Q1</th>
+            <th class="text-right">Q2</th>
+            <th class="text-right">Q2 vs Q1</th>
           </tr>
         </thead>
         <tbody>
-          @for (product of report.products) {
-            @let quarterOverQuarter = (product.q2 / product.q1 - 1) * 100;
-            <tr class="border-b border-slate-100 even:bg-indigo-soft/50">
-              <td class="py-2 px-3 font-medium">{{ product.name }}</td>
-              <td class="py-2 px-3 text-right">{{ formatMoney(product.q1, 'USD') }}</td>
-              <td class="py-2 px-3 text-right">{{ formatMoney(product.q2, 'USD') }}</td>
-              <td
-                class="py-2 px-3 text-right font-semibold {{
-                  quarterOverQuarter > 0 ? 'text-green-600' : 'text-red-600'
-                }}"
-              >
-                {{ quarterOverQuarter > 0 ? '+' : '' }}{{ formatPercent(quarterOverQuarter / 100) }}
+          @for (product of report.products; track product.name) {
+            @let change = product.q2 / product.q1 - 1;
+            <tr class="border-b border-slate-100 even:bg-indigo-soft/50 [&>td]:py-2 [&>td]:px-3">
+              <td class="font-medium">{{ product.name }}</td>
+              <td class="text-right whitespace-nowrap">{{ formatMoney(product.q1, report.currency, 0) }}</td>
+              <td class="text-right whitespace-nowrap">{{ formatMoney(product.q2, report.currency, 0) }}</td>
+              <td class="text-right font-semibold {{ change >= 0 ? 'text-green-600' : 'text-red-600' }}">
+                {{ change >= 0 ? '+' : '' }}{{ formatPercent(change) }}
               </td>
             </tr>
           }
+          <tr class="font-bold text-indigo border-t-2 border-indigo [&>td]:py-2 [&>td]:px-3">
+            @let q1Total = sum(report.products, 'q1');
+            @let q2Total = sum(report.products, 'q2');
+            <td>Total</td>
+            <td class="text-right whitespace-nowrap">{{ formatMoney(q1Total, report.currency, 0) }}</td>
+            <td class="text-right whitespace-nowrap">{{ formatMoney(q2Total, report.currency, 0) }}</td>
+            <td class="text-right">+{{ formatPercent(q2Total / q1Total - 1) }}</td>
+          </tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <!-- === LANDSCAPE SECTION: Wide regional data table === -->
-    <div class="poli-break poli-landscape">
-      <h2 class="text-xl font-bold text-indigo mb-3 flex items-center gap-2">
-        <poli-icon name="public" class="w-5 h-5 text-indigo" />
-        Regional Performance — Detailed Breakdown
+    <!-- Regional performance: a landscape page in a portrait document -->
+    <section class="poli-break poli-landscape">
+      <h2 class="poli-title text-[length:--spacing(5)] font-bold text-indigo mb-3 flex items-center gap-2">
+        <poli-icon name="public" class="size-5" />
+        Regional Performance
       </h2>
-      <p class="text-xs text-slate-500 mb-4">
-        <poli-icon name="crop_rotate" class="w-3 h-3 text-indigo-light inline-block align-text-bottom" />
-        This section uses landscape orientation for the wide data table.
+      <p class="text-[length:--spacing(3)] text-slate-500 mb-4 a6:hidden">
+        <poli-icon name="crop_rotate" class="size-3 text-indigo-light inline-block align-text-bottom" />
+        In a portrait document, this section gets a landscape page for its wide table.
       </p>
 
-      <table class="w-full text-xs border-collapse">
+      <table class="w-full text-[length:--spacing(3)] border-collapse">
         <thead class="poli-table-header">
-          <tr class="bg-indigo text-white">
-            <th class="text-left py-2 px-2 font-semibold">Region</th>
-            <th class="text-right py-2 px-2 font-semibold a5-portrait:hidden a5-landscape:hidden">Q1 Rev.</th>
-            <th class="text-right py-2 px-2 font-semibold a5-portrait:hidden a5-landscape:hidden">Q2 Rev.</th>
-            <th class="text-right py-2 px-2 font-semibold">H1 Total</th>
-            <th class="text-right py-2 px-2 font-semibold">YoY Growth</th>
-            <th class="text-right py-2 px-2 font-semibold">Margin</th>
-            <th class="text-right py-2 px-2 font-semibold">Headcount</th>
-            <th class="text-right py-2 px-2 font-semibold">Rev/Head</th>
-            <th class="text-right py-2 px-2 font-semibold">Pipeline</th>
-            <th class="text-right py-2 px-2 font-semibold">Coverage</th>
-            <th class="text-right py-2 px-2 font-semibold">NPS</th>
+          <tr class="bg-indigo text-white [&>th]:py-2 [&>th]:px-2 [&>th]:font-semibold [&>th]:text-right">
+            <th class="text-left!">Region</th>
+            <th class="a5:cell-dropped a6:cell-dropped">Q1</th>
+            <th class="a5:cell-dropped a6:cell-dropped">Q2</th>
+            <th>H1 total</th>
+            <th>YoY</th>
+            <th class="a6:cell-dropped">Margin</th>
+            <th class="a6:cell-dropped">Headcount</th>
+            <th class="a5:cell-dropped a6:cell-dropped">Rev./head</th>
+            <th class="a6:cell-dropped">Pipeline</th>
+            <th class="a6-portrait:cell-dropped">Coverage</th>
+            <th>NPS</th>
           </tr>
         </thead>
         <tbody>
-          @for (region of report.regions) {
-            <tr class="border-b border-slate-100 even:bg-indigo-soft/50">
-              <td class="py-2 px-2 font-medium">{{ region.name }}</td>
-              <td class="py-2 px-2 text-right a5-portrait:hidden a5-landscape:hidden">
-                {{ formatMoney(region.q1, 'USD') }}
-              </td>
-              <td class="py-2 px-2 text-right a5-portrait:hidden a5-landscape:hidden">
-                {{ formatMoney(region.q2, 'USD') }}
-              </td>
-              <td class="py-2 px-2 text-right font-bold">{{ formatMoney(region.q1 + region.q2, 'USD') }}</td>
-              <td
-                class="py-2 px-2 text-right font-semibold {{
-                  region.yoyGrowth > 0 ? 'text-green-600' : 'text-red-600'
-                }}"
-              >
+          @for (region of report.regions; track region.name) {
+            @let h1 = region.q1 + region.q2;
+            <tr class="border-b border-slate-100 even:bg-indigo-soft/50 [&>td]:py-2 [&>td]:px-2 [&>td]:text-right">
+              <td class="text-left! font-medium">{{ region.name }}</td>
+              <td class="a5:cell-dropped a6:cell-dropped">{{ formatMoney(region.q1, report.currency, 0) }}</td>
+              <td class="a5:cell-dropped a6:cell-dropped">{{ formatMoney(region.q2, report.currency, 0) }}</td>
+              <td class="font-bold whitespace-nowrap">{{ formatMoney(h1, report.currency, 0) }}</td>
+              <td class="font-semibold {{ region.yoyGrowth > 0 ? 'text-green-600' : 'text-red-600' }}">
                 {{ region.yoyGrowth > 0 ? '+' : '' }}{{ formatPercent(region.yoyGrowth / 100) }}
               </td>
-              <td class="py-2 px-2 text-right">{{ formatPercent(region.margin / 100) }}</td>
-              <td class="py-2 px-2 text-right">{{ region.headcount }}</td>
-              <td class="py-2 px-2 text-right">{{ formatMoney((region.q1 + region.q2) / region.headcount, 'USD') }}</td>
-              <td class="py-2 px-2 text-right">{{ formatMoney(region.pipeline, 'USD') }}</td>
-              <td class="py-2 px-2 text-right">{{ formatNumber(region.pipeline / (region.q1 + region.q2), 1) }}x</td>
-              <td class="py-2 px-2 text-right">{{ region.nps }}</td>
+              <td class="a6:cell-dropped">{{ formatPercent(region.margin / 100) }}</td>
+              <td class="a6:cell-dropped">{{ region.headcount }}</td>
+              <td class="a5:cell-dropped a6:cell-dropped">{{ formatMoney(h1 / region.headcount, report.currency, 0) }}</td>
+              <td class="a6:cell-dropped">{{ formatMoney(region.pipeline, report.currency, 0) }}</td>
+              <td class="a6-portrait:cell-dropped">{{ formatNumber(region.pipeline / h1, 1) }}&times;</td>
+              <td>{{ region.nps }}</td>
             </tr>
           }
         </tbody>
       </table>
 
-      <div class="bg-indigo-soft rounded-lg p-4 mt-4 text-xs text-slate-700 border border-indigo/10">
+      <div class="poli-avoid-break bg-indigo-soft rounded-lg p-4 mt-4 text-[length:--spacing(3)] text-slate-700 border border-indigo/10">
         <p class="font-semibold mb-1 text-indigo flex items-center gap-1">
-          <poli-icon name="query_stats" class="w-3.5 h-3.5" />
+          <poli-icon name="query_stats" class="size-3.5" />
           Analysis
         </p>
-        <p>{{ report.regionAnalysis }}</p>
+        <p class="leading-relaxed">{{ report.regionAnalysis }}</p>
       </div>
-    </div>
+    </section>
 
-    <!-- === BACK TO PORTRAIT: Conclusions === -->
-    <div class="poli-break poli-portrait">
-      <h2 class="text-xl font-bold text-indigo mb-3 flex items-center gap-2">
-        <poli-icon name="flag" class="w-5 h-5 text-indigo" />
-        Conclusions & Outlook
+    <!-- Conclusions, back to portrait -->
+    <section class="poli-break poli-portrait">
+      <h2 class="poli-title text-[length:--spacing(5)] font-bold text-indigo mb-3 flex items-center gap-2">
+        <poli-icon name="flag" class="size-5" />
+        Conclusions and Outlook
       </h2>
 
-      @for (conclusion of report.conclusions) {
-        <div class="poli-avoid-break mb-4">
-          <h3 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-1.5">
-            <poli-icon name="{{ conclusion.icon }}" class="w-4 h-4 text-indigo-light" />
+      @for (conclusion of report.conclusions; track conclusion.title) {
+        <div class="mb-4">
+          <h3 class="poli-title text-[length:--spacing(4)] font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+            <poli-icon name="{{ conclusion.icon }}" class="size-4 text-indigo-light" />
             {{ conclusion.title }}
           </h3>
           <p class="text-gray-700 leading-relaxed">{{ conclusion.text }}</p>
         </div>
       }
 
-      <!-- Action items -->
       <div class="poli-avoid-break bg-indigo-soft rounded-lg p-4 mt-4 border border-indigo/10">
-        <h3 class="text-base font-bold text-indigo mb-3 flex items-center gap-2">
-          <poli-icon name="checklist" class="w-4 h-4" />
+        <h3 class="text-[length:--spacing(4)] font-bold text-indigo mb-3 flex items-center gap-2">
+          <poli-icon name="checklist" class="size-4" />
           Action Items for Q3
         </h3>
-        @for (action of report.actions) {
-          <div class="flex gap-3 mb-2 text-xs">
+        @for (action of report.actions; track $index) {
+          <div class="flex gap-3 mb-2 text-[length:--spacing(3)]">
             <span
-              class="bg-indigo text-white rounded-full w-5 h-5 flex items-center justify-center shrink-0 text-xs font-bold"
+              class="bg-indigo text-white rounded-full size-5 flex items-center justify-center shrink-0 font-bold"
             >
               {{ $index + 1 }}
             </span>
             <div>
               <p class="font-semibold text-slate-800">{{ action.title }}</p>
-              <p class="text-slate-500">{{ action.owner }} — Due {{ formatDate(action.due, 'medium') }}</p>
+              <p class="text-slate-500">{{ action.owner }} &middot; due {{ formatDate(action.due, 'medium') }}</p>
             </div>
           </div>
         }
       </div>
-    </div>
+    </section>
   </main>
 </div>
