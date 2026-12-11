@@ -24,6 +24,27 @@
 	<!-- Labels in English and French, picked by the document locale (English otherwise). -->
 	@let labels = {
 		en: {
+			parts: {
+				bumperFront: 'Front bumper',
+				hood: 'Hood',
+				windshield: 'Windshield',
+				roof: 'Glass roof',
+				rearWindow: 'Rear window',
+				trunk: 'Trunk',
+				bumperRear: 'Rear bumper',
+				doorFrontLeft: 'Front left door',
+				doorRearLeft: 'Rear left door',
+				doorFrontRight: 'Front right door',
+				doorRearRight: 'Rear right door',
+				wheelFL: 'Front left tyre',
+				wheelFR: 'Front right tyre',
+				wheelRL: 'Rear left tyre',
+				wheelRR: 'Rear right tyre',
+				mirrorLeft: 'Left mirror',
+				mirrorRight: 'Right mirror',
+				headlights: 'Headlights',
+				taillights: 'Taillights'
+			},
 			words: { ok: 'Compliant', watch: 'To monitor', repair: 'To repair', replaced: 'Replaced', unknown: 'Not checked' },
 			report: 'Inspection report',
 			wearMap: 'wear map',
@@ -35,6 +56,27 @@
 			inspectedBy: 'Inspected by'
 		},
 		fr: {
+			parts: {
+				bumperFront: 'Pare-chocs avant',
+				hood: 'Capot',
+				windshield: 'Pare-brise',
+				roof: 'Toit vitré',
+				rearWindow: 'Lunette arrière',
+				trunk: 'Coffre',
+				bumperRear: 'Pare-chocs arrière',
+				doorFrontLeft: 'Porte AVG',
+				doorRearLeft: 'Porte ARG',
+				doorFrontRight: 'Porte AVD',
+				doorRearRight: 'Porte ARD',
+				wheelFL: 'Pneu AVG',
+				wheelFR: 'Pneu AVD',
+				wheelRL: 'Pneu ARG',
+				wheelRR: 'Pneu ARD',
+				mirrorLeft: 'Rétro gauche',
+				mirrorRight: 'Rétro droit',
+				headlights: 'Phares',
+				taillights: 'Feux arrière'
+			},
 			words: { ok: 'Conforme', watch: 'À surveiller', repair: 'À réparer', replaced: 'Remplacé', unknown: 'Non contrôlé' },
 			report: 'Rapport d\'inspection',
 			wearMap: 'carte d’usure',
@@ -233,7 +275,7 @@
 									font-size="7.5"
 									font-weight="600"
 								>
-									{{ p.label }}
+									{{ _.parts[s.id] ?? s.id }}
 								</text>
 							}
 						}
@@ -283,7 +325,7 @@
 				</thead>
 				<tbody>
 					@for (s of shapes; track s.id) {
-						@let p = parts[s.id] ?? { label: s.id, status: 'unknown', wear: 0 };
+						@let p = parts[s.id] ?? { status: 'unknown', wear: 0 };
 						<tr class="border-b border-[#16181d]/10">
 							<td>
 								<poli-icon
@@ -292,7 +334,7 @@
 									class="block size-3.5 text-[{{ palette[p.status] }}]"
 								/>
 							</td>
-							<td class="pr-3 font-semibold whitespace-nowrap">{{ p.label }}</td>
+							<td class="pr-3 font-semibold whitespace-nowrap">{{ _.parts[s.id] ?? s.id }}</td>
 							<td>
 								<div class="h-1.5 rounded-full bg-[#16181d]/10">
 									<div
