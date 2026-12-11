@@ -29,6 +29,11 @@
   --color-emerald: #059669;
   --color-mint: #ecfdf5;
 
+  /* Bulletin de paie palette */
+  --color-ledger: #16226b;
+  --color-ledger-soft: #d6e2f7;
+  --color-ledger-faint: #f2f6fc;
+
   /* Report palette */
   --color-indigo: #3730a3;
   --color-indigo-light: #6366f1;

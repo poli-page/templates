@@ -1,5 +1,18 @@
 <!-- Cerfa 15776*02 — Certificat de cession d'un véhicule d'occasion -->
 <div poli-clone="2" class="flex flex-col font-cerfa text-[8pt] leading-tight text-black pt-[26px] px-[37px] pb-[13px]">
+  <!--
+    Filigrane : ce formulaire est dessiné pour l'A4 portrait, en français. Sur
+    un autre format, ou sous une autre locale, un filigrane le signale.
+  -->
+  <div class="poli-watermark absolute inset-0 flex items-center justify-center">
+    <!-- The variant sits on a block without flex: a flex class would override it (poli-page/poli-page#2230). -->
+    <div class="{{ poli.locale === 'fr-FR' ? 'a4-portrait:hidden' : '' }}">
+      <div class="-rotate-30 flex flex-col items-center gap-[4pt] text-center text-red-600/50 font-bold">
+        <span class="text-[28pt]">Ce template est conçu pour l’A4 portrait</span>
+        <span class="text-[16pt]">en français (locale : fr-FR)</span>
+      </div>
+    </div>
+  </div>
   <!-- HEADER -->
   <header class="flex justify-between items-start">
     <!-- Logo Ministère -->

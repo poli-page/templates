@@ -1,0 +1,15 @@
+@theme {
+	--font-sans: 'DM Sans', sans-serif;
+	--font-display: 'Sora', sans-serif;
+
+	--color-ledger: #16226b;
+	--color-ledger-soft: #d6e2f7;
+	--color-ledger-faint: #f2f6fc;
+}
+
+@utility cell-dropped {
+	width: 0 !important;
+	padding: 0 !important;
+	border-width: 0 !important;
+	font-size: 0 !important;
+}

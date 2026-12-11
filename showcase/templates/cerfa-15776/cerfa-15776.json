@@ -1,10 +1,10 @@
 {
-  "locale": "fr",
+  "locale": "fr-FR",
   "data": {
     "form": {
       "number": "15776*02",
       "previousOwnerCopy": "Exemplaire 1 destiné à l'ancien propriétaire",
-      "newOwnerCopy": "Exemplaire 1 destiné au nouveau propriétaire"
+      "newOwnerCopy": "Exemplaire 2 destiné au nouveau propriétaire"
     },
     "vehicle": {
       "registrationNumber": "FG-327-KL",

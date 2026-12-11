@@ -1,6 +1,19 @@
 <!-- IRS Form W-9 (Rev. March 2024) — Request for Taxpayer Identification Number and Certification -->
 <!-- Geometry mirrors the official IRS PDF: US Letter, 36pt side margins, 540pt content width. -->
 <div class="font-w9 text-black text-[7pt] leading-none tracking-[0.002em]">
+  <!--
+    Watermark: this replica is drawn for US Letter portrait, in en-US. On any
+    other page format, or under another locale, a watermark says so.
+  -->
+  <div class="poli-watermark absolute inset-0 flex items-center justify-center">
+    <!-- The variant sits on a block without flex: a flex class would override it (poli-page/poli-page#2230). -->
+    <div class="{{ poli.locale === 'en-US' ? 'letter-portrait:hidden' : '' }}">
+      <div class="-rotate-30 flex flex-col items-center gap-[4pt] text-center text-red-600/50 font-bold">
+        <span class="text-[28pt]">Designed for US Letter portrait</span>
+        <span class="text-[16pt]">in English (locale: en-US)</span>
+      </div>
+    </div>
+  </div>
   <!-- ============================ PAGE 1 — the form ============================ -->
   <div class="px-[36pt] pt-[30pt]">
     <!-- ============================ MASTHEAD (y 30 → 84) ============================ -->
