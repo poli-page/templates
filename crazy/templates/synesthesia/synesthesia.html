@@ -11,17 +11,23 @@
 
 	The treble clef is drawn in the staff svg (no icon or font needed).
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let _labels = {
+	en: { notes: 'C D E F G A B', measures: 'measures', roll: 'Piano roll · the same JSON, seen from the side' },
+	fr: { notes: 'do ré mi fa sol la si', measures: 'mesures', roll: 'Piano roll · le même JSON, vu de côté' }
+};
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div
 	class="relative z-10 flex flex-col font-sans text-[#1b1b22] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
 	<!-- Paper, on every page. -->
 	<div class="poli-watermark absolute inset-0 bg-[#fdfcf8]" aria-hidden="true"></div>
-	@let steps = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+	@let _steps = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
 	<div
 		class="poli-header poli-not-first flex justify-between border-b border-[#1b1b22]/10 px-14 pt-8 pb-2 text-[length:--spacing(2.4)] a6:px-9 a6:pt-6 uppercase tracking-[0.35em] text-[#1b1b22]/50"
 	>
 		<span>{{ collection }}</span>
-		<span>do ré mi fa sol la si</span>
+		<span>{{ _.notes }}</span>
 	</div>
 	<div class="poli-footer flex justify-center px-14 pt-2 pb-7 text-[length:--spacing(2.4)] a6:pb-5 text-[#1b1b22]/50">
 		<poli-page-numbers />
@@ -38,7 +44,7 @@
 					</div>
 					<div class="flex flex-wrap justify-between gap-x-4 text-[length:--spacing(2.8)] text-[#1b1b22]/60">
 						<span class="italic">{{ piece.composer }}</span>
-						<span class="font-mono">{{ piece.tempo }} · {{ piece.measures.length }} mesures</span>
+						<span class="font-mono">{{ piece.tempo }} · {{ piece.measures.length }} {{ _.measures }}</span>
 					</div>
 					<div class="mt-3 flex gap-1.2">
 						@for (k of ['C', 'D', 'E', 'F', 'G', 'A', 'B']; track k) {
@@ -58,17 +64,17 @@
 					];
 					track $index
 				) {
-					@let perRow = layout.per;
+					@let _perRow = layout.per;
 					<div class="{{ layout.show }}">
-						@for (row of range(ceil(piece.measures.length / perRow)); track row) {
+						@for (row of range(ceil(piece.measures.length / _perRow)); track row) {
 							<div class="poli-avoid-break mt-5 a6:mt-2 a3-landscape:mt-1 a4-landscape:mt-1 a5-landscape:mt-1">
-								<svg viewBox="-18 -8 {{ 30 + perRow * 82 }} 74" class="block w-full">
-									@for (y of [20, 25, 30, 35, 40]; track y) {
+								<svg viewBox="-18 -8 {{ 30 + _perRow * 82 }} 74" class="block w-full">
+									@for (_y of [20, 25, 30, 35, 40]; track _y) {
 										<line
 											x1="-16"
-											y1="{{ y }}"
-											x2="{{ 12 + min(perRow, piece.measures.length - row * perRow) * 82 }}"
-											y2="{{ y }}"
+											y1="{{ _y }}"
+											x2="{{ 12 + min(_perRow, piece.measures.length - row * _perRow) * 82 }}"
+											y2="{{ _y }}"
 											stroke="#1b1b22"
 											stroke-width="0.45"
 										/>
@@ -89,27 +95,27 @@
 										<text x="2" y="29" class="fill-[#1b1b22] font-serif text-[10px]">4</text>
 										<text x="2" y="39.5" class="fill-[#1b1b22] font-serif text-[10px]">4</text>
 									}
-									@for (j of range(perRow); track j) {
-										@let mi = row * perRow + j;
-										@if (mi < piece.measures.length) {
-											@let m = piece.measures[mi];
-											@let mx = 12 + j * 82;
-											<text x="{{ mx + 1 }}" y="15" class="fill-[#1b1b22]/40 font-mono text-[3.4px]">{{ mi + 1 }}</text>
-											@for (note of m.notes; track $index) {
-												@let beat = sum(m.notes.slice(0, $index), 'd');
-												@let letter = note.n[0];
-												@let sharp = note.n[1] === '#';
-												@let step = steps[letter] + 7 * +note.n[note.n.length - 1];
-												@let x = mx + 9 + beat * 17.5;
-												@let y = 40 - (step - 30) * 2.5;
-												@let up = step < 34;
-												@let color = 'oklch(0.6 0.19 ' + palette[letter] + ')';
-												@let open = note.d >= 2;
-												@if (step <= 28) {
-													@for (k of range(floor((28 - step) / 2) + 1); track k) {
+									@for (j of range(_perRow); track j) {
+										@let _mi = row * _perRow + j;
+										@if (_mi < piece.measures.length) {
+											@let _m = piece.measures[_mi];
+											@let _mx = 12 + j * 82;
+											<text x="{{ _mx + 1 }}" y="15" class="fill-[#1b1b22]/40 font-mono text-[3.4px]">{{ _mi + 1 }}</text>
+											@for (note of _m.notes; track $index) {
+												@let _beat = sum(_m.notes.slice(0, $index), 'd');
+												@let _letter = note.n[0];
+												@let _sharp = note.n[1] === '#';
+												@let _step = _steps[_letter] + 7 * +note.n[note.n.length - 1];
+												@let _x = _mx + 9 + _beat * 17.5;
+												@let _y = 40 - (_step - 30) * 2.5;
+												@let _up = _step < 34;
+												@let _color = 'oklch(0.6 0.19 ' + palette[_letter] + ')';
+												@let _open = note.d >= 2;
+												@if (_step <= 28) {
+													@for (k of range(floor((28 - _step) / 2) + 1); track k) {
 														<line
-															x1="{{ x - 5.5 }}"
-															x2="{{ x + 5.5 }}"
+															x1="{{ _x - 5.5 }}"
+															x2="{{ _x + 5.5 }}"
 															y1="{{ 45 + k * 5 }}"
 															y2="{{ 45 + k * 5 }}"
 															stroke="#1b1b22"
@@ -117,11 +123,11 @@
 														/>
 													}
 												}
-												@if (step >= 40) {
-													@for (k of range(floor((step - 40) / 2) + 1); track k) {
+												@if (_step >= 40) {
+													@for (k of range(floor((_step - 40) / 2) + 1); track k) {
 														<line
-															x1="{{ x - 5.5 }}"
-															x2="{{ x + 5.5 }}"
+															x1="{{ _x - 5.5 }}"
+															x2="{{ _x + 5.5 }}"
 															y1="{{ 15 - k * 5 }}"
 															y2="{{ 15 - k * 5 }}"
 															stroke="#1b1b22"
@@ -129,62 +135,62 @@
 														/>
 													}
 												}
-												<circle cx="{{ x }}" cy="{{ y }}" r="9" fill="{{ color }}" opacity="0.13" />
-												@if (sharp) {
-													<text x="{{ x - 9 }}" y="{{ y + 2.2 }}" class="fill-[#1b1b22] text-[7px] font-semibold">
+												<circle cx="{{ _x }}" cy="{{ _y }}" r="9" fill="{{ _color }}" opacity="0.13" />
+												@if (_sharp) {
+													<text x="{{ _x - 9 }}" y="{{ _y + 2.2 }}" class="fill-[#1b1b22] text-[7px] font-semibold">
 														#
 													</text>
 												}
 												<ellipse
-													cx="{{ x }}"
-													cy="{{ y }}"
+													cx="{{ _x }}"
+													cy="{{ _y }}"
 													rx="3.3"
 													ry="2.4"
 													class="[transform-box:fill-box] [transform-origin:center] rotate-[-20deg]"
-													fill="{{ open ? '#fdfcf8' : color }}"
-													stroke="{{ color }}"
-													stroke-width="{{ open ? 1.1 : 0 }}"
+													fill="{{ _open ? '#fdfcf8' : _color }}"
+													stroke="{{ _color }}"
+													stroke-width="{{ _open ? 1.1 : 0 }}"
 												/>
 												@if (note.d === 1.5 || note.d === 3) {
-													<circle cx="{{ x + 5.5 }}" cy="{{ y - 1 }}" r="0.9" fill="{{ color }}" />
+													<circle cx="{{ _x + 5.5 }}" cy="{{ _y - 1 }}" r="0.9" fill="{{ _color }}" />
 												}
 												@if (note.d < 4) {
 													<line
-														x1="{{ up ? x + 3.1 : x - 3.1 }}"
-														x2="{{ up ? x + 3.1 : x - 3.1 }}"
-														y1="{{ y }}"
-														y2="{{ up ? y - 17 : y + 17 }}"
-														stroke="{{ color }}"
+														x1="{{ _up ? _x + 3.1 : _x - 3.1 }}"
+														x2="{{ _up ? _x + 3.1 : _x - 3.1 }}"
+														y1="{{ _y }}"
+														y2="{{ _up ? _y - 17 : _y + 17 }}"
+														stroke="{{ _color }}"
 														stroke-width="0.8"
 													/>
 													@if (note.d === 0.5) {
 														<path
-															d="M{{ up ? x + 3.1 : x - 3.1 }} {{ up ? y - 17 : y + 17 }} q 5 {{ up ? 4 : -4 }} 3.5 {{
-																up ? 10 : -10
+															d="M{{ _up ? _x + 3.1 : _x - 3.1 }} {{ _up ? _y - 17 : _y + 17 }} q 5 {{ _up ? 4 : -4 }} 3.5 {{
+																_up ? 10 : -10
 															}}"
 															fill="none"
-															stroke="{{ color }}"
+															stroke="{{ _color }}"
 															stroke-width="0.9"
 														/>
 													}
 												}
 												@if (note.l) {
-													<text x="{{ x }}" y="60" text-anchor="middle" class="fill-[#1b1b22]/80 text-[4.2px] italic">
+													<text x="{{ _x }}" y="60" text-anchor="middle" class="fill-[#1b1b22]/80 text-[4.2px] italic">
 														{{ note.l }}
 													</text>
 												}
 											}
-											@let last = mi === piece.measures.length - 1;
+											@let _last = _mi === piece.measures.length - 1;
 											<line
-												x1="{{ mx + 80 }}"
-												x2="{{ mx + 80 }}"
+												x1="{{ _mx + 80 }}"
+												x2="{{ _mx + 80 }}"
 												y1="20"
 												y2="40"
 												stroke="#1b1b22"
-												stroke-width="{{ last ? 0.6 : 0.45 }}"
+												stroke-width="{{ _last ? 0.6 : 0.45 }}"
 											/>
-											@if (last) {
-												<rect x="{{ mx + 80.8 }}" y="20" width="1.6" height="20" fill="#1b1b22" />
+											@if (_last) {
+												<rect x="{{ _mx + 80.8 }}" y="20" width="1.6" height="20" fill="#1b1b22" />
 											}
 										}
 									}
@@ -195,22 +201,22 @@
 				}
 				<div class="poli-avoid-break mt-8 a3-landscape:mt-4 a4-landscape:mt-4 a5-landscape:mt-4 a6:mt-4">
 					<div class="mb-2 text-[length:--spacing(2.4)] uppercase tracking-[0.35em] text-[#1b1b22]/50">
-						Piano roll · le même JSON, vu de côté
+						{{ _.roll }}
 					</div>
-					@let totalBeats = piece.measures.length * 4;
+					@let _totalBeats = piece.measures.length * 4;
 					<svg
-						viewBox="0 0 {{ totalBeats * 4 }} 54"
+						viewBox="0 0 {{ _totalBeats * 4 }} 54"
 						preserveAspectRatio="none"
 						class="block h-26 w-full rounded-[--spacing(1.5)] bg-[#1b1b22] a3-landscape:h-14 a4-landscape:h-14 a5-landscape:h-14 a6:h-16 a6-landscape:h-11"
 					>
 						@for (mm of piece.measures; track $index) {
-							@let mIndex = $index;
+							@let _mIndex = $index;
 							@for (note of mm.notes; track $index) {
-								@let beat = mIndex * 4 + sum(mm.notes.slice(0, $index), 'd');
-								@let step = steps[note.n[0]] + 7 * +note.n[note.n.length - 1];
+								@let _beat = _mIndex * 4 + sum(mm.notes.slice(0, $index), 'd');
+								@let _step = _steps[note.n[0]] + 7 * +note.n[note.n.length - 1];
 								<rect
-									x="{{ beat * 4 + 0.3 }}"
-									y="{{ 50 - (step - 24) * 2.4 }}"
+									x="{{ _beat * 4 + 0.3 }}"
+									y="{{ 50 - (_step - 24) * 2.4 }}"
 									width="{{ note.d * 4 - 0.6 }}"
 									height="2.2"
 									rx="0.8"

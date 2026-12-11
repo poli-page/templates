@@ -20,8 +20,14 @@
 	Card numbers come from the data (image f + 1 of frames), not from the PDF
 	page numbers, which also count the cover and the sheets.
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let _labels = {
+	en: { kicker: 'Flipbook', images: 'images', bounces: 'bounces', howTo: 'Cut · stack · staple on the left · flip', staple: 'staple here' },
+	fr: { kicker: 'Folioscope', images: 'images', bounces: 'rebonds', howTo: 'Découpez · empilez · agrafez à gauche · feuilletez', staple: 'agrafer ici' }
+};
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative z-10 font-mono text-[#1f1a17]">
-	@let total = (frames < 10 ? '0' : '') + frames;
+	@let _total = (frames < 10 ? '0' : '') + frames;
 
 	<!-- Paper, on every page. -->
 	<div class="poli-watermark absolute inset-0 bg-[#f6f1e7]" aria-hidden="true"></div>
@@ -55,10 +61,10 @@
 		class="poli-watermark poli-first absolute inset-0 grid gap-x-8 gap-y-4 p-8 [--u:1mm] a5:[--u:1.414mm] a4:[--u:2mm] a3:[--u:2.828mm] [--spacing:var(--u)] a3-landscape:p-6 a4-landscape:p-6 a5-landscape:p-6 a6-landscape:p-6 [grid-template-rows:auto_1fr_auto] [grid-template-areas:'head'_'ring'_'foot'] a3-landscape:[grid-template-columns:1fr_auto] a3-landscape:[grid-template-rows:1fr_auto] a3-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a4-landscape:[grid-template-columns:1fr_auto] a4-landscape:[grid-template-rows:1fr_auto] a4-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a5-landscape:[grid-template-columns:1fr_auto] a5-landscape:[grid-template-rows:1fr_auto] a5-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a6-landscape:[grid-template-columns:1fr_auto] a6-landscape:[grid-template-rows:1fr_auto] a6-landscape:[grid-template-areas:'head_ring'_'foot_ring']"
 	>
 		<div class="[grid-area:head] self-end text-center a3-landscape:text-left a4-landscape:text-left a5-landscape:text-left a6-landscape:text-left">
-			<div class="text-[length:--spacing(2.4)] tracking-[0.5em] text-[#1f1a17]/55 uppercase">Folioscope</div>
+			<div class="text-[length:--spacing(2.4)] tracking-[0.5em] text-[#1f1a17]/55 uppercase">{{ _.kicker }}</div>
 			<div class="mt-1 font-stencil text-[length:--spacing(24)] leading-[0.85] a3-landscape:text-[length:--spacing(13)] a4-landscape:text-[length:--spacing(13)] a5-landscape:text-[length:--spacing(13)] a6-landscape:text-[length:--spacing(13)]">{{ title }}</div>
 			<div class="mt-2 text-[length:--spacing(2.6)] tracking-[0.3em] text-[#1f1a17]/60 uppercase">
-				{{ frames }} images · {{ bounces }} rebonds · 0 JavaScript
+				{{ frames }} {{ _.images }} · {{ bounces }} {{ _.bounces }} · 0 JavaScript
 			</div>
 		</div>
 
@@ -82,8 +88,8 @@
 				</div>
 				<!-- The images on a praxinoscope drum, ground towards the centre. -->
 				@for (f of range(frames); track f) {
-					@let onion = false;
-					@let svgClass = 'w-8.5 border-[length:--spacing(0.2)] border-[#1f1a17]';
+					@let _onion = false;
+					@let _svgClass = 'w-8.5 border-[length:--spacing(0.2)] border-[#1f1a17]';
 					<div class="[grid-area:1/1] [transform:rotate({{ f * 360 / frames }}deg)_translateY(calc(var(--spacing)*-33))]">
 						<poli-partial src="partials/ball-scene.html" />
 					</div>
@@ -95,7 +101,7 @@
 		</div>
 
 		<div class="[grid-area:foot] flex items-end justify-between gap-4 text-[length:--spacing(2.3)] leading-relaxed text-[#1f1a17]/60">
-			<div>Découpez · empilez · agrafez à gauche · feuilletez</div>
+			<div>{{ _.howTo }}</div>
 			<div class="shrink-0">→</div>
 		</div>
 	</div>
@@ -107,9 +113,9 @@
 		class="poli-break grid grid-cols-1 a5-landscape:grid-cols-2 a4:grid-cols-2 a3:grid-cols-2 a3-landscape:grid-cols-4 [--spacing:1mm] a5-portrait:[--spacing:1.414mm] a4-landscape:[--spacing:1.414mm] a3-portrait:[--spacing:1.414mm]"
 	>
 		@for (f of range(frames); track f) {
-			@let tt = f / (frames - 1);
-			@let uu = (tt * bounces) % 1;
-			@let hh = 4 * uu * (1 - uu) * (1 - tt * 0.55);
+			@let _tt = f / (frames - 1);
+			@let _uu = (_tt * bounces) % 1;
+			@let _hh = 4 * _uu * (1 - _uu) * (1 - _tt * 0.55);
 			<article
 				class="poli-avoid-break relative grid h-147.5 overflow-hidden pt-7 pr-6 pb-5 pl-17 gap-x-3 [grid-template-columns:1fr_auto] [grid-template-rows:auto_auto_auto_1fr_auto] [grid-template-areas:'num_info'_'scene_scene'_'bar_bar'_'cap_cap'_'foot_foot'] a6-landscape:h-104.5 a6-landscape:pt-6 a6-landscape:gap-x-4 a6-landscape:[grid-template-columns:calc(var(--spacing)*32)_1fr] a6-landscape:[grid-template-rows:auto_auto_1fr_auto_auto] a6-landscape:[grid-template-areas:'num_scene'_'info_scene'_'cap_scene'_'bar_bar'_'foot_foot']"
 			>
@@ -117,20 +123,20 @@
 				<div class="absolute inset-y-0 left-0 w-12 border-r-[length:--spacing(0.25)] border-dotted border-[#1f1a17]/30 bg-[repeating-linear-gradient(-45deg,transparent_0_calc(var(--spacing)*1.6),rgb(31_26_23/0.05)_0_calc(var(--spacing)*2))]">
 					<div class="absolute top-1/4 left-5 h-9 w-[length:--spacing(1.2)] -translate-y-1/2 rounded-full bg-[#1f1a17]/25"></div>
 					<div class="absolute top-3/4 left-5 h-9 w-[length:--spacing(1.2)] -translate-y-1/2 rounded-full bg-[#1f1a17]/25"></div>
-					<div class="absolute top-1/2 left-6 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[length:--spacing(2)] tracking-[0.4em] whitespace-nowrap text-[#1f1a17]/40 uppercase">agrafer ici</div>
+					<div class="absolute top-1/2 left-6 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[length:--spacing(2)] tracking-[0.4em] whitespace-nowrap text-[#1f1a17]/40 uppercase">{{ _.staple }}</div>
 				</div>
 
 				<div class="[grid-area:num] font-stencil text-[length:--spacing(30)] leading-[0.8] a6-landscape:text-[length:--spacing(20)]">{{ (f < 9 ? '0' : '') + (f + 1) }}</div>
 				<div class="[grid-area:info] self-end text-right text-[length:--spacing(2.4)] leading-relaxed text-[#1f1a17]/60 a6-landscape:mt-3 a6-landscape:self-start a6-landscape:text-left">
-					t = {{ formatNumber(tt, 3) }}<br />
-					h = {{ formatNumber(hh * 100, 0) }} %<br />
-					rebond {{ min(bounces, floor(tt * bounces) + 1) }} / {{ bounces }}
+					t = {{ formatNumber(_tt, 3) }}<br />
+					h = {{ formatNumber(_hh * 100, 0) }} %<br />
+					rebond {{ min(bounces, floor(_tt * bounces) + 1) }} / {{ bounces }}
 				</div>
 
 				<div class="[grid-area:scene] self-start mt-5 border-[length:--spacing(0.5)] border-[#1f1a17] a6-landscape:mt-0">
 					@if (true) {
-						@let onion = true;
-						@let svgClass = 'w-full';
+						@let _onion = true;
+						@let _svgClass = 'w-full';
 						<poli-partial src="partials/ball-scene.html" />
 					}
 				</div>
@@ -138,21 +144,21 @@
 				<!-- The whole motion: every image on its arc, this one in red. Same x as the scene above. -->
 				<svg viewBox="0 0 200 30" class="[grid-area:bar] mt-4 block w-full overflow-visible">
 					@for (s of range(121); track s) {
-						@let ts = s / 120;
-						@let us = (ts * bounces) % 1;
-						<circle cx="{{ 18 + 164 * ts }}" cy="{{ 25 - 84 * us * (1 - us) * (1 - ts * 0.55) }}" r="0.3" fill="#1f1a17" opacity="0.4" />
+						@let _ts = s / 120;
+						@let _us = (_ts * bounces) % 1;
+						<circle cx="{{ 18 + 164 * _ts }}" cy="{{ 25 - 84 * _us * (1 - _us) * (1 - _ts * 0.55) }}" r="0.3" fill="#1f1a17" opacity="0.4" />
 					}
 					<line x1="0" y1="25" x2="200" y2="25" stroke="#1f1a17" stroke-width="0.5" opacity="0.4" />
 					@for (k of range(frames); track k) {
-						@let tk = k / (frames - 1);
-						@let uk = (tk * bounces) % 1;
-						@let yk = 25 - 21 * 4 * uk * (1 - uk) * (1 - tk * 0.55);
-						<line x1="{{ 18 + 164 * tk }}" y1="25" x2="{{ 18 + 164 * tk }}" y2="{{ k === f ? 30 : 27.5 }}" stroke="{{ k === f ? ball : '#1f1a17' }}" stroke-width="{{ k === f ? 1 : 0.5 }}" opacity="{{ k === f ? 1 : 0.4 }}" />
+						@let _tk = k / (frames - 1);
+						@let _uk = (_tk * bounces) % 1;
+						@let _yk = 25 - 21 * 4 * _uk * (1 - _uk) * (1 - _tk * 0.55);
+						<line x1="{{ 18 + 164 * _tk }}" y1="25" x2="{{ 18 + 164 * _tk }}" y2="{{ k === f ? 30 : 27.5 }}" stroke="{{ k === f ? ball : '#1f1a17' }}" stroke-width="{{ k === f ? 1 : 0.5 }}" opacity="{{ k === f ? 1 : 0.4 }}" />
 						@if (k === f) {
-							<line x1="{{ 18 + 164 * tk }}" y1="{{ yk }}" x2="{{ 18 + 164 * tk }}" y2="25" stroke="{{ ball }}" stroke-width="0.6" />
-							<circle cx="{{ 18 + 164 * tk }}" cy="{{ yk }}" r="2.8" fill="{{ ball }}" stroke="#1f1a17" stroke-width="0.5" />
+							<line x1="{{ 18 + 164 * _tk }}" y1="{{ _yk }}" x2="{{ 18 + 164 * _tk }}" y2="25" stroke="{{ ball }}" stroke-width="0.6" />
+							<circle cx="{{ 18 + 164 * _tk }}" cy="{{ _yk }}" r="2.8" fill="{{ ball }}" stroke="#1f1a17" stroke-width="0.5" />
 						} @else {
-							<circle cx="{{ 18 + 164 * tk }}" cy="{{ yk }}" r="1.3" fill="{{ k < f ? '#1f1a17' : '#f6f1e7' }}" fill-opacity="{{ k < f ? 0.35 : 1 }}" stroke="#1f1a17" stroke-width="0.4" stroke-opacity="0.5" />
+							<circle cx="{{ 18 + 164 * _tk }}" cy="{{ _yk }}" r="1.3" fill="{{ k < f ? '#1f1a17' : '#f6f1e7' }}" fill-opacity="{{ k < f ? 0.35 : 1 }}" stroke="#1f1a17" stroke-width="0.4" stroke-opacity="0.5" />
 						}
 					}
 				</svg>
@@ -163,7 +169,7 @@
 
 				<div class="[grid-area:foot] mt-3 flex items-center justify-between border-t-[length:--spacing(0.25)] border-[#1f1a17]/25 pt-2 pr-8 text-[length:--spacing(2.2)] tracking-[0.3em] text-[#1f1a17]/50 uppercase">
 					<span>{{ title }}</span>
-					<span>{{ (f < 9 ? '0' : '') + (f + 1) }} / {{ total }}</span>
+					<span>{{ (f < 9 ? '0' : '') + (f + 1) }} / {{ _total }}</span>
 				</div>
 
 				<!-- Dog-ear: the corner to flip. -->

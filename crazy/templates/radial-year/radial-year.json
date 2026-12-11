@@ -1,20 +1,19 @@
 {
-	"locale": "fr-FR",
 	"data": {
-		"title": "Une année en cercle",
+		"title": "A year on a circle",
 		"year": 2026,
 		"events": [
-			{ "date": "2026-01-01", "label": "Nouvel an", "color": "#c2410c" },
-			{ "date": "2026-02-14", "label": "Saint-Valentin", "color": "#db2777" },
-			{ "date": "2026-03-20", "label": "Équinoxe de printemps", "color": "#16a34a" },
-			{ "date": "2026-05-01", "label": "Fête du travail", "color": "#dc2626" },
-			{ "date": "2026-06-21", "label": "Fête de la musique", "color": "#7c3aed" },
-			{ "date": "2026-07-14", "label": "Fête nationale", "color": "#2563eb" },
-			{ "date": "2026-08-12", "label": "Perséides", "color": "#0891b2" },
-			{ "date": "2026-09-22", "label": "Équinoxe d'automne", "color": "#ca8a04" },
+			{ "date": "2026-01-01", "label": "New Year's Day", "color": "#c2410c" },
+			{ "date": "2026-02-14", "label": "Valentine's Day", "color": "#db2777" },
+			{ "date": "2026-03-20", "label": "Spring equinox", "color": "#16a34a" },
+			{ "date": "2026-05-01", "label": "Labour Day", "color": "#dc2626" },
+			{ "date": "2026-06-21", "label": "Music Day", "color": "#7c3aed" },
+			{ "date": "2026-07-14", "label": "Bastille Day", "color": "#2563eb" },
+			{ "date": "2026-08-12", "label": "Perseids", "color": "#0891b2" },
+			{ "date": "2026-09-22", "label": "Autumn equinox", "color": "#ca8a04" },
 			{ "date": "2026-10-31", "label": "Halloween", "color": "#ea580c" },
-			{ "date": "2026-12-21", "label": "Solstice d'hiver", "color": "#0f766e" },
-			{ "date": "2026-12-25", "label": "Noël", "color": "#b91c1c" }
+			{ "date": "2026-12-21", "label": "Winter solstice", "color": "#0f766e" },
+			{ "date": "2026-12-25", "label": "Christmas", "color": "#b91c1c" }
 		]
 	}
 }

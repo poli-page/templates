@@ -20,25 +20,130 @@
 <div
 	class="relative z-10 flex flex-col font-sans text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
-	@let palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
-	@let words =
-		{ ok: 'Conforme', watch: 'À surveiller', repair: 'À réparer', replaced: 'Remplacé', unknown: 'Non contrôlé' };
-	@let icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
+	@let _palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
+	<!-- Labels in English and French, picked by the document locale (English otherwise). The data gives the mileage in kilometres: English shows it in miles. -->
+	@let _labels =
+		{
+			en: {
+				parts: {
+					bumperFront: 'Front bumper',
+					hood: 'Hood',
+					windshield: 'Windshield',
+					roof: 'Glass roof',
+					rearWindow: 'Rear window',
+					trunk: 'Trunk',
+					bumperRear: 'Rear bumper',
+					doorFrontLeft: 'Front left door',
+					doorRearLeft: 'Rear left door',
+					doorFrontRight: 'Front right door',
+					doorRearRight: 'Rear right door',
+					wheelFL: 'Front left tyre',
+					wheelFR: 'Front right tyre',
+					wheelRL: 'Rear left tyre',
+					wheelRR: 'Rear right tyre',
+					mirrorLeft: 'Left mirror',
+					mirrorRight: 'Right mirror',
+					headlights: 'Headlights',
+					taillights: 'Taillights',
+				},
+				words: {
+					ok: 'Compliant',
+					watch: 'To monitor',
+					repair: 'To repair',
+					replaced: 'Replaced',
+					unknown: 'Not checked',
+				},
+				report: 'Inspection report',
+				wearMap: 'wear map',
+				partStatus: 'part status',
+				battery: 'BATTERY 82 kWh',
+				noWear: '0 % wear',
+				part: 'Part',
+				wear: 'Wear',
+				inspectedBy: 'Inspected by',
+				distanceUnit: 'mi',
+				distanceFactor: 0.621371,
+			},
+			fr: {
+				parts: {
+					bumperFront: 'Pare-chocs avant',
+					hood: 'Capot',
+					windshield: 'Pare-brise',
+					roof: 'Toit vitré',
+					rearWindow: 'Lunette arrière',
+					trunk: 'Coffre',
+					bumperRear: 'Pare-chocs arrière',
+					doorFrontLeft: 'Porte AVG',
+					doorRearLeft: 'Porte ARG',
+					doorFrontRight: 'Porte AVD',
+					doorRearRight: 'Porte ARD',
+					wheelFL: 'Pneu AVG',
+					wheelFR: 'Pneu AVD',
+					wheelRL: 'Pneu ARG',
+					wheelRR: 'Pneu ARD',
+					mirrorLeft: 'Rétro gauche',
+					mirrorRight: 'Rétro droit',
+					headlights: 'Phares',
+					taillights: 'Feux arrière',
+				},
+				words: {
+					ok: 'Conforme',
+					watch: 'À surveiller',
+					repair: 'À réparer',
+					replaced: 'Remplacé',
+					unknown: 'Non contrôlé',
+				},
+				report: "Rapport d'inspection",
+				wearMap: 'carte d’usure',
+				partStatus: 'état des pièces',
+				battery: 'BATTERIE 82 kWh',
+				noWear: '0 % usure',
+				part: 'Pièce',
+				wear: 'Usure',
+				inspectedBy: 'Inspecté par',
+				distanceUnit: 'km',
+				distanceFactor: 1,
+			},
+		};
+	@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
+	@let _words = _.words;
+	@let _icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
 	<!--
 		Each part: its outline (d), the point its callout starts from (lx, ly),
 		the side its label goes to, and the label's own height (ty). The ty values
 		are spread at least 20 units apart on each side, so two labels never
 		collide whatever parts need a callout.
 	-->
-	@let shapes =
+	@let _shapes =
 		[
 			{ id: 'bumperFront', d: 'M52 30 Q100 8 148 30 L150 46 Q100 32 50 46 Z', lx: 100, ly: 22, side: 'R', ty: 22 },
 			{ id: 'hood', d: 'M50 48 Q100 34 150 48 L156 128 Q100 120 44 128 Z', lx: 100, ly: 86, side: 'R', ty: 76 },
-			{ id: 'windshield', d: 'M46 134 Q100 126 154 134 L146 172 Q100 166 54 172 Z', lx: 100, ly: 152, side: 'L', ty: 158 },
+			{
+				id: 'windshield',
+				d: 'M46 134 Q100 126 154 134 L146 172 Q100 166 54 172 Z',
+				lx: 100,
+				ly: 152,
+				side: 'L',
+				ty: 158,
+			},
 			{ id: 'roof', d: 'M56 176 Q100 170 144 176 L144 262 Q100 268 56 262 Z', lx: 100, ly: 220, side: 'L', ty: 220 },
-			{ id: 'rearWindow', d: 'M56 266 Q100 272 144 266 L150 296 Q100 304 50 296 Z', lx: 100, ly: 284, side: 'L', ty: 286 },
+			{
+				id: 'rearWindow',
+				d: 'M56 266 Q100 272 144 266 L150 296 Q100 304 50 296 Z',
+				lx: 100,
+				ly: 284,
+				side: 'L',
+				ty: 286,
+			},
 			{ id: 'trunk', d: 'M48 300 Q100 308 152 300 L150 372 Q100 384 50 372 Z', lx: 100, ly: 340, side: 'R', ty: 346 },
-			{ id: 'bumperRear', d: 'M50 376 Q100 388 150 376 L146 394 Q100 410 54 394 Z', lx: 100, ly: 396, side: 'R', ty: 400 },
+			{
+				id: 'bumperRear',
+				d: 'M50 376 Q100 388 150 376 L146 394 Q100 410 54 394 Z',
+				lx: 100,
+				ly: 396,
+				side: 'R',
+				ty: 400,
+			},
 			{ id: 'doorFrontLeft', d: 'M40 132 L52 132 L52 218 L36 218 Z', lx: 44, ly: 175, side: 'L', ty: 182 },
 			{ id: 'doorRearLeft', d: 'M36 222 L52 222 L52 298 L42 298 Z', lx: 45, ly: 260, side: 'L', ty: 262 },
 			{ id: 'doorFrontRight', d: 'M148 132 L160 132 L164 218 L148 218 Z', lx: 156, ly: 175, side: 'R', ty: 175 },
@@ -76,7 +181,14 @@
 				ty: 322,
 			},
 			{ id: 'mirrorLeft', d: 'M24 138 Q30 132 40 136 L40 146 Q30 148 24 144 Z', lx: 32, ly: 141, side: 'L', ty: 134 },
-			{ id: 'mirrorRight', d: 'M176 138 Q170 132 160 136 L160 146 Q170 148 176 144 Z', lx: 168, ly: 141, side: 'R', ty: 138 },
+			{
+				id: 'mirrorRight',
+				d: 'M176 138 Q170 132 160 136 L160 146 Q170 148 176 144 Z',
+				lx: 168,
+				ly: 141,
+				side: 'R',
+				ty: 138,
+			},
 			{
 				id: 'headlights',
 				d: 'M56 36 Q66 30 78 32 L76 42 Q66 42 56 44 Z M144 36 Q134 30 122 32 L124 42 Q134 42 144 44 Z',
@@ -94,7 +206,7 @@
 				ty: 392,
 			},
 		];
-	@let heat = options.mode === 'wear';
+	@let _heat = options.mode === 'wear';
 
 	<!-- Page background, on every page, whatever the content height. -->
 	<div class="poli-watermark absolute inset-0 bg-[#f5f4f0]" aria-hidden="true"></div>
@@ -102,9 +214,7 @@
 	<!-- Pages 2 and after: a slim reminder of the vehicle and the page number. -->
 	<div class="poli-header poli-not-first flex items-center justify-between bg-[#16181d] px-12 py-3 text-white a6:px-8">
 		<div class="font-bold">{{ vehicle.model }}</div>
-		<div class="font-mono text-white/70">
-			{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}
-		</div>
+		<div class="font-mono text-white/70">{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}</div>
 	</div>
 
 	<header
@@ -112,7 +222,7 @@
 	>
 		<div>
 			<div class="text-[length:--spacing(2.6)] tracking-[0.4em] text-white/50 uppercase">
-				Rapport d'inspection · {{ heat ? 'carte d’usure' : 'état des pièces' }}
+				{{ _.report }} · {{ _heat ? _.wearMap : _.partStatus }}
 			</div>
 			<div class="mt-1 text-[length:--spacing(8)] leading-none font-extrabold">{{ vehicle.model }}</div>
 		</div>
@@ -124,7 +234,7 @@
 			>
 				{{ vehicle.plate }}
 			</div>
-			<div>{{ formatNumber(vehicle.mileage, 0) }} km · {{ formatDate(vehicle.inspectedAt, 'd MMM y') }}</div>
+			<div>{{ formatNumber(vehicle.mileage * _.distanceFactor, 0) }} {{ _.distanceUnit }} · {{ formatDate(vehicle.inspectedAt, 'd MMM y') }}</div>
 		</div>
 	</header>
 
@@ -143,7 +253,7 @@
 				<svg viewBox="-66 0 332 420" class="block aspect-[332/420] w-[100%]">
 					<defs>
 						<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-							<rect width="5" height="5" fill="{{ palette.repair }}" />
+							<rect width="5" height="5" fill="{{ _palette.repair }}" />
 							<line x1="0" y1="0" x2="0" y2="5" stroke="#fff" stroke-width="2" opacity="0.5" />
 						</pattern>
 					</defs>
@@ -153,18 +263,18 @@
 						stroke="#16181d"
 						stroke-width="1.2"
 					/>
-					@for (s of shapes; track s.id) {
-						@let p = parts[s.id] ?? { status: 'unknown', wear: 0 };
-						@let fill =
-							heat
-								? 'oklch(0.66 0.17 ' + round(150 - p.wear * 1.25) + ')'
-								: p.status === 'repair'
+					@for (s of _shapes; track s.id) {
+						@let _p = parts[s.id] ?? { status: 'unknown', wear: 0 };
+						@let _fill =
+							_heat
+								? 'oklch(0.66 0.17 ' + round(150 - _p.wear * 1.25) + ')'
+								: _p.status === 'repair'
 									? 'url(#hatch)'
-									: palette[p.status];
+									: _palette[_p.status];
 						<path
 							d="{{ s.d }}"
-							fill="{{ fill }}"
-							fill-opacity="{{ heat ? 0.35 + p.wear / 160 : 0.85 }}"
+							fill="{{ _fill }}"
+							fill-opacity="{{ _heat ? 0.35 + _p.wear / 160 : 0.85 }}"
 							stroke="#16181d"
 							stroke-width="0.8"
 							stroke-linejoin="round"
@@ -182,33 +292,33 @@
 							<line x1="28" y1="325" x2="172" y2="325" />
 						</g>
 						<text x="100" y="224" text-anchor="middle" fill="#3d6fd9" font-size="6.5" class="font-mono">
-							BATTERIE 82 kWh
+							{{ _.battery }}
 						</text>
 					}
 					@if (options.callouts) {
-						@for (s of shapes; track s.id) {
-							@let p = parts[s.id];
-							@if (p && p.status !== 'ok') {
-								@let left = s.side === 'L';
-								@let elbow = left ? 8 : 192;
-								@let knee = left ? -26 : 226;
-								@let tx = left ? -64 : 264;
+						@for (s of _shapes; track s.id) {
+							@let _p = parts[s.id];
+							@if (_p && _p.status !== 'ok') {
+								@let _left = s.side === 'L';
+								@let _elbow = _left ? 8 : 192;
+								@let _knee = _left ? -26 : 226;
+								@let _tx = _left ? -64 : 264;
 								<circle cx="{{ s.lx }}" cy="{{ s.ly }}" r="2.2" fill="#16181d" />
 								<polyline
-									points="{{ s.lx }},{{ s.ly }} {{ elbow }},{{ s.ly }} {{ knee }},{{ s.ty }} {{ tx }},{{ s.ty }}"
+									points="{{ s.lx }},{{ s.ly }} {{ _elbow }},{{ s.ly }} {{ _knee }},{{ s.ty }} {{ _tx }},{{ s.ty }}"
 									fill="none"
 									stroke="#16181d"
 									stroke-width="0.5"
 								/>
 								<text
-									x="{{ tx }}"
+									x="{{ _tx }}"
 									y="{{ s.ty - 2 }}"
-									text-anchor="{{ left ? 'start' : 'end' }}"
+									text-anchor="{{ _left ? 'start' : 'end' }}"
 									fill="#16181d"
 									font-size="7.5"
 									font-weight="600"
 								>
-									{{ p.label }}
+									{{ _.parts[s.id] ?? s.id }}
 								</text>
 							}
 						}
@@ -217,13 +327,13 @@
 			</div>
 
 			<!-- Legend: under the car, or beside it on a small landscape page. -->
-			@if (heat) {
+			@if (_heat) {
 				<div class="w-60 text-[length:--spacing(2.6)]">
 					<div
 						class="h-3 rounded-full bg-[linear-gradient(90deg,oklch(0.66_0.17_150),oklch(0.66_0.17_85),oklch(0.66_0.17_25))]"
 					></div>
 					<div class="mt-1 flex justify-between">
-						<span>0 % usure</span>
+						<span>{{ _.noWear }}</span>
 						<span>100 %</span>
 					</div>
 				</div>
@@ -233,8 +343,8 @@
 				>
 					@for (k of ['ok', 'watch', 'repair', 'replaced']; track k) {
 						<div class="flex items-center gap-1.5">
-							<span class="size-3 shrink-0 rounded-[--spacing(0.6)] bg-[{{ palette[k] }}]"></span>
-							{{ words[k] }}
+							<span class="size-3 shrink-0 rounded-[--spacing(0.6)] bg-[{{ _palette[k] }}]"></span>
+							{{ _words[k] }}
 						</div>
 					}
 				</div>
@@ -251,38 +361,36 @@
 						class="border-b border-[#16181d]/30 text-left text-[length:--spacing(2.2)] tracking-[0.2em] text-[#16181d]/60 uppercase"
 					>
 						<th class="w-5 pb-1.5"></th>
-						<th class="pr-3 pb-1.5 font-normal">Pièce</th>
-						<th class="pb-1.5 font-normal">Usure</th>
+						<th class="pr-3 pb-1.5 font-normal">{{ _.part }}</th>
+						<th class="pb-1.5 font-normal">{{ _.wear }}</th>
 						<th class="w-11 pb-1.5 text-right font-normal">%</th>
 					</tr>
 				</thead>
 				<tbody>
-					@for (s of shapes; track s.id) {
-						@let p = parts[s.id] ?? { label: s.id, status: 'unknown', wear: 0 };
+					@for (s of _shapes; track s.id) {
+						@let _p = parts[s.id] ?? { status: 'unknown', wear: 0 };
 						<tr class="border-b border-[#16181d]/10">
 							<td>
-								<poli-icon
-									name="{{ icons[p.status] }}"
-									fill
-									class="block size-3.5 text-[{{ palette[p.status] }}]"
-								/>
+								<poli-icon name="{{ _icons[_p.status] }}" fill class="block size-3.5 text-[{{ _palette[_p.status] }}]" />
 							</td>
-							<td class="pr-3 font-semibold whitespace-nowrap">{{ p.label }}</td>
+							<td class="pr-3 font-semibold whitespace-nowrap">{{ _.parts[s.id] ?? s.id }}</td>
 							<td>
 								<div class="h-1.5 rounded-full bg-[#16181d]/10">
 									<div
-										class="h-full rounded-full w-[{{ p.wear }}%] bg-[oklch(0.66_0.17_{{ round(150 - p.wear * 1.25) }})]"
+										class="h-full rounded-full w-[{{ _p.wear }}%] bg-[oklch(0.66_0.17_{{ round(150 - _p.wear * 1.25) }})]"
 									></div>
 								</div>
 							</td>
-							<td class="text-right font-mono">{{ p.wear }} %</td>
+							<td class="text-right font-mono">{{ _p.wear }} %</td>
 						</tr>
 					}
 				</tbody>
 			</table>
 
 			@if (notes.length) {
-				<div class="mt-5 rounded-[--spacing(2)] a5:mt-3 a6:mt-3 bg-white p-3 text-[length:--spacing(2.6)] leading-relaxed">
+				<div
+					class="mt-5 rounded-[--spacing(2)] a5:mt-3 a6:mt-3 bg-white p-3 text-[length:--spacing(2.6)] leading-relaxed"
+				>
 					@for (n of notes; track $index) {
 						<div>
 							<span class="font-mono text-[#d94a3d]">{{ $index + 1 }}.</span>
@@ -299,10 +407,13 @@
 	>
 		<poli-barcode value="{{ vehicle.vin }}" format="code128" class="h-13 w-70 a5:h-11 a6:h-11 a6:w-50" />
 		<div class="text-center text-[length:--spacing(2.4)] text-[#16181d]/60">
-			Inspecté par {{ vehicle.inspector }}
+			{{ _.inspectedBy }} {{ vehicle.inspector }}
 			<br />
 			{{ formatDateTime(vehicle.inspectedAt, 'long', 'short') }}
 		</div>
-		<poli-qr value="https://example.com/inspection/{{ vehicle.plate }}" class="size-18 a3-landscape:size-15 a4-landscape:size-15 a5:size-15 a6:size-15" />
+		<poli-qr
+			value="https://example.com/inspection/{{ vehicle.plate }}"
+			class="size-18 a3-landscape:size-15 a4-landscape:size-15 a5:size-15 a6:size-15"
+		/>
 	</footer>
 </div>

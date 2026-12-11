@@ -316,7 +316,7 @@ const CONFIG = {
 		},
 		crazy: {
 			title: 'Crazy',
-			description: 'Generative art and oddities, drawn by the engine alone',
+			description: 'Generative art and oddities that show how far Poli Page can go',
 			templates: {
 				'pg-tournesol': {
 					description: 'Sunflower: 1,400 seeds placed by the golden angle',

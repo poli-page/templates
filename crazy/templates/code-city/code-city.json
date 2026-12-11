@@ -1,13 +1,12 @@
 {
- "locale": "fr-FR",
  "data": {
   "title": "CODE CITY",
-  "subtitle": "Une ville en perspective isométrique où chaque étage est un code-barres Code 128 qui encode le nom de l'immeuble. Les étoiles sont tirées par modulo, la lune est un QR code, et rien n'est une image.",
+  "subtitle": "An isometric city where every floor is a Code 128 barcode that encodes the building's name. The stars are drawn by modulo, the moon is a QR code, and nothing is an image.",
   "moon": "https://poli.page",
   "stars": 260,
   "buildings": [
    {
-    "name": "Gratte-ciel PDF",
+    "name": "PDF Skyscraper",
     "code": "PDF-1.7",
     "h": 110,
     "w": 19,
@@ -16,7 +15,7 @@
     "windows": "#ffd36b"
    },
    {
-    "name": "Tour poli-break",
+    "name": "poli-break Tower",
     "code": "POLI-BREAK",
     "h": 96,
     "w": 18,
@@ -25,7 +24,7 @@
     "windows": "#c7ff9f"
    },
    {
-    "name": "Le Header",
+    "name": "The Header",
     "code": "HEADER",
     "h": 70,
     "w": 14,
@@ -34,7 +33,7 @@
     "windows": "#ffb4e1"
    },
    {
-    "name": "Villa Clone",
+    "name": "Clone Villa",
     "code": "CLONE-x2",
     "h": 34,
     "w": 17,
@@ -43,7 +42,7 @@
     "windows": "#ffe9b0"
    },
    {
-    "name": "Phare Barcode",
+    "name": "Barcode Lighthouse",
     "code": "CODE128",
     "h": 88,
     "w": 13,
@@ -52,7 +51,7 @@
     "windows": "#c7ff9f"
    },
    {
-    "name": "Hôtel Watermark",
+    "name": "Watermark Hotel",
     "code": "WATERMARK",
     "h": 80,
     "w": 21,
@@ -61,7 +60,7 @@
     "windows": "#9fe7ff"
    },
    {
-    "name": "Tour Helpers",
+    "name": "Helpers Tower",
     "code": "FORMAT-MONEY",
     "h": 74,
     "w": 15,
@@ -70,7 +69,7 @@
     "windows": "#ffb4e1"
    },
    {
-    "name": "Immeuble Footer",
+    "name": "Footer Block",
     "code": "FOOTER-01",
     "h": 38,
     "w": 22,
@@ -79,7 +78,7 @@
     "windows": "#ffd36b"
    },
    {
-    "name": "Tour Pagination",
+    "name": "Pagination Tower",
     "code": "TOUR-PAGINATION",
     "h": 62,
     "w": 16,
@@ -88,7 +87,7 @@
     "windows": "#ffd36b"
    },
    {
-    "name": "Cité des Partials",
+    "name": "Partials Estate",
     "code": "PARTIALS",
     "h": 58,
     "w": 23,
@@ -97,7 +96,7 @@
     "windows": "#9fe7ff"
    },
    {
-    "name": "Les Asides",
+    "name": "The Asides",
     "code": "ASIDE-FLOW",
     "h": 52,
     "w": 15,
@@ -106,7 +105,7 @@
     "windows": "#ffd36b"
    },
    {
-    "name": "Bloc QR",
+    "name": "QR Block",
     "code": "QR-H",
     "h": 42,
     "w": 18,
@@ -115,7 +114,7 @@
     "windows": "#ffd36b"
    },
    {
-    "name": "Les Meta",
+    "name": "The Meta",
     "code": "POLI.LOCALE",
     "h": 48,
     "w": 20,
@@ -124,7 +123,7 @@
     "windows": "#ffd36b"
    },
    {
-    "name": "Résidence Tailwind",
+    "name": "Tailwind Residence",
     "code": "TAILWIND-42",
     "h": 44,
     "w": 20,

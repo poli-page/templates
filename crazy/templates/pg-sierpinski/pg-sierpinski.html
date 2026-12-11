@@ -8,16 +8,38 @@
 	0.86 mm in A5 and 0.74 mm in A6. The triangle takes all the height the
 	title and the notes leave, and stays whole (the svg scales to fit).
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let _labels = {
+	en: {
+		kicker: 'C(n, k) mod 2 · Kummer · 64 rows',
+		alt: 'Sierpinski triangle',
+		rule: 'Rule',
+		ruleText: 'a cell is coloured when k and n − k add up in binary with no carry.',
+		engine: 'Engine',
+		engineText: 'six &#64;let, some floor(), some modulos. Not one line of JavaScript.',
+		heading: 'Sierpinski triangle: C(n, k) mod 2 over 64 rows'
+	},
+	fr: {
+		kicker: 'C(n, k) mod 2 · Kummer · 64 lignes',
+		alt: 'Triangle de Sierpinski',
+		rule: 'Règle',
+		ruleText: 'une case est colorée si k + (n − k) s\'additionnent en binaire sans retenue.',
+		engine: 'Moteur',
+		engineText: 'six &#64;let, des floor(), des modulos. Pas une ligne de JavaScript.',
+		heading: 'Triangle de Sierpinski : C(n, k) mod 2 sur 64 lignes'
+	}
+};
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 grid gap-6 bg-white px-10 py-16 font-mono [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm] a6:px-7 a6:py-10 [grid-template-rows:auto_auto_auto] content-center gap-y-10 a3-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a4-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a5-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a6-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a3-landscape:content-stretch a4-landscape:content-stretch a5-landscape:content-stretch a6-landscape:content-stretch a3-landscape:gap-4 a4-landscape:gap-4 a5-landscape:gap-4 a6-landscape:gap-4 a3-landscape:px-14 a4-landscape:px-14 a5-landscape:px-14 a6-landscape:px-14 a3-landscape:py-9 a4-landscape:py-9 a5-landscape:py-9 a6-landscape:py-9">
-	<div class="text-center text-[length:--spacing(3)] tracking-[0.4em] text-gray-500 uppercase">C(n, k) mod 2 · Kummer · 64 lignes</div>
+	<div class="text-center text-[length:--spacing(3)] tracking-[0.4em] text-gray-500 uppercase">{{ _.kicker }}</div>
 
-	<svg viewBox="-64.5 -1.5 129 112" class="block h-auto w-full a3-landscape:size-full a4-landscape:size-full a5-landscape:size-full a6-landscape:size-full a3-landscape:min-h-0 a4-landscape:min-h-0 a5-landscape:min-h-0 a6-landscape:min-h-0" aria-label="Triangle de Sierpinski">
+	<svg viewBox="-64.5 -1.5 129 112" class="block h-auto w-full a3-landscape:size-full a4-landscape:size-full a5-landscape:size-full a6-landscape:size-full a3-landscape:min-h-0 a4-landscape:min-h-0 a5-landscape:min-h-0 a6-landscape:min-h-0" aria-label="{{ _.alt }}">
 		@for (n of range(64); track n) {
 			@for (k of range(n + 1); track k) {
-				@let m = n - k;
-				@let odd = (1 - (k % 2) * (m % 2)) * (1 - (floor(k / 2) % 2) * (floor(m / 2) % 2)) * (1 - (floor(k / 4) % 2) * (floor(m / 4) % 2)) * (1 - (floor(k / 8) % 2) * (floor(m / 8) % 2)) * (1 - (floor(k / 16) % 2) * (floor(m / 16) % 2)) * (1 - (floor(k / 32) % 2) * (floor(m / 32) % 2));
-				@if (odd) {
+				@let _m = n - k;
+				@let _odd = (1 - (k % 2) * (_m % 2)) * (1 - (floor(k / 2) % 2) * (floor(_m / 2) % 2)) * (1 - (floor(k / 4) % 2) * (floor(_m / 4) % 2)) * (1 - (floor(k / 8) % 2) * (floor(_m / 8) % 2)) * (1 - (floor(k / 16) % 2) * (floor(_m / 16) % 2)) * (1 - (floor(k / 32) % 2) * (floor(_m / 32) % 2));
+				@if (_odd) {
 					<polygon points="0,-0.95 1,0.8 -1,0.8" class="[transform:translate({{ 2 * k - n }}px,{{ n * 1.73 }}px)] fill-[oklch(0.62_0.19_{{ 250 + n * 1.7 }})]" />
 				} @else {
 					<circle r="0.18" class="[transform:translate({{ 2 * k - n }}px,{{ n * 1.73 }}px)] fill-gray-300" />
@@ -27,10 +49,10 @@
 	</svg>
 
 	<div class="mx-auto grid max-w-160 grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[length:--spacing(2.8)] text-gray-600 a3-landscape:max-w-none a4-landscape:max-w-none a5-landscape:max-w-none a6-landscape:max-w-none a3-landscape:grid-cols-[auto_1fr_auto_1fr] a4-landscape:grid-cols-[auto_1fr_auto_1fr] a5-landscape:grid-cols-[auto_1fr_auto_1fr] a6-landscape:grid-cols-[auto_1fr_auto_1fr] a3-landscape:gap-x-5 a4-landscape:gap-x-5 a5-landscape:gap-x-5 a6-landscape:gap-x-5">
-		<div class="font-semibold text-gray-900">Règle</div>
-		<div>une case est colorée si k + (n − k) s'additionnent en binaire sans retenue.</div>
-		<div class="font-semibold text-gray-900">Moteur</div>
-		<div>six &#64;let, des floor(), des modulos. Pas une ligne de JavaScript.</div>
+		<div class="font-semibold text-gray-900">{{ _.rule }}</div>
+		<div>{{ _.ruleText }}</div>
+		<div class="font-semibold text-gray-900">{{ _.engine }}</div>
+		<div>{{ _.engineText }}</div>
 	</div>
 </div>
 
@@ -39,5 +61,5 @@
 	text, or the engine emits no page at all: an empty div does not count, and
 	a watermark alone does not either.
 -->
-<h1 class="sr-only">Triangle de Sierpinski : C(n, k) mod 2 sur 64 lignes</h1>
+<h1 class="sr-only">{{ _.heading }}</h1>
 </div>

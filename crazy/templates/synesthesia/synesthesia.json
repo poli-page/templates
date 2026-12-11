@@ -1,7 +1,6 @@
 {
- "locale": "fr-FR",
  "data": {
-  "collection": "Partitions synesthésiques",
+  "collection": "Synesthetic scores",
   "palette": {
    "C": 0,
    "D": 45,
@@ -13,7 +12,7 @@
   },
   "pieces": [
    {
-    "title": "Ode à la joie",
+    "title": "Ode to Joy",
     "composer": "Ludwig van Beethoven, 1824",
     "tempo": "Allegro assai · 120",
     "measures": [
@@ -333,7 +332,7 @@
    },
    {
     "title": "Au clair de la lune",
-    "composer": "Chanson populaire, XVIIIᵉ siècle",
+    "composer": "French folk song, 18th century",
     "tempo": "Moderato · 96",
     "measures": [
      {
@@ -624,7 +623,7 @@
    },
    {
     "title": "Frère Jacques",
-    "composer": "Canon traditionnel",
+    "composer": "Traditional round",
     "tempo": "Allegretto · 108",
     "measures": [
      {
