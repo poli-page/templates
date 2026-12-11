@@ -124,11 +124,66 @@ const CONFIG = {
 			title: 'Playground',
 			description: 'Quick demos for the online playground',
 			templates: {
-				empty: 'Minimal starting point',
-				invoice: 'Invoice demo',
-				report: 'Report demo',
-				certificate: 'Certificate demo',
-				'header-sidebar-main-footer': 'Layout demo with sidebar',
+				empty: {
+					description: 'Minimal starting point',
+					suggestions: [
+						'Change title in the data panel: the heading updates on the next render.',
+						'Add class="text-teal-600" to the heading: any Tailwind class works.',
+						'Duplicate the paragraph twenty times: the text flows onto a second page on its own.',
+						'Wrap the heading in <header class="poli-header">: it repeats at the top of every page.',
+						'Write {{ formatDate(\'2026-04-15\', \'long\') }}, then set the locale to fr-FR.',
+					],
+				},
+				invoice: {
+					description: 'Invoice demo',
+					suggestions: [
+						'Add lines to invoice.items: the table flows onto the next page and its header row repeats there.',
+						'Switch to A6 portrait: the table keeps the description and the amount, with the quantity and unit price on a second line.',
+						'Change taxRate to 0.2: the tax and the total due are recomputed from the lines.',
+						'Give a line a new group name: a group heading appears above it and never stays alone at the bottom of a page.',
+						'Set the locale to fr-FR and the currency to EUR: dates and amounts follow the French conventions.',
+					],
+				},
+				report: {
+					description: 'Report demo',
+					suggestions: [
+						'Render in A4 portrait: the regional table gets a landscape page of its own, then the conclusions go back to portrait.',
+						'Raise a product\'s q2 above the others: the chart rescales so the longest bar still fills the row.',
+						'Lower a product\'s q2 below its q1: its bars turn red and its change turns negative.',
+						'Switch to A6 portrait: the KPI cards go two by two and the regional table keeps its key columns.',
+						'Add a region to report.regions: the table grows and its header row repeats if it runs onto a new page.',
+					],
+				},
+				certificate: {
+					description: 'Certificate demo',
+					suggestions: [
+						'Switch to A4 portrait: two certificates share each page, ready to cut into A5 sheets.',
+						'Add a certificate to certificates: with an odd count, the last one keeps its half-page size in A4 portrait.',
+						'Change a certificate\'s color: its title and both frames follow.',
+						'Pick another icon name from Material Symbols for a certificate: it shows faintly behind the signature.',
+						'Put a line break (\\n) in a subtitle to choose where the title wraps.',
+					],
+				},
+				'header-sidebar-main-footer': {
+					description: 'Layout demo with sidebar',
+					suggestions: [
+						'Add a section to sections: the main column flows onto a new page while the header, sidebar and footer repeat.',
+						'Switch to A6 portrait: the sidebar narrows so the main column keeps room to read.',
+						'Add an item to sidebarItems: the Quick Stats panel lists it on every page.',
+						'Change the sidebar\'s bg-sky-50 to bg-amber-50: the new colour repeats on every page.',
+						'Change report.date: the year in the footer and the date follow.',
+					],
+				},
+				lesson: {
+					description: 'Invoice used by the playground Learn panel, with a marker for each step',
+					suggestions: [
+						'Follow the Learn panel: each step tells you which line to change.',
+						'Replace the step 3 comment with a poli-watermark element: it shows on every page.',
+						'Add an item to a group in invoice.groups: a new row appears in the table.',
+						'Switch to Letter: the invoice keeps its layout.',
+						'Set paid to true in the data: a PAID stamp appears on the first page.',
+					],
+				},
 			},
 		},
 		'getting-started': {

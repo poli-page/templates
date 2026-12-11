@@ -38,6 +38,13 @@
 			"mock": "header-sidebar-main-footer.json",
 			"format": "A4",
 			"orientation": "portrait"
+		},
+		{
+			"name": "lesson",
+			"template": "lesson.html",
+			"mock": "lesson.json",
+			"format": "A4",
+			"orientation": "portrait"
 		}
 	]
 }
