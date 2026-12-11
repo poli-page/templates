@@ -74,7 +74,16 @@ const CONFIG = {
 						'Add a region to report.regions: the table grows and its header row repeats if it runs onto a new page.',
 					],
 				},
-				certificate: 'A5 landscape achievement certificate',
+				certificate: {
+					description: 'Achievement certificates, one per landscape page or two per A4 portrait page',
+					suggestions: [
+						'Switch to A4 portrait: two certificates share each page, ready to cut into A5 sheets.',
+						'Add a certificate to certificates: with an odd count, the last one keeps its half-page size in A4 portrait.',
+						'Change a certificate\'s color: its title and both frames follow.',
+						'Pick another icon name from Material Symbols for a certificate: it shows faintly behind the signature.',
+						'Put a line break (\\n) in a subtitle to choose where the title wraps.',
+					],
+				},
 				'delivery-note': 'Delivery note with itemized table',
 				'pay-slip': 'French-style monthly pay slip',
 				'cerfa-15776': 'Official French CERFA 15776 form',

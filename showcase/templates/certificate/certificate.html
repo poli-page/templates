@@ -1,89 +1,91 @@
-<div class="p-0.5 gap-0.5 flex flex-col">
-  @for (cert of certificates) {
-    <!-- Certificate — one per A5 landscape page -->
-    <div class="flex-1 flex bg-[#F5F0E1] p-[5mm] font-serif poli-avoid-break">
+<!--
+  Certificates, one per landscape page, or two per page on large portrait
+  pages (A3, A4 and Letter portrait print two landscape certificates of the
+  next size down, ready to cut).
+
+  Every certificate is a flex item that grows to fill its page (or its half
+  page) and never splits. A spacer fills the second half of the last page
+  when the count is odd, so a lone last certificate keeps its size.
+
+  Scale: the design is drawn for A5 landscape (--spacing 0.25rem). The other
+  formats scale it with the certificate's own size: x1.414 for A4 landscape
+  and A3 portrait (an A4 landscape half), x2 for A3 landscape, x0.707 for A6.
+  Every size below, borders aside, is in spacing units.
+-->
+<div
+  class="flex flex-col p-0.5 gap-0.5 font-serif [--spacing:0.25rem] a4-landscape:[--spacing:0.354rem] letter-landscape:[--spacing:0.354rem] a3-portrait:[--spacing:0.354rem] a3-landscape:[--spacing:0.5rem] a6:[--spacing:0.177rem]"
+>
+  @for (cert of certificates; track $index) {
+    <div class="poli-avoid-break flex-1 flex bg-[#f5f0e1] p-5">
       <!-- Outer border -->
-      <div class="flex-1 flex border-[2px] p-[2mm] border-[{{ cert.color }}]">
+      <div class="flex-1 flex border-2 p-2 border-[{{ cert.color }}]">
         <!-- Inner border -->
-        <div
-          class="flex-1 border-[1px] border-[{{
-            cert.color
-          }}]/40 px-[8mm] py-[4mm] relative overflow-hidden flex flex-col"
-        >
-          <!-- Laurel wreath background — centered -->
+        <div class="flex-1 relative overflow-hidden flex flex-col border border-[{{ cert.color }}]/40 px-8 py-4">
+          <!-- Laurel wreath, centred behind the text -->
           <img
             poli-asset="images/couronne-style-vintage-aquarelle-botanique-noir-vecteur.png"
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75mm] h-[75mm] object-contain opacity-[0.07] pointer-events-none"
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-72 object-contain opacity-[0.07]"
           />
 
-          <!-- Content -->
           <div class="relative flex-1 flex flex-col items-center text-center">
-            <!-- Institution header -->
-            <div class="tracking-[3px] text-[10px] text-[#555] uppercase font-sans">
+            <div class="tracking-[0.3em] text-[length:--spacing(2.5)] text-[#555] uppercase font-sans">
               {{ institution }}
             </div>
-            <div class="tracking-[2px] text-[8px] text-[#888] uppercase mt-0.5 font-sans">
+            <div class="tracking-[0.25em] text-[length:--spacing(2)] text-[#888] uppercase mt-0.5 font-sans">
               {{ academy }}
             </div>
 
-            <!-- Decorative separator -->
             <div class="w-12 border-t my-2 border-[{{ cert.color }}]/80"></div>
 
-            <!-- Main title -->
-            <h1 class="text-[28px] leading-none font-bold tracking-wide text-[{{ cert.color }}]">
+            <h1 class="text-[length:--spacing(7)] leading-none font-bold tracking-wide text-[{{ cert.color }}]">
               {{ cert.title }}
             </h1>
-            <h2 class="text-[20px] leading-tight font-bold text-[#333] mt-1 whitespace-pre-line">
+            <h2 class="text-[length:--spacing(5)] leading-tight font-bold text-[#333] mt-1 whitespace-pre-line">
               {{ cert.subtitle }}
             </h2>
 
-            <!-- Spacer top -->
             <div class="flex-[0.95]"></div>
 
-            <!-- Awarded to -->
             <div>
-              <span class="text-[8px] text-[#888] italic font-sans">est décerné à</span>
-              <div class="mt-2 text-[28px] font-bold text-[#333] font-cursive">
+              <span class="text-[length:--spacing(2)] text-[#888] italic font-sans">est décerné à</span>
+              <div class="mt-2 text-[length:--spacing(7)] font-bold text-[#333] font-cursive">
                 {{ cert.recipientName }}
               </div>
             </div>
 
-            <!-- Description -->
-            <p class="text-[9px] text-[#777] mt-5 max-w-[140mm] leading-relaxed italic font-sans">
+            <p class="text-[length:--spacing(2.25)] text-[#777] mt-5 max-w-132 leading-relaxed italic font-sans">
               {{ cert.description }}
             </p>
 
-            <!-- Spacer bottom -->
             <div class="flex-1"></div>
 
-            <!-- Bottom section: signature left, location/date right -->
-            <div class="w-full flex items-end justify-between">
-              <!-- Signature area (left) -->
-              <div class="relative text-center w-[45mm]">
-                <!-- Contextual icon behind/below signature -->
+            <!-- Signature on the left, place and date on the right -->
+            <div class="w-full flex items-end justify-between gap-4">
+              <div class="relative text-center w-44 shrink-0">
                 <poli-icon
                   name="{{ cert.icon }}"
-                  class="absolute -top-10 left-1/2 -translate-x-1/2 w-[160px] h-[160px] pointer-events-none"
-                  style="color: {{ cert.color }}1A"
+                  class="absolute -top-10 left-1/2 -translate-x-1/2 size-40"
+                  style="color: {{ cert.color }}1a"
                 />
-
-                <!-- Signature -->
                 <div class="relative w-full h-20 mb-0.5 flex items-center justify-center">
-                  <img poli-asset="images/signature-1.png" class="h-[70px] object-contain opacity-80" />
+                  <img poli-asset="images/signature-1.png" class="h-17.5 object-contain opacity-80" />
                 </div>
                 <div class="w-24 mx-auto border-t border-[#999] mb-0.5"></div>
-                <div class="text-[7px] text-[#888] italic font-sans">{{ signerTitle }}</div>
+                <div class="text-[length:--spacing(1.75)] text-[#888] italic font-sans">{{ signerTitle }}</div>
               </div>
 
-              <!-- Location & date (right) -->
-              <div class="flex items-baseline gap-6 text-[9px] text-[#666] font-sans">
+              <div
+                class="flex flex-wrap justify-end items-baseline gap-x-6 gap-y-1 text-[length:--spacing(2.25)] text-[#666] font-sans"
+              >
                 <div>
                   <span class="italic">Fait à</span>
-                  <span class="ml-2 font-semibold text-[#333] text-[11px]">{{ cert.location }}</span>
+                  <span class="ml-2 font-semibold text-[#333] text-[length:--spacing(2.75)]">{{ cert.location }}</span>
                 </div>
                 <div>
                   <span class="italic">le</span>
-                  <span class="ml-2 font-semibold text-[#333] text-[11px]">{{ formatDate(cert.date, 'long') }}</span>
+                  <span class="ml-2 font-semibold text-[#333] text-[length:--spacing(2.75)] whitespace-nowrap">
+                    {{ formatDate(cert.date, 'long') }}
+                  </span>
                 </div>
               </div>
             </div>
@@ -92,7 +94,8 @@
       </div>
     </div>
     @if ($last && $even) {
-      <div class="a4-portrait:flex-1"></div>
+      <!-- Odd count: keeps the last certificate on half a page -->
+      <div class="hidden a3-portrait:block a4-portrait:block letter-portrait:block flex-1"></div>
     }
   }
 </div>
