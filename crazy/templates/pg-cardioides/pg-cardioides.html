@@ -16,13 +16,19 @@
 	- A6 landscape: 3 per page, 4 pages.
 	From page 2 a slim header recalls the title; the caption closes every page.
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: { title: 'Multiplication tables', chords: '2,400 chords, drawn by CSS: rotate · translate · sin()' },
+	fr: { title: 'Tables de multiplication', chords: '2 400 cordes, dessinées par le CSS : rotate · translate · sin()' }
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div class="relative z-10 flex flex-col font-serif text-[#1d1a16] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
 	<!-- Paper, on every page. -->
 	<div class="poli-watermark absolute inset-0 bg-[#f4efe6]" aria-hidden="true"></div>
 
 	<!-- Pages 2 and after: a reminder of the title. -->
 	<div class="poli-header poli-not-first mx-12 flex items-baseline justify-between border-b-[length:--spacing(0.3)] border-[#1d1a16]/50 pt-8 pb-2 a6:mx-8 a6:pt-6">
-		<div class="text-[length:--spacing(4.5)] italic">Tables de multiplication</div>
+		<div class="text-[length:--spacing(4.5)] italic">{{ _.title }}</div>
 		<div class="text-[length:--spacing(2.6)] tracking-[0.3em] uppercase">i → k·i mod 200</div>
 	</div>
 
@@ -54,6 +60,6 @@
 
 	<!-- Every page: the caption, which also keeps the bottom margin. -->
 	<div class="poli-footer mx-12 pt-2 pb-8 text-center text-[length:--spacing(2.6)] text-[#1d1a16]/60 italic a6:mx-8 a6:pb-6">
-		2 400 cordes, dessinées par le CSS : rotate · translate · sin()
+		{{ _.chords }}
 	</div>
 </div>

@@ -14,6 +14,38 @@
 	- A6: the wheel fills page 1, the legend and the notes (one block that
 	  never splits) are on page 2.
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: {
+		days: 'days',
+		marks: 'marks',
+		alt: 'Circular calendar of',
+		leap: 'leap year',
+		common: 'common year',
+		rays: 'Rays',
+		raysText: 'one per day, weekends longer. The day of the week comes from a formula, not a table.',
+		moon: 'Moon',
+		moonText: 'each dot lights up with the cos() of the phase, counted from the new moon of January 6, 2000.',
+		arrow: 'Arrow',
+		arrowText: 'the day this PDF was generated, read from poli.generatedAt.',
+		sep: ': '
+	},
+	fr: {
+		days: 'jours',
+		marks: 'repères',
+		alt: 'Calendrier circulaire de',
+		leap: 'bissextile',
+		common: 'année commune',
+		rays: 'Rayons',
+		raysText: 'un par jour, les week-ends plus longs. Le jour de la semaine vient d\'une formule, pas d\'une table.',
+		moon: 'Lune',
+		moonText: 'chaque point s\'éclaire selon cos() de la phase, comptée depuis la nouvelle lune du 6 janvier 2000.',
+		arrow: 'Flèche',
+		arrowText: 'le jour où ce PDF a été généré, lu dans poli.generatedAt.',
+		sep: ' : '
+	}
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div class="relative z-10 font-sans text-[#22201c] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
 	@let Y = year;
 	@let leap = (Y % 4 === 0 && Y % 100 !== 0) || Y % 400 === 0;
@@ -42,12 +74,12 @@
 		<div class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden">
 			<div class="flex flex-wrap items-baseline justify-between gap-x-4">
 				<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
-				<div class="font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ total }} jours · {{ events.length }} repères</div>
+				<div class="font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ total }} {{ _.days }} · {{ events.length }} {{ _.marks }}</div>
 			</div>
 		</div>
 
 		<div class="mx-auto mt-4 size-186 shrink-0 a3-landscape:mt-0 a4-landscape:mt-0 a5-landscape:mt-0 a5-portrait:size-140 a5-landscape:size-150 a6-portrait:size-126 a6-landscape:size-118 a6-landscape:mt-5">
-			<svg viewBox="-111 -111 222 222" class="block size-full" aria-label="Calendrier circulaire de {{ Y }}">
+			<svg viewBox="-111 -111 222 222" class="block size-full" aria-label="{{ _.alt }} {{ Y }}">
 			@for (m of range(12); track m) {
 			@let start = base[m] + (m > 1 && leap ? 1 : 0);
 			@let mid = (start + dims[m] / 2) / total * 360 - 90;
@@ -88,7 +120,7 @@
 			</g>
 			}
 			<text x="0" y="6" text-anchor="middle" class="fill-[#22201c] font-serif text-[22px]">{{ Y }}</text>
-			<text x="0" y="14" text-anchor="middle" class="fill-[#22201c]/50 text-[2.6px] uppercase tracking-[0.4em]">{{ leap ? 'bissextile' : 'année commune' }}</text>
+			<text x="0" y="14" text-anchor="middle" class="fill-[#22201c]/50 text-[2.6px] uppercase tracking-[0.4em]">{{ leap ? _.leap : _.common }}</text>
 			</svg>
 		</div>
 
@@ -96,7 +128,7 @@
 			<div class="hidden a3-landscape:block a4-landscape:block a5-landscape:block">
 				<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
 				<div class="mt-2 font-serif text-[length:--spacing(12)] leading-none">{{ Y }}</div>
-				<div class="mt-2 font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ total }} jours · {{ events.length }} repères</div>
+				<div class="mt-2 font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ total }} {{ _.days }} · {{ events.length }} {{ _.marks }}</div>
 			</div>
 
 			<!-- Legend and notes: one block, never split (in A6 it moves whole to page 2). -->
@@ -111,9 +143,9 @@
 					}
 				</div>
 				<div class="mt-5 grid grid-cols-3 gap-4 text-[length:--spacing(2.5)] leading-snug text-[#22201c]/70 a6-portrait:grid-cols-1 a6-portrait:gap-2 a3-landscape:grid-cols-1 a4-landscape:grid-cols-1 a5-landscape:grid-cols-1 a3-landscape:gap-2 a4-landscape:gap-2 a5-landscape:gap-1.5 a5-landscape:mt-4">
-					<div><span class="font-semibold text-[#22201c]">Rayons</span> : un par jour, les week-ends plus longs. Le jour de la semaine vient d'une formule, pas d'une table.</div>
-					<div><span class="font-semibold text-[#22201c]">Lune</span> : chaque point s'éclaire selon cos() de la phase, comptée depuis la nouvelle lune du 6 janvier 2000.</div>
-					<div><span class="font-semibold text-[#22201c]">Flèche</span> : le jour où ce PDF a été généré, lu dans poli.generatedAt.</div>
+					<div><span class="font-semibold text-[#22201c]">{{ _.rays }}</span>{{ _.sep }}{{ _.raysText }}</div>
+					<div><span class="font-semibold text-[#22201c]">{{ _.moon }}</span>{{ _.sep }}{{ _.moonText }}</div>
+					<div><span class="font-semibold text-[#22201c]">{{ _.arrow }}</span>{{ _.sep }}{{ _.arrowText }}</div>
 				</div>
 			</div>
 		</div>

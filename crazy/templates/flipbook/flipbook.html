@@ -20,6 +20,12 @@
 	Card numbers come from the data (image f + 1 of frames), not from the PDF
 	page numbers, which also count the cover and the sheets.
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: { kicker: 'Flipbook', images: 'images', bounces: 'bounces', howTo: 'Cut · stack · staple on the left · flip', staple: 'staple here' },
+	fr: { kicker: 'Folioscope', images: 'images', bounces: 'rebonds', howTo: 'Découpez · empilez · agrafez à gauche · feuilletez', staple: 'agrafer ici' }
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div class="relative z-10 font-mono text-[#1f1a17]">
 	@let total = (frames < 10 ? '0' : '') + frames;
 
@@ -55,10 +61,10 @@
 		class="poli-watermark poli-first absolute inset-0 grid gap-x-8 gap-y-4 p-8 [--u:1mm] a5:[--u:1.414mm] a4:[--u:2mm] a3:[--u:2.828mm] [--spacing:var(--u)] a3-landscape:p-6 a4-landscape:p-6 a5-landscape:p-6 a6-landscape:p-6 [grid-template-rows:auto_1fr_auto] [grid-template-areas:'head'_'ring'_'foot'] a3-landscape:[grid-template-columns:1fr_auto] a3-landscape:[grid-template-rows:1fr_auto] a3-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a4-landscape:[grid-template-columns:1fr_auto] a4-landscape:[grid-template-rows:1fr_auto] a4-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a5-landscape:[grid-template-columns:1fr_auto] a5-landscape:[grid-template-rows:1fr_auto] a5-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a6-landscape:[grid-template-columns:1fr_auto] a6-landscape:[grid-template-rows:1fr_auto] a6-landscape:[grid-template-areas:'head_ring'_'foot_ring']"
 	>
 		<div class="[grid-area:head] self-end text-center a3-landscape:text-left a4-landscape:text-left a5-landscape:text-left a6-landscape:text-left">
-			<div class="text-[length:--spacing(2.4)] tracking-[0.5em] text-[#1f1a17]/55 uppercase">Folioscope</div>
+			<div class="text-[length:--spacing(2.4)] tracking-[0.5em] text-[#1f1a17]/55 uppercase">{{ _.kicker }}</div>
 			<div class="mt-1 font-stencil text-[length:--spacing(24)] leading-[0.85] a3-landscape:text-[length:--spacing(13)] a4-landscape:text-[length:--spacing(13)] a5-landscape:text-[length:--spacing(13)] a6-landscape:text-[length:--spacing(13)]">{{ title }}</div>
 			<div class="mt-2 text-[length:--spacing(2.6)] tracking-[0.3em] text-[#1f1a17]/60 uppercase">
-				{{ frames }} images · {{ bounces }} rebonds · 0 JavaScript
+				{{ frames }} {{ _.images }} · {{ bounces }} {{ _.bounces }} · 0 JavaScript
 			</div>
 		</div>
 
@@ -95,7 +101,7 @@
 		</div>
 
 		<div class="[grid-area:foot] flex items-end justify-between gap-4 text-[length:--spacing(2.3)] leading-relaxed text-[#1f1a17]/60">
-			<div>Découpez · empilez · agrafez à gauche · feuilletez</div>
+			<div>{{ _.howTo }}</div>
 			<div class="shrink-0">→</div>
 		</div>
 	</div>
@@ -117,7 +123,7 @@
 				<div class="absolute inset-y-0 left-0 w-12 border-r-[length:--spacing(0.25)] border-dotted border-[#1f1a17]/30 bg-[repeating-linear-gradient(-45deg,transparent_0_calc(var(--spacing)*1.6),rgb(31_26_23/0.05)_0_calc(var(--spacing)*2))]">
 					<div class="absolute top-1/4 left-5 h-9 w-[length:--spacing(1.2)] -translate-y-1/2 rounded-full bg-[#1f1a17]/25"></div>
 					<div class="absolute top-3/4 left-5 h-9 w-[length:--spacing(1.2)] -translate-y-1/2 rounded-full bg-[#1f1a17]/25"></div>
-					<div class="absolute top-1/2 left-6 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[length:--spacing(2)] tracking-[0.4em] whitespace-nowrap text-[#1f1a17]/40 uppercase">agrafer ici</div>
+					<div class="absolute top-1/2 left-6 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[length:--spacing(2)] tracking-[0.4em] whitespace-nowrap text-[#1f1a17]/40 uppercase">{{ _.staple }}</div>
 				</div>
 
 				<div class="[grid-area:num] font-stencil text-[length:--spacing(30)] leading-[0.8] a6-landscape:text-[length:--spacing(20)]">{{ (f < 9 ? '0' : '') + (f + 1) }}</div>

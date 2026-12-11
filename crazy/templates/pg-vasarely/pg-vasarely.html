@@ -9,12 +9,18 @@
 	0.5 mm in A6. The board is about 169 units square; the caption sits below
 	it in portrait and beside it in landscape.
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: { alt: 'Checkerboard swollen by a lens', cells: '529 cells', lens: 'one lens', images: 'zero images', heading: 'Vasarely: 529 cells, one lens, zero images' },
+	fr: { alt: 'Damier déformé par une loupe', cells: '529 cases', lens: 'une loupe', images: 'zéro image', heading: 'Vasarely : 529 cases, une loupe, zéro image' }
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 grid place-content-center place-items-center gap-8 bg-[#e9e4d8] font-sans text-[#1c2541] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.707mm] a6:[--spacing:0.5mm] a3-landscape:grid-flow-col a4-landscape:grid-flow-col a5-landscape:grid-flow-col a6-landscape:grid-flow-col a3-landscape:gap-12 a4-landscape:gap-12 a5-landscape:gap-12 a6-landscape:gap-12">
 	@let n = 23;
 	@let cx = 13.2;
 	@let cy = 9.6;
-	<div class="flex flex-col shadow-[0_calc(var(--spacing)*2)_calc(var(--spacing)*6)_rgb(28_37_65/0.25)]" aria-label="Damier déformé par une loupe">
+	<div class="flex flex-col shadow-[0_calc(var(--spacing)*2)_calc(var(--spacing)*6)_rgb(28_37_65/0.25)]" aria-label="{{ _.alt }}">
 		@for (y of range(n); track y) {
 			@let dy = (y - cy) / 7.5;
 			@let h = 4.4 + 6.8 * max(0, 1 - dy * dy);
@@ -35,7 +41,7 @@
 	</div>
 
 	<div class="text-[length:--spacing(3)] tracking-[0.5em] uppercase a3-landscape:self-end a4-landscape:self-end a5-landscape:self-end a6-landscape:self-end a3-landscape:leading-[2.4] a4-landscape:leading-[2.4] a5-landscape:leading-[2.4] a6-landscape:leading-[2.4] a3-landscape:tracking-[0.4em] a4-landscape:tracking-[0.4em] a5-landscape:tracking-[0.4em] a6-landscape:tracking-[0.4em]">
-		529 cases<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />une loupe<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />zéro image
+		{{ _.cells }}<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />{{ _.lens }}<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />{{ _.images }}
 	</div>
 </div>
 
@@ -44,5 +50,5 @@
 	text, or the engine emits no page at all: an empty div does not count, and
 	a watermark alone does not either.
 -->
-<h1 class="sr-only">Vasarely : 529 cases, une loupe, zéro image</h1>
+<h1 class="sr-only">{{ _.heading }}</h1>
 </div>

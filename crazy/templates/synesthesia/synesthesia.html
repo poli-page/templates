@@ -11,6 +11,12 @@
 
 	The treble clef is drawn in the staff svg (no icon or font needed).
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: { notes: 'C D E F G A B', measures: 'measures', roll: 'Piano roll · the same JSON, seen from the side' },
+	fr: { notes: 'do ré mi fa sol la si', measures: 'mesures', roll: 'Piano roll · le même JSON, vu de côté' }
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div
 	class="relative z-10 flex flex-col font-sans text-[#1b1b22] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
@@ -21,7 +27,7 @@
 		class="poli-header poli-not-first flex justify-between border-b border-[#1b1b22]/10 px-14 pt-8 pb-2 text-[length:--spacing(2.4)] a6:px-9 a6:pt-6 uppercase tracking-[0.35em] text-[#1b1b22]/50"
 	>
 		<span>{{ collection }}</span>
-		<span>do ré mi fa sol la si</span>
+		<span>{{ _.notes }}</span>
 	</div>
 	<div class="poli-footer flex justify-center px-14 pt-2 pb-7 text-[length:--spacing(2.4)] a6:pb-5 text-[#1b1b22]/50">
 		<poli-page-numbers />
@@ -38,7 +44,7 @@
 					</div>
 					<div class="flex flex-wrap justify-between gap-x-4 text-[length:--spacing(2.8)] text-[#1b1b22]/60">
 						<span class="italic">{{ piece.composer }}</span>
-						<span class="font-mono">{{ piece.tempo }} · {{ piece.measures.length }} mesures</span>
+						<span class="font-mono">{{ piece.tempo }} · {{ piece.measures.length }} {{ _.measures }}</span>
 					</div>
 					<div class="mt-3 flex gap-1.2">
 						@for (k of ['C', 'D', 'E', 'F', 'G', 'A', 'B']; track k) {
@@ -195,7 +201,7 @@
 				}
 				<div class="poli-avoid-break mt-8 a3-landscape:mt-4 a4-landscape:mt-4 a5-landscape:mt-4 a6:mt-4">
 					<div class="mb-2 text-[length:--spacing(2.4)] uppercase tracking-[0.35em] text-[#1b1b22]/50">
-						Piano roll · le même JSON, vu de côté
+						{{ _.roll }}
 					</div>
 					@let totalBeats = piece.measures.length * 4;
 					<svg

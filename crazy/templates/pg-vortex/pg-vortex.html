@@ -13,6 +13,12 @@
 	The whole page is a watermark (page 1 only); the caption uses --spacing,
 	set from the short side of the page (0.74 mm in A6 to 1.414 mm in A3).
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: { rings: 'rings', heading: 'Vortex: rings of text around Poli Page' },
+	fr: { rings: 'anneaux', heading: 'Vortex : des anneaux de texte autour de Poli Page' }
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[#111] font-sans [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
 	@let phrase = 'PAGINATION · TAILWIND · TEMPLATES · PDF · ';
@@ -39,7 +45,7 @@
 
 	<!-- Caption: under the vortex in portrait, in the bottom-right corner in landscape. -->
 	<div class="absolute inset-x-0 bottom-10 text-center text-[length:--spacing(2.6)] tracking-[0.6em] text-white/40 uppercase a3-landscape:inset-x-auto a4-landscape:inset-x-auto a5-landscape:inset-x-auto a6-landscape:inset-x-auto a3-landscape:right-8 a4-landscape:right-8 a5-landscape:right-8 a6-landscape:right-8 a3-landscape:bottom-8 a4-landscape:bottom-8 a5-landscape:bottom-8 a6-landscape:bottom-8 a3-landscape:text-right a4-landscape:text-right a5-landscape:text-right a6-landscape:text-right a3-landscape:leading-[2.2] a4-landscape:leading-[2.2] a5-landscape:leading-[2.2] a6-landscape:leading-[2.2] a3-landscape:tracking-[0.3em] a4-landscape:tracking-[0.3em] a5-landscape:tracking-[0.3em] a6-landscape:tracking-[0.3em]">
-		<span class="a6:hidden a5:hidden a3:hidden">10</span><span class="hidden a3:inline">12</span><span class="hidden a5:inline">8</span><span class="hidden a6:inline">6</span> anneaux<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />stringToArray<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />rotate()
+		<span class="a6:hidden a5:hidden a3:hidden">10</span><span class="hidden a3:inline">12</span><span class="hidden a5:inline">8</span><span class="hidden a6:inline">6</span> {{ _.rings }}<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />stringToArray<span class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden a6-landscape:hidden"> · </span><br class="hidden a3-landscape:inline a4-landscape:inline a5-landscape:inline a6-landscape:inline" />rotate()
 	</div>
 </div>
 
@@ -47,5 +53,5 @@
 	The page is the watermark above. The flow still needs one element with
 	text, or the engine emits no page at all (#2159).
 -->
-<h1 class="sr-only">Vortex : des anneaux de texte autour de Poli Page</h1>
+<h1 class="sr-only">{{ _.heading }}</h1>
 </div>

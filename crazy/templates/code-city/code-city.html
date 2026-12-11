@@ -19,6 +19,12 @@
 	Drawing the lots row by row paints the nearer boxes last. List the tall
 	buildings first in the data so they stand at the back.
 -->
+<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+@let labels = {
+	en: { moonLink: 'the moon is a link', buildings: 'buildings', barcodes: 'hundreds of barcodes', scan: 'scan a facade', cityOf: 'Isometric city of', cityAlt: 'a city of barcodes' },
+	fr: { moonLink: 'la lune est un lien', buildings: 'immeubles', barcodes: 'des centaines de codes-barres', scan: 'scannez une façade', cityOf: 'Ville isométrique de', cityAlt: 'une ville de codes-barres' }
+};
+@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#050818_0%,#0d1638_45%,#2a2456_78%,#3d2d5e_100%)] font-mono text-white [--spacing:1mm] [--t:1mm] a3:[--spacing:1.414mm] a3:[--t:1.414mm] a5:[--spacing:0.707mm] a5:[--t:0.86mm] a6:[--spacing:0.5mm] a6:[--t:0.74mm]">
 	<!-- Stars, by modulo, over the whole page. -->
@@ -38,7 +44,7 @@
 		<div class="flex size-[calc(var(--t)*30)] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_35%,#fffbe8,#efe6c4_70%,#d9cfa8)] drop-shadow-[0_0_calc(var(--t)*7)_rgb(244_239_216/0.55)]">
 			<poli-qr value="{{ moon }}" level="H" class="size-[calc(var(--t)*17)] text-[#1a1d33]" />
 		</div>
-		<div class="mt-2 text-[length:calc(var(--t)*2)] tracking-[0.3em] text-white/50 uppercase">la lune est un lien</div>
+		<div class="mt-2 text-[length:calc(var(--t)*2)] tracking-[0.3em] text-white/50 uppercase">{{ _.moonLink }}</div>
 	</div>
 
 	<div class="absolute inset-0 grid px-10 pt-10 pb-8 [grid-template-rows:auto_minmax(0,1fr)_auto] a3-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a4-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a5-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a6-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a3-landscape:[grid-template-columns:minmax(0,1fr)_auto] a4-landscape:[grid-template-columns:minmax(0,1fr)_auto] a5-landscape:[grid-template-columns:minmax(0,1fr)_auto] a6-landscape:[grid-template-columns:minmax(0,1fr)_auto] a3-landscape:gap-x-6 a4-landscape:gap-x-6 a5-landscape:gap-x-6 a6-landscape:gap-x-6 a3-landscape:pt-9 a4-landscape:pt-9 a5-landscape:pt-9 a6-landscape:pt-9">
@@ -58,7 +64,7 @@
 		@let W = 0.866 * (cols + rows) * L;
 		@let H = Y0 + 0.5 * (cols + rows) * L + 4;
 		<div class="flex items-end justify-center self-end [--c:var(--spacing)] a3-landscape:col-start-2 a4-landscape:col-start-2 a5-landscape:col-start-2 a6-landscape:col-start-2 a3-landscape:row-span-3 a4-landscape:row-span-3 a5-landscape:row-span-3 a6-landscape:row-span-3 a3-landscape:row-start-1 a4-landscape:row-start-1 a5-landscape:row-start-1 a6-landscape:row-start-1 a3-landscape:self-center a4-landscape:self-center a5-landscape:self-center a6-landscape:self-center a5-portrait:[--c:calc(var(--spacing)*0.9)] a6-portrait:[--c:calc(var(--spacing)*0.86)] a3-landscape:[--c:calc(var(--spacing)*0.9)] a4-landscape:[--c:calc(var(--spacing)*0.9)] a5-landscape:[--c:calc(var(--spacing)*0.9)] a6-landscape:[--c:calc(var(--spacing)*0.9)]">
-			<div class="relative w-[calc(var(--c)*{{ W }})] h-[calc(var(--c)*{{ H }})] shrink-0" role="img" aria-label="Ville isométrique de {{ n }} immeubles">
+			<div class="relative w-[calc(var(--c)*{{ W }})] h-[calc(var(--c)*{{ H }})] shrink-0" role="img" aria-label="{{ _.cityOf }} {{ n }} {{ _.buildings }}">
 				<!-- Ground: a slab with lit streets between the lots, and parks. -->
 				<svg viewBox="{{ -X0 }} {{ -Y0 }} {{ W }} {{ H }}" class="absolute inset-0 block size-full overflow-visible" aria-hidden="true">
 					@let gx0 = 0;
@@ -139,7 +145,7 @@
 					</div>
 				}
 			</div>
-			<div class="text-right a5-portrait:hidden a6-portrait:hidden a3-landscape:mt-5 a4-landscape:mt-5 a5-landscape:mt-5 a6-landscape:mt-5 a3-landscape:text-left a4-landscape:text-left a5-landscape:text-left a6-landscape:text-left">{{ buildings.length }} immeubles · des centaines de codes-barres<br />scannez une façade</div>
+			<div class="text-right a5-portrait:hidden a6-portrait:hidden a3-landscape:mt-5 a4-landscape:mt-5 a5-landscape:mt-5 a6-landscape:mt-5 a3-landscape:text-left a4-landscape:text-left a5-landscape:text-left a6-landscape:text-left">{{ buildings.length }} {{ _.buildings }} · {{ _.barcodes }}<br />{{ _.scan }}</div>
 		</div>
 	</div>
 </div>
@@ -148,5 +154,5 @@
 	The page is the watermark above. The flow still needs one element with
 	text, or the engine emits no page at all (#2159).
 -->
-<h1 class="sr-only">{{ title }} : une ville de codes-barres</h1>
+<h1 class="sr-only">{{ title }}: {{ _.cityAlt }}</h1>
 </div>

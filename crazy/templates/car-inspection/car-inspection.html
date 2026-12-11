@@ -21,8 +21,33 @@
 	class="relative z-10 flex flex-col font-sans text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
 	@let palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
-	@let words =
-		{ ok: 'Conforme', watch: 'À surveiller', repair: 'À réparer', replaced: 'Remplacé', unknown: 'Non contrôlé' };
+	<!-- Labels in English and French, picked by the document locale (English otherwise). -->
+	@let labels = {
+		en: {
+			words: { ok: 'Compliant', watch: 'To monitor', repair: 'To repair', replaced: 'Replaced', unknown: 'Not checked' },
+			report: 'Inspection report',
+			wearMap: 'wear map',
+			partStatus: 'part status',
+			battery: 'BATTERY 82 kWh',
+			noWear: '0 % wear',
+			part: 'Part',
+			wear: 'Wear',
+			inspectedBy: 'Inspected by'
+		},
+		fr: {
+			words: { ok: 'Conforme', watch: 'À surveiller', repair: 'À réparer', replaced: 'Remplacé', unknown: 'Non contrôlé' },
+			report: 'Rapport d\'inspection',
+			wearMap: 'carte d’usure',
+			partStatus: 'état des pièces',
+			battery: 'BATTERIE 82 kWh',
+			noWear: '0 % usure',
+			part: 'Pièce',
+			wear: 'Usure',
+			inspectedBy: 'Inspecté par'
+		}
+	};
+	@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+	@let words = _.words;
 	@let icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
 	<!--
 		Each part: its outline (d), the point its callout starts from (lx, ly),
@@ -112,7 +137,7 @@
 	>
 		<div>
 			<div class="text-[length:--spacing(2.6)] tracking-[0.4em] text-white/50 uppercase">
-				Rapport d'inspection · {{ heat ? 'carte d’usure' : 'état des pièces' }}
+				{{ _.report }} · {{ heat ? _.wearMap : _.partStatus }}
 			</div>
 			<div class="mt-1 text-[length:--spacing(8)] leading-none font-extrabold">{{ vehicle.model }}</div>
 		</div>
@@ -182,7 +207,7 @@
 							<line x1="28" y1="325" x2="172" y2="325" />
 						</g>
 						<text x="100" y="224" text-anchor="middle" fill="#3d6fd9" font-size="6.5" class="font-mono">
-							BATTERIE 82 kWh
+							{{ _.battery }}
 						</text>
 					}
 					@if (options.callouts) {
@@ -223,7 +248,7 @@
 						class="h-3 rounded-full bg-[linear-gradient(90deg,oklch(0.66_0.17_150),oklch(0.66_0.17_85),oklch(0.66_0.17_25))]"
 					></div>
 					<div class="mt-1 flex justify-between">
-						<span>0 % usure</span>
+						<span>{{ _.noWear }}</span>
 						<span>100 %</span>
 					</div>
 				</div>
@@ -251,8 +276,8 @@
 						class="border-b border-[#16181d]/30 text-left text-[length:--spacing(2.2)] tracking-[0.2em] text-[#16181d]/60 uppercase"
 					>
 						<th class="w-5 pb-1.5"></th>
-						<th class="pr-3 pb-1.5 font-normal">Pièce</th>
-						<th class="pb-1.5 font-normal">Usure</th>
+						<th class="pr-3 pb-1.5 font-normal">{{ _.part }}</th>
+						<th class="pb-1.5 font-normal">{{ _.wear }}</th>
 						<th class="w-11 pb-1.5 text-right font-normal">%</th>
 					</tr>
 				</thead>
@@ -299,7 +324,7 @@
 	>
 		<poli-barcode value="{{ vehicle.vin }}" format="code128" class="h-13 w-70 a5:h-11 a6:h-11 a6:w-50" />
 		<div class="text-center text-[length:--spacing(2.4)] text-[#16181d]/60">
-			Inspecté par {{ vehicle.inspector }}
+			{{ _.inspectedBy }} {{ vehicle.inspector }}
 			<br />
 			{{ formatDateTime(vehicle.inspectedAt, 'long', 'short') }}
 		</div>
