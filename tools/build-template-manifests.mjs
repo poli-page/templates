@@ -54,7 +54,16 @@ const CONFIG = {
 						'Set the locale to fr-FR and the currency to EUR: dates and amounts follow the French conventions.',
 					],
 				},
-				contract: 'Formal contract with signature block',
+				contract: {
+					description: 'Formal contract with signature block',
+					suggestions: [
+						'Add a paragraph to an article: the text flows onto the next page and an article title never ends a page.',
+						'Remove contract.annexes: the annexes page disappears and the signatures follow the last article.',
+						'Switch to A6 portrait: the header, the party cards and the signature blocks stack in one column.',
+						'Change contract.date: the effective date is written out in full in the document language.',
+						'Rename a party in provider or client: the party card, the signature block and the footer all follow.',
+					],
+				},
 				report: 'Multi-page business report',
 				certificate: 'A5 landscape achievement certificate',
 				'delivery-note': 'Delivery note with itemized table',
