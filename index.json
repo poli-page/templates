@@ -68,16 +68,41 @@
             "Add a deduction with a new category: a category row appears above it, with the icon set in deductionCategories.",
             "Switch to A6 portrait: the cards stack and the hours and rate move under each earning.",
             "Compare A4 and Letter: the statement keeps to one page in both.",
-            "Set the locale to fr-FR: amounts, rates and dates switch to French conventions."
+            "Set the locale to fr-FR: a watermark warns that this US statement expects en-US."
+          ]
+        },
+        {
+          "name": "bulletin-de-paie",
+          "description": "French pay slip (bulletin de paie), written in French",
+          "suggestions": [
+            "Change the hours of the first line in remuneration: gross pay, net pay and total cost follow.",
+            "Add a contribution with a new rubrique: a heading row appears above it and the totals follow.",
+            "Change impot.taux: the withholding tax and the net paid are computed again.",
+            "Switch to A6 portrait: bases and rates fold away, the amounts stay readable.",
+            "Set the locale to en-US: a watermark warns that this French pay slip expects fr-FR."
           ]
         },
         {
           "name": "cerfa-15776",
-          "description": "Official French CERFA 15776 form"
+          "description": "Official French CERFA 15776 form, A4 portrait, in French",
+          "suggestions": [
+            "Change the vehicle registration number in the data: each character lands in its own box.",
+            "Look at page 2: the same form, marked as the new owner’s copy.",
+            "Change the seller’s name and address: both copies follow.",
+            "Switch to Letter: a watermark warns that the form is drawn for A4 portrait.",
+            "Set the locale to en-US: the watermark appears on every format."
+          ]
         },
         {
           "name": "form-w9",
-          "description": "IRS Form W-9 replica, US Letter, six pages"
+          "description": "IRS Form W-9 replica, US Letter portrait, six pages",
+          "suggestions": [
+            "Change the taxpayer identification number: each digit lands in its own box.",
+            "Change the name and the address in the data: the form fills in as typed.",
+            "Scroll to pages 2 to 6: the IRS instructions follow the form, as on the official PDF.",
+            "Switch to A4: a watermark warns that the form is drawn for US Letter portrait.",
+            "Set the locale to fr-FR: the watermark appears on every format."
+          ]
         }
       ]
     },

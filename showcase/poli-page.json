@@ -154,6 +154,13 @@
 			"orientation": "portrait"
 		},
 		{
+			"name": "bulletin-de-paie",
+			"template": "bulletin-de-paie.html",
+			"mock": "bulletin-de-paie.json",
+			"format": "A4",
+			"orientation": "portrait"
+		},
+		{
 			"name": "cerfa-15776",
 			"template": "cerfa-15776.html",
 			"mock": "cerfa-15776.json",

@@ -1,0 +1,57 @@
+{
+  "template": {
+    "name": "bulletin-de-paie",
+    "template": "bulletin-de-paie.html",
+    "mock": "bulletin-de-paie.json",
+    "format": "A4",
+    "orientation": "portrait"
+  },
+  "images": [],
+  "fonts": [
+    {
+      "family": "DM Sans",
+      "src": "fonts/dm-sans-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "DM Sans",
+      "src": "fonts/dm-sans-latin.woff2",
+      "weight": 500
+    },
+    {
+      "family": "DM Sans",
+      "src": "fonts/dm-sans-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "DM Sans",
+      "src": "fonts/dm-sans-latin.woff2",
+      "weight": 700
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 500
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 600
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 700
+    },
+    {
+      "family": "Sora",
+      "src": "fonts/sora-latin.woff2",
+      "weight": 800
+    }
+  ]
+}

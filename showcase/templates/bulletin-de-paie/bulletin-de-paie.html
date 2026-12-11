@@ -1,0 +1,289 @@
+<!--
+  Bulletin de paie français, rédigé en français (pas une traduction).
+
+  Montants : le salaire brut, les totaux de cotisations, le net à payer,
+  l'impôt prélevé à la source, le net payé et le coût global sont calculés
+  à partir des lignes ; les cumuls annuels et les informations fiscales
+  viennent des données.
+
+  Locale : les montants et les dates suivent la locale du document. Sous une
+  autre locale que fr-FR, un filigrane le signale.
+
+  Échelle : l'unité d'espacement Tailwind (--spacing) est fixée par format sur
+  la racine, et les tailles de texte la suivent (`text-[length:--spacing(2.25)]`).
+  Petits formats : la part patronale perd sa base et son taux en A5 portrait,
+  la part salariale aussi en A6 portrait (colonnes repliées avec
+  `cell-dropped`, voir le tailwind.css de la collection).
+-->
+@let brut = sum(remuneration, 'aPayer') - sum(remuneration, 'aDeduire');
+@let totalSalarial = sum(cotisations, 'aDeduire');
+@let totalPatronal = sum(cotisations, 'chargePatronale');
+@let totalDu = brut - totalSalarial;
+@let netAvantImpot = totalDu - acompte.montant;
+@let impotPreleve = round(impot.base * impot.taux / 100, 2);
+@let netPaye = netAvantImpot - impotPreleve;
+@let coutGlobal = brut + totalPatronal;
+@let num = 'text-right tabular-nums whitespace-nowrap';
+@let th = 'font-display font-semibold text-[length:--spacing(2)] uppercase tracking-wide whitespace-nowrap';
+@let small = 'a5-portrait:cell-dropped a6:cell-dropped';
+@let tiny = 'a6-portrait:cell-dropped';
+
+<div
+  class="flex flex-col font-sans text-ledger text-[length:--spacing(2.5)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+>
+  @if (poli.locale !== 'fr-FR') {
+    <div class="poli-watermark absolute inset-0 flex items-center justify-center">
+      <div class="-rotate-30 flex flex-col items-center gap-1 text-red-600/30">
+        <span class="font-display font-extrabold text-[length:--spacing(9)]">Locale attendue : fr-FR</span>
+        <span class="font-display font-semibold text-[length:--spacing(3.5)]">Montants et dates formatés pour {{ poli.locale }}</span>
+      </div>
+    </div>
+  }
+
+  <!-- En-tête de la première page : employeur, titre, période -->
+  <header class="poli-header poli-first">
+    <div class="flex items-start justify-between gap-6 px-8 pt-5 pb-3 a6:px-5 a6:pt-4 border-b-2 border-ledger">
+      <div class="flex flex-col gap-0.5">
+        <span class="font-display font-bold text-[length:--spacing(4)]">{{ employeur.nom }}</span>
+        <span>{{ employeur.adresse }}, {{ employeur.ville }}</span>
+        <span class="text-slate-500">SIRET {{ employeur.siret }} · NAF {{ employeur.naf }}</span>
+        <span class="text-slate-500">URSSAF {{ employeur.urssaf }}</span>
+      </div>
+      <div class="flex flex-col items-end gap-0.5 text-right">
+        <span class="font-display font-extrabold uppercase tracking-widest text-ledger-accent text-[length:--spacing(4.5)]">Bulletin de paie</span>
+        <span class="font-display font-semibold text-[length:--spacing(3.5)] capitalize">{{ formatDate(periode.debut, 'MMMM yyyy') }}</span>
+        <span class="text-slate-500">du {{ formatDate(periode.debut, 'dd/MM/yyyy') }} au {{ formatDate(periode.fin, 'dd/MM/yyyy') }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- En-tête des pages suivantes -->
+  <header class="poli-header poli-not-first">
+    <div class="flex items-center justify-between gap-4 px-8 py-1.5 a6:px-5 bg-ledger text-white text-[length:--spacing(2.25)]">
+      <span class="font-display font-bold truncate">{{ employeur.nom }}</span>
+      <span class="a6-portrait:hidden">{{ salarie.civilite }} {{ salarie.nom }}</span>
+      <span class="whitespace-nowrap capitalize">{{ formatDate(periode.debut, 'MMMM yyyy') }}</span>
+    </div>
+  </header>
+
+  <footer class="poli-footer flex items-center justify-between gap-4 px-8 py-2 a6:px-5 border-t border-slate-200 text-[length:--spacing(2)] text-slate-500">
+    <span class="italic">Dans votre intérêt, et pour vous aider à faire valoir vos droits, conservez ce bulletin de paie sans limitation de durée. Informations : service-public.fr</span>
+    <span class="whitespace-nowrap font-semibold text-ledger"><poli-page-numbers /></span>
+  </footer>
+
+  <main class="flex-1 flex flex-col gap-3 px-8 py-3 a6:px-5 a6:py-3 a6:gap-3">
+    <!-- Salarié -->
+    <section class="poli-avoid-break grid grid-cols-[1fr_auto] gap-6 a6-portrait:grid-cols-1 a6:gap-3">
+      <dl class="grid grid-cols-[auto_1fr_auto_1fr] gap-x-3 gap-y-0.5 a5-portrait:grid-cols-[auto_1fr] a6-portrait:grid-cols-[auto_1fr] items-baseline">
+        @for (row of [
+          ['Matricule', salarie.matricule], ['N° de sécurité sociale', salarie.numeroSecu],
+          ['Emploi', salarie.emploi], ['Statut', salarie.statut],
+          ['Position', salarie.position], ['Coefficient', salarie.coefficient],
+          ['Entrée', formatDate(salarie.entree, 'dd/MM/yyyy')], ['Ancienneté', salarie.anciennete],
+        ]; track row[0]) {
+          <dt class="text-slate-500 whitespace-nowrap">{{ row[0] }}</dt>
+          <dd class="font-medium">{{ row[1] }}</dd>
+        }
+        <dt class="text-slate-500 whitespace-nowrap">Convention</dt>
+        <dd class="col-span-3 a5-portrait:col-span-1 a6-portrait:col-span-1 font-medium">{{ employeur.convention }}</dd>
+      </dl>
+      <address class="not-italic self-start min-w-52 a6-portrait:min-w-0 px-5 py-3 rounded-lg bg-ledger-soft text-[length:--spacing(2.75)]">
+        <span class="block font-display font-semibold">{{ salarie.civilite }} {{ salarie.nom }}</span>
+        <span class="block">{{ salarie.adresse }}</span>
+        <span class="block">{{ salarie.ville }}</span>
+      </address>
+    </section>
+
+    <!-- Éléments de paie -->
+    <table class="w-full border-collapse leading-tight text-[length:--spacing(2.25)]">
+      <thead class="poli-table-header">
+        <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-1.5">
+          <th class="{{ th }} text-left">Éléments de paie</th>
+          <th class="{{ th }} {{ tiny }} text-right ">Base</th>
+          <th class="{{ th }} {{ tiny }} text-right ">Taux</th>
+          <th class="{{ th }} text-right ">À déduire</th>
+          <th class="{{ th }} text-right ">À payer</th>
+          <th class="{{ th }} {{ small }} text-right bg-ledger-accent">Base pat.</th>
+          <th class="{{ th }} {{ small }} text-right bg-ledger-accent">Taux pat.</th>
+          <th class="{{ th }} text-right bg-ledger-accent">Charges pat.</th>
+        </tr>
+      </thead>
+      <tbody class="[&>tr>td]:py-px [&>tr>td]:px-1.5">
+        <!-- Rémunération -->
+        @for (ligne of remuneration; track ligne.libelle) {
+          <tr class="{{ ligne.sousTotal ? 'font-semibold border-b border-slate-200' : '' }}">
+            <td>{{ ligne.libelle }}</td>
+            <td class="{{ num }} {{ tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
+            <td class="{{ num }} {{ tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
+            <td class="{{ num }}">{{ ligne.aDeduire ? formatNumber(ligne.aDeduire, 2) : '' }}</td>
+            <td class="{{ num }}">{{ ligne.aPayer ? formatNumber(ligne.aPayer, 2) : ligne.sousTotal ? formatNumber(ligne.sousTotal, 2) : '' }}</td>
+            <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          </tr>
+        }
+        <tr class="font-display font-bold bg-ledger-soft text-[length:--spacing(2.5)]">
+          <td>Salaire brut</td>
+          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
+          <td class="{{ num }}">{{ formatNumber(brut, 2) }}</td>
+          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+
+        <!-- Cotisations et contributions -->
+        @for (ligne of cotisations; track ligne.libelle) {
+          @let nouvelleRubrique = $index === 0 || ligne.rubrique !== cotisations[$index - 1].rubrique;
+          @if (nouvelleRubrique && ligne.rubrique !== ligne.libelle) {
+            <tr class="poli-title">
+              <td colspan="8" class="pt-1! font-display font-semibold text-ledger-accent">{{ ligne.rubrique }}</td>
+            </tr>
+          }
+          <tr>
+            <td class="{{ ligne.rubrique !== ligne.libelle ? 'pl-4!' : 'pt-1! font-display font-semibold text-ledger-accent' }}">{{ ligne.libelle }}</td>
+            <td class="{{ num }} {{ tiny }}">{{ ligne.base ? formatNumber(ligne.base, 2) : '' }}</td>
+            <td class="{{ num }} {{ tiny }}">{{ ligne.taux ? formatNumber(ligne.taux, 4) : '' }}</td>
+            <td class="{{ num }}">{{ ligne.aDeduire ? formatNumber(ligne.aDeduire, 2) : '' }}</td>
+            <td></td>
+            <td class="{{ num }} {{ small }} text-slate-500">{{ ligne.basePatronale ? formatNumber(ligne.basePatronale, 2) : '' }}</td>
+            <td class="{{ num }} {{ small }} text-slate-500">{{ ligne.tauxPatronal ? formatNumber(ligne.tauxPatronal, 4) : '' }}</td>
+            <td class="{{ num }} text-slate-500">{{ ligne.chargePatronale ? formatNumber(ligne.chargePatronale, 2) : '' }}</td>
+          </tr>
+        }
+        <tr class="font-display font-bold bg-ledger-soft text-[length:--spacing(2.5)]">
+          <td>Total des cotisations et contributions</td>
+          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td>
+          <td class="{{ num }}">{{ formatNumber(totalSalarial, 2) }}</td>
+          <td></td>
+          <td class="{{ small }}"></td><td class="{{ small }}"></td>
+          <td class="{{ num }}">{{ formatNumber(totalPatronal, 2) }}</td>
+        </tr>
+
+        <!-- Informations fiscales et sociales, net -->
+        @for (info of informations; track info.libelle) {
+          <tr class="text-slate-500">
+            <td class="{{ $first ? 'pt-1!' : '' }}">
+              {{ info.libelle }}
+              <span class="hidden a6-portrait:inline">: {{ formatNumber(info.montant, 2) }}</span>
+            </td>
+            <td class="{{ num }} {{ tiny }}">{{ formatNumber(info.montant, 2) }}</td>
+            <td class="{{ tiny }}"></td><td></td><td></td>
+            <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+          </tr>
+        }
+        <tr class="font-semibold">
+          <td class="pt-1!">Total dû</td>
+          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
+          <td class="{{ num }} pt-1!">{{ formatNumber(totalDu, 2) }}</td>
+          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+        <tr>
+          <td>{{ acompte.libelle }}</td>
+          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td>
+          <td class="{{ num }}">{{ formatNumber(acompte.montant, 2) }}</td>
+          <td></td><td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+        <tr class="poli-avoid-break font-display font-bold text-[length:--spacing(3)] border-t-2 border-ledger">
+          <td class="py-1!">Net à payer avant impôt sur le revenu</td>
+          <td class="{{ tiny }}"></td><td class="{{ tiny }}"></td><td></td>
+          <td class="{{ num }} py-1!">{{ formatNumber(netAvantImpot, 2) }}</td>
+          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+        <tr class="text-slate-500">
+          <td>
+            dont évolution de la rémunération liée à la suppression des cotisations chômage et maladie
+            <span class="hidden a6-portrait:inline">: {{ formatNumber(evolutionRemuneration, 2) }}</span>
+          </td>
+          <td class="{{ num }} {{ tiny }}">{{ formatNumber(evolutionRemuneration, 2) }}</td>
+          <td class="{{ tiny }}"></td><td></td><td></td>
+          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+        <tr>
+          <td class="pt-1!">
+            Impôt sur le revenu prélevé à la source, taux personnalisé
+            <span class="hidden a6-portrait:inline">: {{ formatNumber(impot.taux, 2) }} % de {{ formatNumber(impot.base, 2) }}</span>
+          </td>
+          <td class="{{ num }} {{ tiny }} pt-1!">{{ formatNumber(impot.base, 2) }}</td>
+          <td class="{{ num }} {{ tiny }} pt-1!">{{ formatNumber(impot.taux, 4) }}</td>
+          <td class="{{ num }} pt-1!">{{ formatNumber(impotPreleve, 2) }}</td>
+          <td></td><td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+        <tr class="text-slate-500">
+          <td>
+            Impôt sur le revenu : cumul annuel prélevé
+            <span class="hidden a6-portrait:inline">: {{ formatNumber(impot.cumulAnnuel, 2) }}</span>
+          </td>
+          <td class="{{ num }} {{ tiny }}">{{ formatNumber(impot.cumulAnnuel, 2) }}</td>
+          <td class="{{ tiny }}"></td><td></td><td></td>
+          <td class="{{ small }}"></td><td class="{{ small }}"></td><td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Cumuls -->
+    @let mensuel = cumuls.mensuel;
+    @let annuel = cumuls.annuel;
+    <table class="poli-avoid-break w-full border-collapse text-[length:--spacing(2.25)]">
+      <thead>
+        <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-1.5">
+          <th class="{{ th }} text-left"></th>
+          <th class="{{ th }} text-right">Heures</th>
+          <th class="{{ th }} {{ tiny }} text-right">Heures sup.</th>
+          <th class="{{ th }} text-right">Brut</th>
+          <th class="{{ th }} {{ small }} text-right">Plafond S.S.</th>
+          <th class="{{ th }} text-right">Net imposable</th>
+          <th class="{{ th }} {{ tiny }} text-right">Ch. patronales</th>
+          <th class="{{ th }} text-right">Coût global</th>
+          <th class="{{ th }} {{ small }} text-right">Allègements</th>
+        </tr>
+      </thead>
+      <tbody class="[&>tr>td]:py-0.5 [&>tr>td]:px-1.5">
+        @for (row of [
+          { label: 'Mensuel', heures: mensuel.heures, heuresSup: mensuel.heuresSup, brut: brut, plafond: mensuel.plafondSecu, netImposable: mensuel.netImposable, charges: totalPatronal, cout: coutGlobal, allegements: mensuel.allegements },
+          { label: 'Annuel', heures: annuel.heures, heuresSup: annuel.heuresSup, brut: annuel.brut, plafond: annuel.plafondSecu, netImposable: annuel.netImposable, charges: annuel.chargesPatronales, cout: annuel.coutGlobal, allegements: annuel.allegements },
+        ]; track row.label) {
+          <tr class="border-b border-slate-200">
+            <td class="font-display font-semibold">{{ row.label }}</td>
+            <td class="{{ num }}">{{ formatNumber(row.heures, 2) }}</td>
+            <td class="{{ num }} {{ tiny }}">{{ formatNumber(row.heuresSup, 2) }}</td>
+            <td class="{{ num }}">{{ formatNumber(row.brut, 2) }}</td>
+            <td class="{{ num }} {{ small }}">{{ formatNumber(row.plafond, 2) }}</td>
+            <td class="{{ num }}">{{ formatNumber(row.netImposable, 2) }}</td>
+            <td class="{{ num }} {{ tiny }}">{{ formatNumber(row.charges, 2) }}</td>
+            <td class="{{ num }}">{{ formatNumber(row.cout, 2) }}</td>
+            <td class="{{ num }} {{ small }}">{{ formatNumber(row.allegements, 2) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <!-- Congés et net payé -->
+    <section class="poli-avoid-break grid grid-cols-[auto_1fr] gap-4 a6-portrait:grid-cols-1">
+      <table class="border-collapse text-[length:--spacing(2.25)]">
+        <thead>
+          <tr class="bg-ledger text-white [&>th]:py-1 [&>th]:px-2">
+            <th class="{{ th }} text-left">Congés</th>
+            @for (c of conges; track c.periode) {
+              <th class="{{ th }} text-right">{{ c.periode }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody class="[&>tr>td]:py-0.5 [&>tr>td]:px-2">
+          <tr class="border-b border-slate-200">
+            <td>Acquis</td>
+            @for (c of conges; track c.periode) { <td class="{{ num }}">{{ formatNumber(c.acquis, 2) }}</td> }
+          </tr>
+          <tr class="border-b border-slate-200">
+            <td>Pris</td>
+            @for (c of conges; track c.periode) { <td class="{{ num }}">{{ formatNumber(c.pris, 2) }}</td> }
+          </tr>
+          <tr class="font-semibold">
+            <td>Solde</td>
+            @for (c of conges; track c.periode) { <td class="{{ num }}">{{ formatNumber(c.acquis - c.pris, 2) }}</td> }
+          </tr>
+        </tbody>
+      </table>
+      <div class="flex flex-col items-end justify-center gap-1 px-5 py-3 rounded-lg bg-ledger text-white">
+        <span class="font-display uppercase tracking-widest text-[length:--spacing(2.25)] text-white/70">Net payé</span>
+        <span class="font-display font-extrabold text-[length:--spacing(6)] tabular-nums">{{ formatMoney(netPaye, 'EUR') }}</span>
+        <span class="text-[length:--spacing(2.25)] text-white/70">Paiement le {{ formatDate(paiement.date, 'dd/MM/yyyy') }} par {{ paiement.mode.toLowerCase() }}</span>
+      </div>
+    </section>
+  </main>
+</div>

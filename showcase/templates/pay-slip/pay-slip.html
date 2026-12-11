@@ -13,6 +13,9 @@
   (collapsed with `cell-dropped`, see the collection's tailwind.css).
 
   Gross pay, the deduction totals and net pay are computed from the lines.
+
+  Locale: amounts and dates follow the document locale. Under any locale but
+  en-US, a watermark says so.
 -->
 @let currency = payslip.currency;
 @let grossPay = sum(payslip.earnings, 'amount');
@@ -25,6 +28,15 @@
 <div
   class="flex flex-col font-sans text-slate-700 text-[length:--spacing(2.75)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
+  @if (poli.locale !== 'en-US') {
+    <div class="poli-watermark absolute inset-0 flex items-center justify-center">
+      <div class="-rotate-30 flex flex-col items-center gap-1 text-red-600/30">
+        <span class="font-display font-extrabold text-[length:--spacing(9)]">Expected locale: en-US</span>
+        <span class="font-display font-semibold text-[length:--spacing(3.5)]">Amounts and dates formatted for {{ poli.locale }}</span>
+      </div>
+    </div>
+  }
+
   <!-- First-page header: company banner -->
   <header class="poli-header poli-first">
     <div class="bg-forest flex items-stretch justify-between gap-4">

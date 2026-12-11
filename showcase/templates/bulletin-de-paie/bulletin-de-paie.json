@@ -1,0 +1,73 @@
+{
+  "locale": "fr-FR",
+  "data": {
+    "employeur": {
+      "nom": "Studio Verlaine Conseil",
+      "adresse": "12 rue des Tanneurs",
+      "ville": "78000 Versailles",
+      "siret": "912 345 678 00014",
+      "naf": "6209Z",
+      "urssaf": "117 000 009 876 543 210",
+      "convention": "Bureaux d’études techniques (Syntec)"
+    },
+    "salarie": {
+      "civilite": "Madame",
+      "nom": "Camille Ferrand",
+      "adresse": "8 avenue des Lilas",
+      "ville": "78120 Rambouillet",
+      "matricule": "00004",
+      "numeroSecu": "2 89 04 78 123 456 12",
+      "emploi": "Assistante administrative",
+      "statut": "Employé",
+      "position": "1.1",
+      "coefficient": 230,
+      "entree": "2022-12-05",
+      "anciennete": "8 mois"
+    },
+    "periode": { "debut": "2023-08-01", "fin": "2023-08-31" },
+    "remuneration": [
+      { "libelle": "Salaire de base", "base": 151.67, "taux": 13.8462, "aPayer": 2100.06 },
+      { "libelle": "Heures mensuelles majorées 25 %", "base": 17.33, "taux": 17.3078, "aPayer": 299.94 },
+      { "libelle": "Sous-total salaire de base", "base": 169, "sousTotal": 2400 },
+      { "libelle": "Congés payés pris du 14/08 au 31/08 (15 jours)", "base": -15, "taux": 92.3077, "aDeduire": 1384.62 },
+      { "libelle": "Indemnité de congés payés (15 jours)", "aPayer": 1399.39 }
+    ],
+    "cotisations": [
+      { "rubrique": "Santé", "libelle": "Sécurité sociale - Maladie, maternité, invalidité, décès", "basePatronale": 2414.77, "tauxPatronal": 7, "chargePatronale": 169.03 },
+      { "rubrique": "Santé", "libelle": "Complémentaire - Incapacité, invalidité, décès", "base": 2414.77, "taux": 0.37, "aDeduire": 8.93, "basePatronale": 2414.77, "tauxPatronal": 0.37, "chargePatronale": 8.93 },
+      { "rubrique": "Santé", "libelle": "Complémentaire - Santé", "chargePatronale": 188.5 },
+      { "rubrique": "Accidents du travail et maladies professionnelles", "libelle": "Accidents du travail et maladies professionnelles", "basePatronale": 2414.77, "tauxPatronal": 1.19, "chargePatronale": 28.74 },
+      { "rubrique": "Retraite", "libelle": "Sécurité sociale plafonnée", "base": 2414.77, "taux": 6.9, "aDeduire": 166.62, "basePatronale": 2414.77, "tauxPatronal": 8.55, "chargePatronale": 206.46 },
+      { "rubrique": "Retraite", "libelle": "Sécurité sociale déplafonnée", "base": 2414.77, "taux": 0.4, "aDeduire": 9.66, "basePatronale": 2414.77, "tauxPatronal": 1.9, "chargePatronale": 45.88 },
+      { "rubrique": "Retraite", "libelle": "Complémentaire tranche 1", "base": 2414.77, "taux": 4.01, "aDeduire": 96.84, "basePatronale": 2414.77, "tauxPatronal": 6.01, "chargePatronale": 145.13 },
+      { "rubrique": "Famille", "libelle": "Allocations familiales", "basePatronale": 2414.77, "tauxPatronal": 3.45, "chargePatronale": 83.31 },
+      { "rubrique": "Assurance chômage", "libelle": "Assurance chômage", "basePatronale": 2414.77, "tauxPatronal": 4.2, "chargePatronale": 101.42 },
+      { "rubrique": "Cotisations conventionnelles", "libelle": "Contribution ADESATT", "basePatronale": 2414.77, "tauxPatronal": 0.02, "chargePatronale": 0.48 },
+      { "rubrique": "Autres contributions dues par l’employeur", "libelle": "Autres contributions dues par l’employeur", "basePatronale": 2414.77, "tauxPatronal": 1.696, "chargePatronale": 40.95 },
+      { "rubrique": "CSG et CRDS", "libelle": "CSG déductible de l’impôt sur le revenu", "base": 2569.94, "taux": 6.8, "aDeduire": 174.76 },
+      { "rubrique": "CSG et CRDS", "libelle": "CSG/CRDS non déductible de l’impôt sur le revenu", "base": 2569.94, "taux": 2.9, "aDeduire": 74.53 },
+      { "rubrique": "Exonérations", "libelle": "Exonérations de cotisations employeur", "chargePatronale": -397.44 },
+      { "rubrique": "Exonérations", "libelle": "Exonération sociale sur heures supplémentaires", "base": 299.94, "taux": -11.31, "aDeduire": -33.92 }
+    ],
+    "informations": [
+      { "libelle": "Réintégration fiscale", "montant": 188.5 },
+      { "libelle": "Exonération sur HC/HS/RTT : montant net fiscal", "montant": 279.9 },
+      { "libelle": "Exonération sur HC/HS/RTT : montant brut déclaré", "montant": 299.94 },
+      { "libelle": "Exonération sur HC/HS/RTT : cumul net fiscal annuel", "montant": 2239.2 },
+      { "libelle": "Rémunération nette fiscale", "montant": 2180.38 },
+      { "libelle": "Montant net social", "montant": 1935.21 }
+    ],
+    "acompte": { "libelle": "Acompte d’août 2023", "montant": 699.99 },
+    "evolutionRemuneration": 32.37,
+    "impot": { "base": 1900.48, "taux": 1.4, "cumulAnnuel": 213.31 },
+    "cumuls": {
+      "mensuel": { "heures": 169, "heuresSup": 17.33, "plafondSecu": 3666, "netImposable": 1900.48, "allegements": 585.8 },
+      "annuel": { "heures": 1352, "heuresSup": 138.64, "brut": 19356.92, "plafondSecu": 29328, "netImposable": 15235.5, "chargesPatronales": 5139.73, "coutGlobal": 24496.65, "allegements": 4532.35 }
+    },
+    "conges": [
+      { "periode": "N-1", "acquis": 15, "pris": 15 },
+      { "periode": "N", "acquis": 7.5, "pris": 9 }
+    ],
+    "paiement": { "date": "2023-08-31", "mode": "Virement" }
+  }
+}
