@@ -20,9 +20,9 @@
 <div
 	class="relative z-10 flex flex-col font-sans text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
-	@let palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
+	@let _palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
 	<!-- Labels in English and French, picked by the document locale (English otherwise). The data gives the mileage in kilometres: English shows it in miles. -->
-	@let labels =
+	@let _labels =
 		{
 			en: {
 				parts: {
@@ -105,16 +105,16 @@
 				distanceFactor: 1,
 			},
 		};
-	@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
-	@let words = _.words;
-	@let icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
+	@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
+	@let _words = _.words;
+	@let _icons = { ok: 'check_circle', watch: 'error', repair: 'cancel', replaced: 'autorenew', unknown: 'help' };
 	<!--
 		Each part: its outline (d), the point its callout starts from (lx, ly),
 		the side its label goes to, and the label's own height (ty). The ty values
 		are spread at least 20 units apart on each side, so two labels never
 		collide whatever parts need a callout.
 	-->
-	@let shapes =
+	@let _shapes =
 		[
 			{ id: 'bumperFront', d: 'M52 30 Q100 8 148 30 L150 46 Q100 32 50 46 Z', lx: 100, ly: 22, side: 'R', ty: 22 },
 			{ id: 'hood', d: 'M50 48 Q100 34 150 48 L156 128 Q100 120 44 128 Z', lx: 100, ly: 86, side: 'R', ty: 76 },
@@ -206,7 +206,7 @@
 				ty: 392,
 			},
 		];
-	@let heat = options.mode === 'wear';
+	@let _heat = options.mode === 'wear';
 
 	<!-- Page background, on every page, whatever the content height. -->
 	<div class="poli-watermark absolute inset-0 bg-[#f5f4f0]" aria-hidden="true"></div>
@@ -222,7 +222,7 @@
 	>
 		<div>
 			<div class="text-[length:--spacing(2.6)] tracking-[0.4em] text-white/50 uppercase">
-				{{ _.report }} · {{ heat ? _.wearMap : _.partStatus }}
+				{{ _.report }} · {{ _heat ? _.wearMap : _.partStatus }}
 			</div>
 			<div class="mt-1 text-[length:--spacing(8)] leading-none font-extrabold">{{ vehicle.model }}</div>
 		</div>
@@ -253,7 +253,7 @@
 				<svg viewBox="-66 0 332 420" class="block aspect-[332/420] w-[100%]">
 					<defs>
 						<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-							<rect width="5" height="5" fill="{{ palette.repair }}" />
+							<rect width="5" height="5" fill="{{ _palette.repair }}" />
 							<line x1="0" y1="0" x2="0" y2="5" stroke="#fff" stroke-width="2" opacity="0.5" />
 						</pattern>
 					</defs>
@@ -263,18 +263,18 @@
 						stroke="#16181d"
 						stroke-width="1.2"
 					/>
-					@for (s of shapes; track s.id) {
-						@let p = parts[s.id] ?? { status: 'unknown', wear: 0 };
-						@let fill =
-							heat
-								? 'oklch(0.66 0.17 ' + round(150 - p.wear * 1.25) + ')'
-								: p.status === 'repair'
+					@for (s of _shapes; track s.id) {
+						@let _p = parts[s.id] ?? { status: 'unknown', wear: 0 };
+						@let _fill =
+							_heat
+								? 'oklch(0.66 0.17 ' + round(150 - _p.wear * 1.25) + ')'
+								: _p.status === 'repair'
 									? 'url(#hatch)'
-									: palette[p.status];
+									: _palette[_p.status];
 						<path
 							d="{{ s.d }}"
-							fill="{{ fill }}"
-							fill-opacity="{{ heat ? 0.35 + p.wear / 160 : 0.85 }}"
+							fill="{{ _fill }}"
+							fill-opacity="{{ _heat ? 0.35 + _p.wear / 160 : 0.85 }}"
 							stroke="#16181d"
 							stroke-width="0.8"
 							stroke-linejoin="round"
@@ -296,24 +296,24 @@
 						</text>
 					}
 					@if (options.callouts) {
-						@for (s of shapes; track s.id) {
-							@let p = parts[s.id];
-							@if (p && p.status !== 'ok') {
-								@let left = s.side === 'L';
-								@let elbow = left ? 8 : 192;
-								@let knee = left ? -26 : 226;
-								@let tx = left ? -64 : 264;
+						@for (s of _shapes; track s.id) {
+							@let _p = parts[s.id];
+							@if (_p && _p.status !== 'ok') {
+								@let _left = s.side === 'L';
+								@let _elbow = _left ? 8 : 192;
+								@let _knee = _left ? -26 : 226;
+								@let _tx = _left ? -64 : 264;
 								<circle cx="{{ s.lx }}" cy="{{ s.ly }}" r="2.2" fill="#16181d" />
 								<polyline
-									points="{{ s.lx }},{{ s.ly }} {{ elbow }},{{ s.ly }} {{ knee }},{{ s.ty }} {{ tx }},{{ s.ty }}"
+									points="{{ s.lx }},{{ s.ly }} {{ _elbow }},{{ s.ly }} {{ _knee }},{{ s.ty }} {{ _tx }},{{ s.ty }}"
 									fill="none"
 									stroke="#16181d"
 									stroke-width="0.5"
 								/>
 								<text
-									x="{{ tx }}"
+									x="{{ _tx }}"
 									y="{{ s.ty - 2 }}"
-									text-anchor="{{ left ? 'start' : 'end' }}"
+									text-anchor="{{ _left ? 'start' : 'end' }}"
 									fill="#16181d"
 									font-size="7.5"
 									font-weight="600"
@@ -327,7 +327,7 @@
 			</div>
 
 			<!-- Legend: under the car, or beside it on a small landscape page. -->
-			@if (heat) {
+			@if (_heat) {
 				<div class="w-60 text-[length:--spacing(2.6)]">
 					<div
 						class="h-3 rounded-full bg-[linear-gradient(90deg,oklch(0.66_0.17_150),oklch(0.66_0.17_85),oklch(0.66_0.17_25))]"
@@ -343,8 +343,8 @@
 				>
 					@for (k of ['ok', 'watch', 'repair', 'replaced']; track k) {
 						<div class="flex items-center gap-1.5">
-							<span class="size-3 shrink-0 rounded-[--spacing(0.6)] bg-[{{ palette[k] }}]"></span>
-							{{ words[k] }}
+							<span class="size-3 shrink-0 rounded-[--spacing(0.6)] bg-[{{ _palette[k] }}]"></span>
+							{{ _words[k] }}
 						</div>
 					}
 				</div>
@@ -367,21 +367,21 @@
 					</tr>
 				</thead>
 				<tbody>
-					@for (s of shapes; track s.id) {
-						@let p = parts[s.id] ?? { status: 'unknown', wear: 0 };
+					@for (s of _shapes; track s.id) {
+						@let _p = parts[s.id] ?? { status: 'unknown', wear: 0 };
 						<tr class="border-b border-[#16181d]/10">
 							<td>
-								<poli-icon name="{{ icons[p.status] }}" fill class="block size-3.5 text-[{{ palette[p.status] }}]" />
+								<poli-icon name="{{ _icons[_p.status] }}" fill class="block size-3.5 text-[{{ _palette[_p.status] }}]" />
 							</td>
 							<td class="pr-3 font-semibold whitespace-nowrap">{{ _.parts[s.id] ?? s.id }}</td>
 							<td>
 								<div class="h-1.5 rounded-full bg-[#16181d]/10">
 									<div
-										class="h-full rounded-full w-[{{ p.wear }}%] bg-[oklch(0.66_0.17_{{ round(150 - p.wear * 1.25) }})]"
+										class="h-full rounded-full w-[{{ _p.wear }}%] bg-[oklch(0.66_0.17_{{ round(150 - _p.wear * 1.25) }})]"
 									></div>
 								</div>
 							</td>
-							<td class="text-right font-mono">{{ p.wear }} %</td>
+							<td class="text-right font-mono">{{ _p.wear }} %</td>
 						</tr>
 					}
 				</tbody>

@@ -14,28 +14,28 @@
 	set from the short side of the page (0.74 mm in A6 to 1.414 mm in A3).
 -->
 <!-- Labels in English and French, picked by the document locale (English otherwise). -->
-@let labels = {
+@let _labels = {
 	en: { rings: 'rings', heading: 'Vortex: rings of text around Poli Page' },
 	fr: { rings: 'anneaux', heading: 'Vortex : des anneaux de texte autour de Poli Page' }
 };
-@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[#111] font-sans [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
-	@let phrase = 'PAGINATION · TAILWIND · TEMPLATES · PDF · ';
-	@let rings = 12;
+	@let _phrase = 'PAGINATION · TAILWIND · TEMPLATES · PDF · ';
+	@let _rings = 12;
 	<!-- Rings shown per format, from the centre out: the first 6 everywhere, then a5, a4 and a3 add theirs. -->
-	@let shown = ['', '', '', '', '', '', 'hidden a5:inline a4:inline a3:inline', 'hidden a5:inline a4:inline a3:inline', 'hidden a4:inline a3:inline', 'hidden a4:inline a3:inline', 'hidden a3:inline', 'hidden a3:inline'];
+	@let _shown = ['', '', '', '', '', '', 'hidden a5:inline a4:inline a3:inline', 'hidden a5:inline a4:inline a3:inline', 'hidden a4:inline a3:inline', 'hidden a4:inline a3:inline', 'hidden a3:inline', 'hidden a3:inline'];
 	<svg viewBox="-150 -150 300 300" class="absolute top-1/2 left-1/2 block size-[300mm] max-w-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
-		@for (j of range(rings); track j) {
-			@let ring = rings - 1 - j;
-			@let radius = 18 / 0.84 ** j;
-			@let k = max(1, round(radius / 19));
-			@let chars = stringToArray(phrase + phrase + phrase + phrase + phrase + phrase + phrase + phrase + phrase, 42 * k);
-			@let size = radius * 6.2832 / (42 * k * 0.74);
-			@let step = 360 / chars.length;
-			<g class="{{ shown[j] }} [transform:rotate({{ ring * 23 }}deg)]">
-				@for (c of chars; track $index) {
-					<text x="0" y="0" text-anchor="middle" class="fill-[oklch(0.85_0.2_{{ ring * 22 + $index * 2 }})] text-[{{ size }}px] font-extrabold [transform:rotate({{ $index * step }}deg)_translateY({{ -radius }}px)]">{{ c }}</text>
+		@for (j of range(_rings); track j) {
+			@let _ring = _rings - 1 - j;
+			@let _radius = 18 / 0.84 ** j;
+			@let _k = max(1, round(_radius / 19));
+			@let _chars = stringToArray(_phrase + _phrase + _phrase + _phrase + _phrase + _phrase + _phrase + _phrase + _phrase, 42 * _k);
+			@let _size = _radius * 6.2832 / (42 * _k * 0.74);
+			@let _step = 360 / _chars.length;
+			<g class="{{ _shown[j] }} [transform:rotate({{ _ring * 23 }}deg)]">
+				@for (c of _chars; track $index) {
+					<text x="0" y="0" text-anchor="middle" class="fill-[oklch(0.85_0.2_{{ _ring * 22 + $index * 2 }})] text-[{{ _size }}px] font-extrabold [transform:rotate({{ $index * _step }}deg)_translateY({{ -_radius }}px)]">{{ c }}</text>
 				}
 			</g>
 		}

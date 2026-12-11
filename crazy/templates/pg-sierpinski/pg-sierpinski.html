@@ -9,7 +9,7 @@
 	title and the notes leave, and stays whole (the svg scales to fit).
 -->
 <!-- Labels in English and French, picked by the document locale (English otherwise). -->
-@let labels = {
+@let _labels = {
 	en: {
 		kicker: 'C(n, k) mod 2 · Kummer · 64 rows',
 		alt: 'Sierpinski triangle',
@@ -29,7 +29,7 @@
 		heading: 'Triangle de Sierpinski : C(n, k) mod 2 sur 64 lignes'
 	}
 };
-@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 grid gap-6 bg-white px-10 py-16 font-mono [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm] a6:px-7 a6:py-10 [grid-template-rows:auto_auto_auto] content-center gap-y-10 a3-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a4-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a5-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a6-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a3-landscape:content-stretch a4-landscape:content-stretch a5-landscape:content-stretch a6-landscape:content-stretch a3-landscape:gap-4 a4-landscape:gap-4 a5-landscape:gap-4 a6-landscape:gap-4 a3-landscape:px-14 a4-landscape:px-14 a5-landscape:px-14 a6-landscape:px-14 a3-landscape:py-9 a4-landscape:py-9 a5-landscape:py-9 a6-landscape:py-9">
 	<div class="text-center text-[length:--spacing(3)] tracking-[0.4em] text-gray-500 uppercase">{{ _.kicker }}</div>
@@ -37,9 +37,9 @@
 	<svg viewBox="-64.5 -1.5 129 112" class="block h-auto w-full a3-landscape:size-full a4-landscape:size-full a5-landscape:size-full a6-landscape:size-full a3-landscape:min-h-0 a4-landscape:min-h-0 a5-landscape:min-h-0 a6-landscape:min-h-0" aria-label="{{ _.alt }}">
 		@for (n of range(64); track n) {
 			@for (k of range(n + 1); track k) {
-				@let m = n - k;
-				@let odd = (1 - (k % 2) * (m % 2)) * (1 - (floor(k / 2) % 2) * (floor(m / 2) % 2)) * (1 - (floor(k / 4) % 2) * (floor(m / 4) % 2)) * (1 - (floor(k / 8) % 2) * (floor(m / 8) % 2)) * (1 - (floor(k / 16) % 2) * (floor(m / 16) % 2)) * (1 - (floor(k / 32) % 2) * (floor(m / 32) % 2));
-				@if (odd) {
+				@let _m = n - k;
+				@let _odd = (1 - (k % 2) * (_m % 2)) * (1 - (floor(k / 2) % 2) * (floor(_m / 2) % 2)) * (1 - (floor(k / 4) % 2) * (floor(_m / 4) % 2)) * (1 - (floor(k / 8) % 2) * (floor(_m / 8) % 2)) * (1 - (floor(k / 16) % 2) * (floor(_m / 16) % 2)) * (1 - (floor(k / 32) % 2) * (floor(_m / 32) % 2));
+				@if (_odd) {
 					<polygon points="0,-0.95 1,0.8 -1,0.8" class="[transform:translate({{ 2 * k - n }}px,{{ n * 1.73 }}px)] fill-[oklch(0.62_0.19_{{ 250 + n * 1.7 }})]" />
 				} @else {
 					<circle r="0.18" class="[transform:translate({{ 2 * k - n }}px,{{ n * 1.73 }}px)] fill-gray-300" />

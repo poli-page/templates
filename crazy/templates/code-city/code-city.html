@@ -20,21 +20,21 @@
 	buildings first in the data so they stand at the back.
 -->
 <!-- Labels in English and French, picked by the document locale (English otherwise). -->
-@let labels = {
+@let _labels = {
 	en: { moonLink: 'the moon is a link', buildings: 'buildings', barcodes: 'hundreds of barcodes', scan: 'scan a facade', cityOf: 'Isometric city of', cityAlt: 'a city of barcodes' },
 	fr: { moonLink: 'la lune est un lien', buildings: 'immeubles', barcodes: 'des centaines de codes-barres', scan: 'scannez une façade', cityOf: 'Ville isométrique de', cityAlt: 'une ville de codes-barres' }
 };
-@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#050818_0%,#0d1638_45%,#2a2456_78%,#3d2d5e_100%)] font-mono text-white [--spacing:1mm] [--t:1mm] a3:[--spacing:1.414mm] a3:[--t:1.414mm] a5:[--spacing:0.707mm] a5:[--t:0.86mm] a6:[--spacing:0.5mm] a6:[--t:0.74mm]">
 	<!-- Stars, by modulo, over the whole page. -->
 	<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 block size-full" aria-hidden="true">
 		@for (i of range(stars); track i) {
-			@let sx = (i * 7919 + 13) % 300;
-			@let sy = (i * 104729 + 7) % 300;
-			<circle cx="{{ sx }}" cy="{{ sy }}" r="{{ 0.12 + ((i * 31) % 7) / 22 }}" fill="#fff" opacity="{{ (0.25 + ((i * 17) % 10) / 14) * (1 - sy / 420) }}" />
+			@let _sx = (i * 7919 + 13) % 300;
+			@let _sy = (i * 104729 + 7) % 300;
+			<circle cx="{{ _sx }}" cy="{{ _sy }}" r="{{ 0.12 + ((i * 31) % 7) / 22 }}" fill="#fff" opacity="{{ (0.25 + ((i * 17) % 10) / 14) * (1 - _sy / 420) }}" />
 			@if (i % 37 === 0) {
-				<path d="M{{ sx - 1.6 }} {{ sy }} H{{ sx + 1.6 }} M{{ sx }} {{ sy - 1.6 }} V{{ sy + 1.6 }}" stroke="#fff" stroke-width="0.15" opacity="0.7" />
+				<path d="M{{ _sx - 1.6 }} {{ _sy }} H{{ _sx + 1.6 }} M{{ _sx }} {{ _sy - 1.6 }} V{{ _sy + 1.6 }}" stroke="#fff" stroke-width="0.15" opacity="0.7" />
 			}
 		}
 	</svg>
@@ -55,81 +55,81 @@
 		</div>
 
 		<!-- The city, centred at the bottom of its area. -->
-		@let n = buildings.length;
-		@let cols = ceil(n ** 0.5);
-		@let rows = ceil(n / cols);
-		@let L = 26;
-		@let X0 = 0.866 * rows * L;
-		@let Y0 = 100;
-		@let W = 0.866 * (cols + rows) * L;
-		@let H = Y0 + 0.5 * (cols + rows) * L + 4;
+		@let _n = buildings.length;
+		@let _cols = ceil(_n ** 0.5);
+		@let _rows = ceil(_n / _cols);
+		@let _L = 26;
+		@let _X0 = 0.866 * _rows * _L;
+		@let _Y0 = 100;
+		@let _W = 0.866 * (_cols + _rows) * _L;
+		@let _H = _Y0 + 0.5 * (_cols + _rows) * _L + 4;
 		<div class="flex items-end justify-center self-end [--c:var(--spacing)] a3-landscape:col-start-2 a4-landscape:col-start-2 a5-landscape:col-start-2 a6-landscape:col-start-2 a3-landscape:row-span-3 a4-landscape:row-span-3 a5-landscape:row-span-3 a6-landscape:row-span-3 a3-landscape:row-start-1 a4-landscape:row-start-1 a5-landscape:row-start-1 a6-landscape:row-start-1 a3-landscape:self-center a4-landscape:self-center a5-landscape:self-center a6-landscape:self-center a5-portrait:[--c:calc(var(--spacing)*0.9)] a6-portrait:[--c:calc(var(--spacing)*0.86)] a3-landscape:[--c:calc(var(--spacing)*0.9)] a4-landscape:[--c:calc(var(--spacing)*0.9)] a5-landscape:[--c:calc(var(--spacing)*0.9)] a6-landscape:[--c:calc(var(--spacing)*0.9)]">
-			<div class="relative w-[calc(var(--c)*{{ W }})] h-[calc(var(--c)*{{ H }})] shrink-0" role="img" aria-label="{{ _.cityOf }} {{ n }} {{ _.buildings }}">
+			<div class="relative w-[calc(var(--c)*{{ _W }})] h-[calc(var(--c)*{{ _H }})] shrink-0" role="img" aria-label="{{ _.cityOf }} {{ _n }} {{ _.buildings }}">
 				<!-- Ground: a slab with lit streets between the lots, and parks. -->
-				<svg viewBox="{{ -X0 }} {{ -Y0 }} {{ W }} {{ H }}" class="absolute inset-0 block size-full overflow-visible" aria-hidden="true">
-					@let gx0 = 0;
-					<polygon points="0,0 {{ 0.866 * cols * L }},{{ 0.5 * cols * L }} {{ 0.866 * (cols - rows) * L }},{{ 0.5 * (cols + rows) * L }} {{ -0.866 * rows * L }},{{ 0.5 * rows * L }}" fill="#151a33" />
-					<polygon points="{{ -0.866 * rows * L }},{{ 0.5 * rows * L }} {{ 0.866 * (cols - rows) * L }},{{ 0.5 * (cols + rows) * L }} {{ 0.866 * (cols - rows) * L }},{{ 0.5 * (cols + rows) * L + 4 }} {{ -0.866 * rows * L }},{{ 0.5 * rows * L + 4 }}" fill="#0a0d1f" />
-					<polygon points="{{ 0.866 * (cols - rows) * L }},{{ 0.5 * (cols + rows) * L }} {{ 0.866 * cols * L }},{{ 0.5 * cols * L }} {{ 0.866 * cols * L }},{{ 0.5 * cols * L + 4 }} {{ 0.866 * (cols - rows) * L }},{{ 0.5 * (cols + rows) * L + 4 }}" fill="#070915" />
-					@for (k of range(cols + 1); track k) {
-						<line x1="{{ 0.866 * k * L }}" y1="{{ 0.5 * k * L }}" x2="{{ 0.866 * (k - rows) * L }}" y2="{{ 0.5 * (k + rows) * L }}" stroke="#ffd36b" stroke-width="0.35" stroke-dasharray="1.2 1.6" opacity="0.45" />
+				<svg viewBox="{{ -_X0 }} {{ -_Y0 }} {{ _W }} {{ _H }}" class="absolute inset-0 block size-full overflow-visible" aria-hidden="true">
+					@let _gx0 = 0;
+					<polygon points="0,0 {{ 0.866 * _cols * _L }},{{ 0.5 * _cols * _L }} {{ 0.866 * (_cols - _rows) * _L }},{{ 0.5 * (_cols + _rows) * _L }} {{ -0.866 * _rows * _L }},{{ 0.5 * _rows * _L }}" fill="#151a33" />
+					<polygon points="{{ -0.866 * _rows * _L }},{{ 0.5 * _rows * _L }} {{ 0.866 * (_cols - _rows) * _L }},{{ 0.5 * (_cols + _rows) * _L }} {{ 0.866 * (_cols - _rows) * _L }},{{ 0.5 * (_cols + _rows) * _L + 4 }} {{ -0.866 * _rows * _L }},{{ 0.5 * _rows * _L + 4 }}" fill="#0a0d1f" />
+					<polygon points="{{ 0.866 * (_cols - _rows) * _L }},{{ 0.5 * (_cols + _rows) * _L }} {{ 0.866 * _cols * _L }},{{ 0.5 * _cols * _L }} {{ 0.866 * _cols * _L }},{{ 0.5 * _cols * _L + 4 }} {{ 0.866 * (_cols - _rows) * _L }},{{ 0.5 * (_cols + _rows) * _L + 4 }}" fill="#070915" />
+					@for (k of range(_cols + 1); track k) {
+						<line x1="{{ 0.866 * k * _L }}" y1="{{ 0.5 * k * _L }}" x2="{{ 0.866 * (k - _rows) * _L }}" y2="{{ 0.5 * (k + _rows) * _L }}" stroke="#ffd36b" stroke-width="0.35" stroke-dasharray="1.2 1.6" opacity="0.45" />
 					}
-					@for (k of range(rows + 1); track k) {
-						<line x1="{{ -0.866 * k * L }}" y1="{{ 0.5 * k * L }}" x2="{{ 0.866 * (cols - k) * L }}" y2="{{ 0.5 * (cols + k) * L }}" stroke="#9fe7ff" stroke-width="0.35" stroke-dasharray="1.2 1.6" opacity="0.4" />
+					@for (k of range(_rows + 1); track k) {
+						<line x1="{{ -0.866 * k * _L }}" y1="{{ 0.5 * k * _L }}" x2="{{ 0.866 * (_cols - k) * _L }}" y2="{{ 0.5 * (_cols + k) * _L }}" stroke="#9fe7ff" stroke-width="0.35" stroke-dasharray="1.2 1.6" opacity="0.4" />
 					}
-					@for (lot of range(n, cols * rows); track lot) {
-						@let px = (lot % cols) * L;
-						@let py = floor(lot / cols) * L;
+					@for (lot of range(_n, _cols * _rows); track lot) {
+						@let _px = (lot % _cols) * _L;
+						@let _py = floor(lot / _cols) * _L;
 						@for (t of range(9); track t) {
-							@let tx = px + 5 + (t % 3) * 8;
-							@let ty = py + 5 + floor(t / 3) * 8;
-							<ellipse cx="{{ 0.866 * (tx - ty) }}" cy="{{ 0.5 * (tx + ty) }}" rx="2.6" ry="1.3" fill="#0b2a22" />
-							<circle cx="{{ 0.866 * (tx - ty) }}" cy="{{ 0.5 * (tx + ty) - 2.6 }}" r="2.6" fill="oklch(0.55 0.13 {{ 140 + t * 9 }})" />
+							@let _tx = _px + 5 + (t % 3) * 8;
+							@let _ty = _py + 5 + floor(t / 3) * 8;
+							<ellipse cx="{{ 0.866 * (_tx - _ty) }}" cy="{{ 0.5 * (_tx + _ty) }}" rx="2.6" ry="1.3" fill="#0b2a22" />
+							<circle cx="{{ 0.866 * (_tx - _ty) }}" cy="{{ 0.5 * (_tx + _ty) - 2.6 }}" r="2.6" fill="oklch(0.55 0.13 {{ 140 + t * 9 }})" />
 						}
 					}
 				</svg>
 
 				@for (b of buildings; track $index) {
-					@let num = $index + 1;
-					@let gx = $index % cols;
-					@let gy = floor($index / cols);
-					@let w = min(b.w, L - 4);
-					@let d = 20 - (w - 13) * 0.4;
-					@let bx = gx * L + (L - w) / 2;
-					@let by = gy * L + (L - d) / 2;
-					@let bh = b.h * 0.9;
-					@let boxes = b.roof === 'step'
-						? [{ x: bx, y: by, w: w, d: d, z: 0, h: bh }, { x: bx + w * 0.2, y: by + d * 0.2, w: w * 0.6, d: d * 0.6, z: bh, h: 7 }]
-						: [{ x: bx, y: by, w: w, d: d, z: 0, h: bh }];
-					@for (bo of boxes; track $index) {
-						@let floors = floor((bo.h - 3) / 6.6);
+					@let _num = $index + 1;
+					@let _gx = $index % _cols;
+					@let _gy = floor($index / _cols);
+					@let _w = min(b.w, _L - 4);
+					@let _d = 20 - (_w - 13) * 0.4;
+					@let _bx = _gx * _L + (_L - _w) / 2;
+					@let _by = _gy * _L + (_L - _d) / 2;
+					@let _bh = b.h * 0.9;
+					@let _boxes = b.roof === 'step'
+						? [{ x: _bx, y: _by, w: _w, d: _d, z: 0, h: _bh }, { x: _bx + _w * 0.2, y: _by + _d * 0.2, w: _w * 0.6, d: _d * 0.6, z: _bh, h: 7 }]
+						: [{ x: _bx, y: _by, w: _w, d: _d, z: 0, h: _bh }];
+					@for (bo of _boxes; track $index) {
+						@let _floors = floor((bo.h - 3) / 6.6);
 						<!-- Left face (y = front), the lit one. -->
-						<div class="absolute top-0 left-0 flex w-[calc(var(--c)*{{ bo.w }})] h-[calc(var(--c)*{{ bo.h }})] origin-top-left flex-col gap-[calc(var(--c)*1.6)] overflow-hidden bg-[{{ b.color }}] px-[calc(var(--c)*1.4)] pt-[calc(var(--c)*2.2)] [transform:translate(calc(var(--c)*{{ X0 + 0.866 * (bo.x - bo.y - bo.d) }}),calc(var(--c)*{{ Y0 + 0.5 * (bo.x + bo.y + bo.d) - bo.z - bo.h }}))_matrix(0.866,0.5,0,1,0,0)]">
-							@for (fl of range(floors); track fl) {
-								<poli-barcode value="{{ b.code }}" format="code128" display-value="false" class="h-[calc(var(--c)*5)] w-full shrink-0 text-[{{ b.windows }}] {{ (fl * 7 + gx * 3 + gy) % 5 === 0 ? 'opacity-25' : '' }}" />
+						<div class="absolute top-0 left-0 flex w-[calc(var(--c)*{{ bo.w }})] h-[calc(var(--c)*{{ bo.h }})] origin-top-left flex-col gap-[calc(var(--c)*1.6)] overflow-hidden bg-[{{ b.color }}] px-[calc(var(--c)*1.4)] pt-[calc(var(--c)*2.2)] [transform:translate(calc(var(--c)*{{ _X0 + 0.866 * (bo.x - bo.y - bo.d) }}),calc(var(--c)*{{ _Y0 + 0.5 * (bo.x + bo.y + bo.d) - bo.z - bo.h }}))_matrix(0.866,0.5,0,1,0,0)]">
+							@for (fl of range(_floors); track fl) {
+								<poli-barcode value="{{ b.code }}" format="code128" display-value="false" class="h-[calc(var(--c)*5)] w-full shrink-0 text-[{{ b.windows }}] {{ (fl * 7 + _gx * 3 + _gy) % 5 === 0 ? 'opacity-25' : '' }}" />
 							}
 						</div>
 						<!-- Right face (x = front), in the shade. -->
-						<div class="absolute top-0 left-0 flex w-[calc(var(--c)*{{ bo.d }})] h-[calc(var(--c)*{{ bo.h }})] origin-top-left flex-col gap-[calc(var(--c)*1.6)] overflow-hidden bg-[{{ b.color }}] px-[calc(var(--c)*1.4)] pt-[calc(var(--c)*2.2)] [transform:translate(calc(var(--c)*{{ X0 + 0.866 * (bo.x + bo.w - bo.y - bo.d) }}),calc(var(--c)*{{ Y0 + 0.5 * (bo.x + bo.w + bo.y + bo.d) - bo.z - bo.h }}))_matrix(0.866,-0.5,0,1,0,0)]">
+						<div class="absolute top-0 left-0 flex w-[calc(var(--c)*{{ bo.d }})] h-[calc(var(--c)*{{ bo.h }})] origin-top-left flex-col gap-[calc(var(--c)*1.6)] overflow-hidden bg-[{{ b.color }}] px-[calc(var(--c)*1.4)] pt-[calc(var(--c)*2.2)] [transform:translate(calc(var(--c)*{{ _X0 + 0.866 * (bo.x + bo.w - bo.y - bo.d) }}),calc(var(--c)*{{ _Y0 + 0.5 * (bo.x + bo.w + bo.y + bo.d) - bo.z - bo.h }}))_matrix(0.866,-0.5,0,1,0,0)]">
 							<div class="absolute inset-0 bg-black/40"></div>
-							@for (fl of range(floors); track fl) {
-								<poli-barcode value="{{ b.code }}" format="code128" display-value="false" class="relative h-[calc(var(--c)*5)] w-full shrink-0 text-[{{ b.windows }}] {{ (fl * 3 + gx + gy * 2) % 4 === 0 ? 'opacity-15' : 'opacity-60' }}" />
+							@for (fl of range(_floors); track fl) {
+								<poli-barcode value="{{ b.code }}" format="code128" display-value="false" class="relative h-[calc(var(--c)*5)] w-full shrink-0 text-[{{ b.windows }}] {{ (fl * 3 + _gx + _gy * 2) % 4 === 0 ? 'opacity-15' : 'opacity-60' }}" />
 							}
 						</div>
 						<!-- Roof. -->
-						<div class="absolute top-0 left-0 grid w-[calc(var(--c)*{{ bo.w }})] h-[calc(var(--c)*{{ bo.d }})] origin-top-left place-items-center bg-[{{ b.color }}] [transform:translate(calc(var(--c)*{{ X0 + 0.866 * (bo.x - bo.y) }}),calc(var(--c)*{{ Y0 + 0.5 * (bo.x + bo.y) - bo.z - bo.h }}))_matrix(0.866,0.5,-0.866,0.5,0,0)]">
+						<div class="absolute top-0 left-0 grid w-[calc(var(--c)*{{ bo.w }})] h-[calc(var(--c)*{{ bo.d }})] origin-top-left place-items-center bg-[{{ b.color }}] [transform:translate(calc(var(--c)*{{ _X0 + 0.866 * (bo.x - bo.y) }}),calc(var(--c)*{{ _Y0 + 0.5 * (bo.x + bo.y) - bo.z - bo.h }}))_matrix(0.866,0.5,-0.866,0.5,0,0)]">
 							<div class="absolute inset-0 bg-white/15"></div>
 							@if ($last) {
-								<div class="relative grid size-[calc(var(--c)*9)] place-items-center rounded-full border-[length:calc(var(--c)*0.5)] border-white/50 text-[length:calc(var(--c)*4.6)] leading-none font-semibold text-white/80">{{ num }}</div>
+								<div class="relative grid size-[calc(var(--c)*9)] place-items-center rounded-full border-[length:calc(var(--c)*0.5)] border-white/50 text-[length:calc(var(--c)*4.6)] leading-none font-semibold text-white/80">{{ _num }}</div>
 							}
 						</div>
 					}
 					<!-- Antenna with its red light. -->
 					@if (b.roof === 'spire') {
-						@let ax = X0 + 0.866 * (bx + w / 2 - by - d / 2);
-						@let ay = Y0 + 0.5 * (bx + w / 2 + by + d / 2) - bh;
-						<div class="absolute top-0 left-0 w-[calc(var(--c)*0.6)] h-[calc(var(--c)*{{ bh * 0.22 }})] bg-[{{ b.color }}] [transform:translate(calc(var(--c)*{{ ax - 0.3 }}),calc(var(--c)*{{ ay - bh * 0.22 }}))]"></div>
-						<div class="absolute top-0 left-0 size-[calc(var(--c)*1.8)] rounded-full bg-[#ff5a5a] drop-shadow-[0_0_calc(var(--c)*1.5)_#ff5a5a] [transform:translate(calc(var(--c)*{{ ax - 0.9 }}),calc(var(--c)*{{ ay - bh * 0.22 - 0.9 }}))]"></div>
+						@let _ax = _X0 + 0.866 * (_bx + _w / 2 - _by - _d / 2);
+						@let _ay = _Y0 + 0.5 * (_bx + _w / 2 + _by + _d / 2) - _bh;
+						<div class="absolute top-0 left-0 w-[calc(var(--c)*0.6)] h-[calc(var(--c)*{{ _bh * 0.22 }})] bg-[{{ b.color }}] [transform:translate(calc(var(--c)*{{ _ax - 0.3 }}),calc(var(--c)*{{ _ay - _bh * 0.22 }}))]"></div>
+						<div class="absolute top-0 left-0 size-[calc(var(--c)*1.8)] rounded-full bg-[#ff5a5a] drop-shadow-[0_0_calc(var(--c)*1.5)_#ff5a5a] [transform:translate(calc(var(--c)*{{ _ax - 0.9 }}),calc(var(--c)*{{ _ay - _bh * 0.22 - 0.9 }}))]"></div>
 					}
 				}
 			</div>

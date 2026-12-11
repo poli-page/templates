@@ -17,11 +17,11 @@
 	From page 2 a slim header recalls the title; the caption closes every page.
 -->
 <!-- Labels in English and French, picked by the document locale (English otherwise). -->
-@let labels = {
+@let _labels = {
 	en: { title: 'Multiplication tables', chords: '2,400 chords, drawn by CSS: rotate · translate · sin()' },
 	fr: { title: 'Tables de multiplication', chords: '2 400 cordes, dessinées par le CSS : rotate · translate · sin()' }
 };
-@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative z-10 flex flex-col font-serif text-[#1d1a16] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
 	<!-- Paper, on every page. -->
 	<div class="poli-watermark absolute inset-0 bg-[#f4efe6]" aria-hidden="true"></div>
@@ -41,15 +41,15 @@
 		class="mx-12 grid justify-center gap-x-6 gap-y-3 pt-6 pb-2 [grid-template-columns:repeat(3,auto)] a6:mx-8 a3-landscape:[grid-template-columns:repeat(4,auto)] a4-landscape:[grid-template-columns:repeat(4,auto)] a5-portrait:[grid-template-columns:repeat(2,auto)] a6-portrait:[grid-template-columns:repeat(2,auto)] a3-landscape:gap-x-10 a4-landscape:gap-x-10 a5:gap-x-10 a5:gap-y-6 a6:gap-x-8 a6:gap-y-5"
 	>
 		@for (k of range(2, 14); track k) {
-			@let hue = (k * 31) % 360;
+			@let _hue = (k * 31) % 360;
 			<figure class="poli-avoid-break flex flex-col items-center">
 				<div class="size-49 a3-landscape:size-46 a4-landscape:size-46 a5-portrait:size-62 a5-landscape:size-44 a6-portrait:size-56 a6-landscape:size-54">
 					<svg viewBox="-52 -52 104 104" class="block size-full">
 						<circle r="50" class="fill-none stroke-[#1d1a16]/20" stroke-width="0.3" />
 						@for (i of range(200); track i) {
-							@let a = i * 1.8;
-							@let d = ((k * i) % 200) * 1.8 - a;
-							<line x1="0" y1="0" x2="1" y2="0" vector-effect="non-scaling-stroke" class="stroke-[oklch(0.5_0.15_{{ hue + i * 0.6 }})] [stroke-width:0.25px] [transform:rotate({{ a }}deg)_translateX(50px)_rotate({{ 90 + d / 2 }}deg)_scaleX(calc(100*sin({{ d / 2 }}deg)))]" />
+							@let _a = i * 1.8;
+							@let _d = ((k * i) % 200) * 1.8 - _a;
+							<line x1="0" y1="0" x2="1" y2="0" vector-effect="non-scaling-stroke" class="stroke-[oklch(0.5_0.15_{{ _hue + i * 0.6 }})] [stroke-width:0.25px] [transform:rotate({{ _a }}deg)_translateX(50px)_rotate({{ 90 + _d / 2 }}deg)_scaleX(calc(100*sin({{ _d / 2 }}deg)))]" />
 						}
 					</svg>
 				</div>

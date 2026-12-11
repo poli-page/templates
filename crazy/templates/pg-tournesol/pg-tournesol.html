@@ -9,7 +9,7 @@
 	landscape.
 -->
 <!-- Labels in English and French, picked by the document locale (English otherwise). -->
-@let labels = {
+@let _labels = {
 	en: {
 		alt: 'Sunflower of 1,400 seeds',
 		seeds: '1,400 seeds',
@@ -27,7 +27,7 @@
 		heading: 'Tournesol : 1400 graines à l\'angle d\'or'
 	}
 };
-@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 grid bg-[#0b0820] p-6 font-sans text-white [--spacing:1mm] a5:[--spacing:1.414mm] a4:[--spacing:2mm] a3:[--spacing:2.828mm] [grid-template-rows:minmax(0,1fr)_auto] gap-5 a3-landscape:[grid-template-rows:minmax(0,1fr)] a4-landscape:[grid-template-rows:minmax(0,1fr)] a5-landscape:[grid-template-rows:minmax(0,1fr)] a6-landscape:[grid-template-rows:minmax(0,1fr)] a3-landscape:[grid-template-columns:auto_minmax(0,1fr)] a4-landscape:[grid-template-columns:auto_minmax(0,1fr)] a5-landscape:[grid-template-columns:auto_minmax(0,1fr)] a6-landscape:[grid-template-columns:auto_minmax(0,1fr)] a3-landscape:gap-6 a4-landscape:gap-6 a5-landscape:gap-6 a6-landscape:gap-6 a3-landscape:p-8 a4-landscape:p-8 a5-landscape:p-8 a6-landscape:p-8">
 	<svg viewBox="-95 -95 190 190" class="block size-full min-h-0 a3-landscape:aspect-square a4-landscape:aspect-square a5-landscape:aspect-square a6-landscape:aspect-square a3-landscape:w-auto a4-landscape:w-auto a5-landscape:w-auto a6-landscape:w-auto" aria-label="{{ _.alt }}">

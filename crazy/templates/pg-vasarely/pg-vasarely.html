@@ -10,30 +10,30 @@
 	it in portrait and beside it in landscape.
 -->
 <!-- Labels in English and French, picked by the document locale (English otherwise). -->
-@let labels = {
+@let _labels = {
 	en: { alt: 'Checkerboard swollen by a lens', cells: '529 cells', lens: 'one lens', images: 'zero images', heading: 'Vasarely: 529 cells, one lens, zero images' },
 	fr: { alt: 'Damier déformé par une loupe', cells: '529 cases', lens: 'une loupe', images: 'zéro image', heading: 'Vasarely : 529 cases, une loupe, zéro image' }
 };
-@let _ = labels[poli.locale.slice(0, 2)] ?? labels.en;
+@let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
 <div class="poli-watermark poli-first absolute inset-0 grid place-content-center place-items-center gap-8 bg-[#e9e4d8] font-sans text-[#1c2541] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.707mm] a6:[--spacing:0.5mm] a3-landscape:grid-flow-col a4-landscape:grid-flow-col a5-landscape:grid-flow-col a6-landscape:grid-flow-col a3-landscape:gap-12 a4-landscape:gap-12 a5-landscape:gap-12 a6-landscape:gap-12">
-	@let n = 23;
-	@let cx = 13.2;
-	@let cy = 9.6;
+	@let _n = 23;
+	@let _cx = 13.2;
+	@let _cy = 9.6;
 	<div class="flex flex-col shadow-[0_calc(var(--spacing)*2)_calc(var(--spacing)*6)_rgb(28_37_65/0.25)]" aria-label="{{ _.alt }}">
-		@for (y of range(n); track y) {
-			@let dy = (y - cy) / 7.5;
-			@let h = 4.4 + 6.8 * max(0, 1 - dy * dy);
+		@for (y of range(_n); track y) {
+			@let _dy = (y - _cy) / 7.5;
+			@let _h = 4.4 + 6.8 * max(0, 1 - _dy * _dy);
 			<div class="flex">
-				@for (x of range(n); track x) {
-					@let dx = (x - cx) / 7.5;
-					@let w = 4.4 + 6.8 * max(0, 1 - dx * dx);
-					@let bulge = max(0, 1 - dx * dx - dy * dy);
-					@let dark = (x + y) % 2;
-					@let cell = dark ? 'bg-[#1c2541]' : 'bg-[#f1ead9]';
-					@let dot = dark ? 'bg-[oklch(0.74_0.17_' + round(30 + bulge * 90) + ')]' : 'bg-[#1c2541]';
-					<div class="flex h-[calc(var(--spacing)*{{ h }})] w-[calc(var(--spacing)*{{ w }})] items-center justify-center {{ cell }}">
-						<div class="size-[calc(var(--spacing)*{{ min(w, h) * (0.25 + bulge * 0.6) }})] {{ bulge > 0.05 ? 'rounded-full' : 'rotate-45' }} {{ dot }}"></div>
+				@for (x of range(_n); track x) {
+					@let _dx = (x - _cx) / 7.5;
+					@let _w = 4.4 + 6.8 * max(0, 1 - _dx * _dx);
+					@let _bulge = max(0, 1 - _dx * _dx - _dy * _dy);
+					@let _dark = (x + y) % 2;
+					@let _cell = _dark ? 'bg-[#1c2541]' : 'bg-[#f1ead9]';
+					@let _dot = _dark ? 'bg-[oklch(0.74_0.17_' + round(30 + _bulge * 90) + ')]' : 'bg-[#1c2541]';
+					<div class="flex h-[calc(var(--spacing)*{{ _h }})] w-[calc(var(--spacing)*{{ _w }})] items-center justify-center {{ _cell }}">
+						<div class="size-[calc(var(--spacing)*{{ min(_w, _h) * (0.25 + _bulge * 0.6) }})] {{ _bulge > 0.05 ? 'rounded-full' : 'rotate-45' }} {{ _dot }}"></div>
 					</div>
 				}
 			</div>
