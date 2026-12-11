@@ -4,6 +4,10 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.12.1
+
+- The `certificate` templates (`showcase` and `playground`) use a signature and a laurel wreath drawn for Poli Page: `signature-sample.png` and `laurel-wreath-sample.svg`, as in poli-page/poli-page. The handwritten signature and the stock laurel wreath, of unknown origin, are removed.
+
 ### 0.12.0
 
 - New `crazy` collection: ten generative and odd templates (sunflower, cardioids, Sierpinski triangle, text vortex, Vasarely op art, car inspection, radial year, flipbook, synesthetic scores, Code City), each laid out for every page format, with five suggestions in `index.json`.
