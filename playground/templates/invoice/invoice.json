@@ -40,6 +40,7 @@
       "projectRef": "PROJ-RW-2026-Q1",
       "projectSummary": "End-to-end redesign and development of the Redwood Enterprises customer portal, including UX research, front-end implementation, API integration, and deployment. All milestones delivered and accepted as of April 10, 2026.",
       "taxRate": 0.08,
+      "taxLabel": "Sales Tax",
       "paymentTerms": "Net 30",
       "items": [
         {
