@@ -4,6 +4,10 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.12.2
+
+- `playground/invoice`: the mock gives the tax label the template reads (`"taxLabel": "Sales Tax"`), so the totals read "Sales Tax (8.0%)" instead of " (8.0%)".
+
 ### 0.12.1
 
 - The `certificate` templates (`showcase` and `playground`) use a signature and a laurel wreath drawn for Poli Page: `signature-sample.png` and `laurel-wreath-sample.svg`, as in poli-page/poli-page. The handwritten signature and the stock laurel wreath, of unknown origin, are removed.
