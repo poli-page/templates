@@ -37,6 +37,18 @@
       "src": "fonts/arimo-italic-latin.woff2",
       "weight": 700,
       "style": "italic"
+    },
+    {
+      "family": "Cousine",
+      "src": "fonts/cousine-400-latin.woff2",
+      "weight": 400,
+      "style": "normal"
+    },
+    {
+      "family": "Cousine",
+      "src": "fonts/cousine-700-latin.woff2",
+      "weight": 700,
+      "style": "normal"
     }
   ]
 }

@@ -1,6 +1,6 @@
 @theme {
-  --font-w9: "Arimo", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
-  --font-w9-mono: "Courier New", "Courier", monospace;
+  --font-w9: "Arimo", sans-serif;
+  --font-w9-mono: "Cousine", monospace;
   --font-ephesis: "Ephesis", cursive;
 
   --color-pencil: #0f2b46;

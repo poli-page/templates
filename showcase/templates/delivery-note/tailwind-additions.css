@@ -1,6 +1,7 @@
 @theme {
 	--font-body: 'Work Sans', sans-serif;
 	--font-display: 'Sora', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
 
 	--color-graphite: #1e1e2e;
 	--color-sky: #0ea5e9;

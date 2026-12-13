@@ -108,6 +108,23 @@
 			"src": "fonts/arimo-italic-latin.woff2",
 			"weight": 700,
 			"style": "italic"
+		},
+		{
+			"family": "JetBrains Mono",
+			"src": "fonts/jetbrains-mono-latin.woff2",
+			"weight": 400
+		},
+		{
+			"family": "Cousine",
+			"src": "fonts/cousine-400-latin.woff2",
+			"weight": 400,
+			"style": "normal"
+		},
+		{
+			"family": "Cousine",
+			"src": "fonts/cousine-700-latin.woff2",
+			"weight": 700,
+			"style": "normal"
 		}
 	],
 	"templates": [

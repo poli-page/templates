@@ -1,5 +1,7 @@
 @theme {
   --font-inter: "Inter", sans-serif;
+  /* code, pre and kbd, through Tailwind's preflight */
+  --font-mono: "JetBrains Mono", monospace;
 
   --color-primary: #3979ca;
   --color-surface: #dededf;
