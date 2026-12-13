@@ -11,7 +11,8 @@ All official Poli Page templates
 - `crazy/flipbook`: the arrow at the foot of the page is drawn in SVG, since IBM Plex Mono has no "→" glyph and the host font set it.
 - `getting-started`: the `code` and `pre` of lessons 01 to 03 use JetBrains Mono, in place of the host's monospace font.
 - Adds the JetBrains Mono and Cousine fonts (SIL Open Font License) to `showcase/assets/fonts`, and JetBrains Mono to `getting-started/assets/fonts`, with their copyright lines in `OFL.txt`.
-- `tools/build-template-manifests.mjs`: a template with `code`, `kbd`, `samp` or `pre` uses `font-mono`, which Tailwind's preflight gives them, so its manifest declares the collection's mono font.
+- `structures`: every structure sets its text in Inter, shipped in `structures/assets/fonts` (variable, 100 to 900) and named `--font-sans` in its theme, in place of the host's system font (-apple-system, Segoe UI...). A template created from a structure imports Inter with it.
+- `tools/build-template-manifests.mjs`: every template uses `font-sans`, which Tailwind's preflight gives html, and a template with `code`, `kbd`, `samp` or `pre` uses `font-mono`, which preflight gives them, so its manifest declares those fonts of the collection.
 
 ### 0.13.0
 
