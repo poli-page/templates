@@ -38,6 +38,8 @@ const THUMBNAIL_WIDTH = 240;
 const SKIPPED_COLLECTIONS = new Set(['structures']);
 /** Share of white mixed into a text bar's colour. */
 const TEXT_TINT = 0.45;
+/** poli.generatedAt of every picture. */
+const GENERATED_AT = '2026-06-21T12:00:00Z';
 const UNKNOWN_SOURCE = path.join(__dirname, 'thumbnail-unknown.svg');
 const UNKNOWN_TARGET = path.join(REPO, 'thumbnails', 'unknown.png');
 
@@ -89,6 +91,28 @@ function pageFormat(engine, entry) {
 	return format;
 }
 
+/**
+ * Runs fn with `new Date()` and `Date.now()` at GENERATED_AT, so a template
+ * that reads poli.generatedAt draws the same picture on every run.
+ */
+function atFixedDate(fn) {
+	const RealDate = globalThis.Date;
+	const fixed = RealDate.parse(GENERATED_AT);
+	globalThis.Date = class extends RealDate {
+		constructor(...args) {
+			super(...(args.length ? args : [fixed]));
+		}
+		static now() {
+			return fixed;
+		}
+	};
+	try {
+		return fn();
+	} finally {
+		globalThis.Date = RealDate;
+	}
+}
+
 /** The paginated HTML of a template, as the CLI renders it with its sample data. */
 async function renderTemplate(engine, collection, name) {
 	const projectDir = path.join(REPO, collection);
@@ -106,8 +130,9 @@ async function renderTemplate(engine, collection, name) {
 	};
 	const mock = JSON.parse(await fs.readFile(path.join(templateDir, entry.mock), 'utf-8'));
 	const wrapped = typeof mock.data === 'object' && mock.data !== null;
-	const html = new engine.TemplateCompiler().compile(
-		await fs.readFile(path.join(templateDir, entry.template), 'utf-8'),
+	const source = await fs.readFile(path.join(templateDir, entry.template), 'utf-8');
+	const html = atFixedDate(() => new engine.TemplateCompiler().compile(
+		source,
 		wrapped ? mock.data : mock,
 		{
 			locale: (wrapped && mock.locale) || engine.DEFAULT_LOCALE,
@@ -116,7 +141,7 @@ async function renderTemplate(engine, collection, name) {
 			partialsResolver: (src) => readFileSync(path.resolve(projectDir, src), 'utf-8'),
 			assetsResolver: assets,
 		}
-	);
+	));
 	const fontCss = new engine.FontResolver(assets).resolve(manifest.fonts ?? []) || undefined;
 	const measurer = new engine.PuppeteerMeasurer();
 	let measured;
@@ -129,53 +154,86 @@ async function renderTemplate(engine, collection, name) {
 	} finally {
 		await measurer.close();
 	}
-	const plan = new engine.Paginator().paginate(html, measured.dimensions, format, undefined, flipped);
+	const plan = new engine.Paginator().paginate(html, measured.dimensions, format, manifest.engine?.paginationOptions, flipped);
 	const paginated = new engine.HTMLGenerator().generate(plan, format, 'pdf', fontCss, measured.compiledCss, themeCss);
 	return new engine.PageNumberInjector().inject(paginated, plan.totalPages);
 }
 
 /**
  * Runs in the page: the shapes of page 1, in page pixels.
- * Fills: { kind: 'bg' | 'border' | 'img', x, y, w, h, color, gradient?, op }.
+ * Fills: { kind: 'bg' | 'border' | 'img', x, y, w, h, quad? (turned box), radius, color, gradient?, op }.
  * SVG: { kind: 'svg', d, m (matrix to the page), color, stroke?, op }.
- * Text: { color, fontSize, op, lines: [{ x, y, w, h }] }.
+ * Text: { color, fontSize, op, lines: [{ x, y, w, h }] } or, turned, { color, fontSize, op, quad }.
  */
 function readLayout() {
 	const page = document.querySelector('div[data-page-number="1"]') ?? document.querySelector('div[data-page-number]');
 	const pr = page.getBoundingClientRect();
 	const rel = (r) => ({ x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height });
-	const visible = (r) =>
-		r.width > 0.5 && r.height > 0.5 && r.right > pr.left && r.left < pr.right && r.bottom > pr.top && r.top < pr.bottom;
+	const onPage = (r) => r.right >= pr.left && r.left <= pr.right && r.bottom >= pr.top && r.top <= pr.bottom;
+	const visible = (r) => r.width > 0.5 && r.height > 0.5 && onPage(r);
 	const canvas = document.createElement('canvas');
 	canvas.width = canvas.height = 1;
 	const ctx = canvas.getContext('2d', { willReadFrequently: true });
-	// Any CSS colour (oklch…) to rgb(), or null when transparent.
-	const rgb = (c) => {
+	// Any CSS colour (oklch, rgb(… / 15%)…) as { color: 'rgb(r,g,b)', a: alpha }, or null when transparent.
+	const paint = (c) => {
 		ctx.clearRect(0, 0, 1, 1);
 		ctx.fillStyle = '#000';
 		ctx.fillStyle = c;
 		ctx.fillRect(0, 0, 1, 1);
 		const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
-		return a < 5 ? null : `rgb(${r},${g},${b})`;
+		return a < 5 ? null : { color: `rgb(${r},${g},${b})`, a: a / 255 };
 	};
-	const colorsIn = (s) =>
-		(s.match(/(rgba?|oklch|oklab|lab|lch|hsla?|color)\([^()]*\)/g) ?? []).map(rgb).filter(Boolean);
+	const paintsIn = (s) =>
+		(s.match(/(rgba?|oklch|oklab|lab|lch|hsla?|color)\([^()]*\)/g) ?? []).map(paint).filter(Boolean);
+	const style = new Map();
+	const css = (el) => {
+		if (!style.has(el)) style.set(el, getComputedStyle(el));
+		return style.get(el);
+	};
 	const opacity = (el) => {
 		let o = 1;
-		for (let e = el; e && e !== page.parentElement; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+		for (let e = el; e && e !== page.parentElement; e = e.parentElement) o *= parseFloat(css(e).opacity);
 		return o;
 	};
-	// A transform other than a translation turns the box: its corners are read
-	// with four probes placed in the element's own coordinates.
-	const turned = (el) => {
-		for (let e = el; e && e !== page; e = e.parentElement) {
-			const t = getComputedStyle(e).transform;
-			if (t !== 'none' && !/^matrix\(1, 0, 0, 1,/.test(t)) return true;
+	// The part of the page an element can paint on: its ancestors' overflow
+	// clipping intersected, or null when `clip` hides it (as sr-only does).
+	const clipCache = new Map();
+	const clipOf = (el) => {
+		if (!el || el === page.parentElement) return { l: -Infinity, t: -Infinity, r: Infinity, b: Infinity };
+		if (clipCache.has(el)) return clipCache.get(el);
+		let clip = clipOf(el.parentElement);
+		const cs = css(el);
+		if (clip && cs.clip && cs.clip !== 'auto') clip = null;
+		if (clip && el instanceof HTMLElement && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.clipPath !== 'none')) {
+			const r = el.getBoundingClientRect();
+			clip = { l: Math.max(clip.l, r.left), t: Math.max(clip.t, r.top), r: Math.min(clip.r, r.right), b: Math.min(clip.b, r.bottom) };
 		}
-		return false;
+		clipCache.set(el, clip);
+		return clip;
+	};
+	// Its own clipping applies to its children, not to its own box.
+	const parentClip = (el) => clipOf(el.parentElement);
+	const clipRect = (r, clip) => {
+		if (!clip) return null;
+		const [l, t, rr, b] = [Math.max(r.left, clip.l), Math.max(r.top, clip.t), Math.min(r.right, clip.r), Math.min(r.bottom, clip.b)];
+		return rr - l > 0.5 && b - t > 0.5 ? { left: l, top: t, right: rr, bottom: b, width: rr - l, height: b - t } : null;
+	};
+	const turnedCache = new Map();
+	// A transform other than a translation (transform, rotate or scale) turns
+	// the box: its corners are read with four probes in its own coordinates.
+	const turned = (el) => {
+		if (!el || el === page) return false;
+		if (turnedCache.has(el)) return turnedCache.get(el);
+		const cs = css(el);
+		const own = (cs.transform !== 'none' && !/^matrix\(1, 0, 0, 1,/.test(cs.transform)) || cs.rotate !== 'none' || cs.scale !== 'none';
+		const result = own || turned(el.parentElement);
+		turnedCache.set(el, result);
+		return result;
 	};
 	const corners = (el) => {
-		const cs = getComputedStyle(el);
+		// A probe takes no box in a replaced element: it stays upright.
+		if (!(el instanceof HTMLElement) || ['IMG', 'CANVAS', 'VIDEO', 'IFRAME', 'INPUT', 'SVG'].includes(el.tagName.toUpperCase())) return null;
+		const cs = css(el);
 		const [bl, bt] = [parseFloat(cs.borderLeftWidth), parseFloat(cs.borderTopWidth)];
 		const [w, h] = [el.offsetWidth, el.offsetHeight];
 		const position = el.style.position;
@@ -189,7 +247,7 @@ function readLayout() {
 			return [r.left - pr.left, r.top - pr.top];
 		});
 		el.style.position = position;
-		return points;
+		return points.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y)) ? points : null;
 	};
 	// Average colour of the drawn pixels, and the share of the box they cover.
 	const averageColor = (el) => {
@@ -208,47 +266,60 @@ function readLayout() {
 				a += w;
 			}
 			if (a === 0) return null;
-			return { color: `rgb(${Math.round(r / a)},${Math.round(g / a)},${Math.round(b / a)})`, coverage: a / (px.length / 4) };
+			return { color: `rgb(${Math.round(r / a)},${Math.round(g / a)},${Math.round(b / a)})`, a: a / (px.length / 4) };
 		} catch {
-			return { color: 'rgb(200,200,200)', coverage: 1 };
+			return { color: 'rgb(200,200,200)', a: 1 };
 		}
 	};
 	const fills = [];
 	const svg = [];
 	for (const el of page.querySelectorAll('*')) {
-		const cs = getComputedStyle(el);
+		const cs = css(el);
 		if (cs.visibility === 'hidden' || cs.display === 'none') continue;
-		const r = el.getBoundingClientRect();
-		if (!visible(r)) continue;
 		const op = opacity(el);
 		if (op < 0.02) continue;
-		const box = turned(el) ? { ...rel(r), quad: corners(el) } : rel(r);
-		const bg = rgb(cs.backgroundColor);
-		if (bg) fills.push({ kind: 'bg', ...box, color: bg, op });
-		if (cs.backgroundImage.includes('gradient')) {
-			const stops = colorsIn(cs.backgroundImage);
-			if (stops.length) fills.push({ kind: 'bg', ...box, color: stops[0], gradient: stops, op });
+		const r = el.getBoundingClientRect();
+		const isSvgShape = el instanceof SVGGeometryElement || el instanceof SVGTextContentElement;
+		if (!isSvgShape) {
+			const quad = turned(el) ? corners(el) : null;
+			// An upright box is cut to its clip; a turned one is kept whole unless clipped away.
+			const shown = quad ? (clipRect(r, parentClip(el)) && r) : clipRect(r, parentClip(el));
+			if (!shown || !visible(shown)) continue;
+			const box = { ...rel(shown), ...(quad && { quad }) };
+			const radius = quad ? 0 : Math.min(parseFloat(cs.borderTopLeftRadius) || 0, box.w / 2, box.h / 2);
+			const bg = paint(cs.backgroundColor);
+			if (bg) fills.push({ kind: 'bg', ...box, radius, color: bg.color, op: op * bg.a });
+			if (cs.backgroundImage.includes('gradient')) {
+				const stops = paintsIn(cs.backgroundImage);
+				if (stops.length) fills.push({ kind: 'bg', ...box, radius, color: stops[0].color, gradient: stops, op });
+			}
+			for (const side of quad ? [] : ['Top', 'Bottom', 'Left', 'Right']) {
+				const bw = parseFloat(cs[`border${side}Width`]);
+				const color = paint(cs[`border${side}Color`]);
+				if (bw < 1 || cs[`border${side}Style`] === 'none' || !color) continue;
+				const edge =
+					side === 'Top' ? { ...box, h: bw }
+					: side === 'Bottom' ? { ...box, y: box.y + box.h - bw, h: bw }
+					: side === 'Left' ? { ...box, w: bw }
+					: { ...box, x: box.x + box.w - bw, w: bw };
+				fills.push({ kind: 'border', ...edge, radius: 0, color: color.color, op: op * color.a });
+			}
+			if (el.tagName === 'IMG' || el.tagName === 'CANVAS') {
+				const average = averageColor(el);
+				if (average) fills.push({ kind: 'img', ...box, radius, color: average.color, op: op * average.a });
+			}
+			continue;
 		}
-		for (const side of box.quad ? [] : ['Top', 'Bottom', 'Left', 'Right']) {
-			const bw = parseFloat(cs[`border${side}Width`]);
-			const color = rgb(cs[`border${side}Color`]);
-			if (bw < 1 || cs[`border${side}Style`] === 'none' || !color) continue;
-			const edge =
-				side === 'Top' ? { ...box, h: bw }
-				: side === 'Bottom' ? { ...box, y: box.y + box.h - bw, h: bw }
-				: side === 'Left' ? { ...box, w: bw }
-				: { ...box, x: box.x + box.w - bw, w: bw };
-			fills.push({ kind: 'border', ...edge, color, op });
-		}
-		if (el.tagName === 'IMG' || el.tagName === 'CANVAS') {
-			const average = averageColor(el);
-			if (average) fills.push({ kind: 'img', ...box, color: average.color, op: op * average.coverage });
-		}
-		if (!(el instanceof SVGGeometryElement || el instanceof SVGTextContentElement)) continue;
+		// An SVG shape keeps its geometry: a straight line has a box of no thickness.
+		// It paints only inside its outermost <svg> (a hidden one, of no size, holds shapes for <use>).
+		let root = el.ownerSVGElement;
+		while (root?.ownerSVGElement) root = root.ownerSVGElement;
+		const viewport = root && clipRect(root.getBoundingClientRect(), parentClip(root));
+		const overlaps = (a, b) => a.right >= b.left && a.left <= b.right && a.bottom >= b.top && a.top <= b.bottom;
+		if (!viewport || !onPage(r) || !overlaps(r, viewport)) continue;
 		if (el.closest('defs,clipPath,mask,pattern,symbol,marker')) continue;
-		const fill = cs.fill !== 'none' && !cs.fill.startsWith('url') ? rgb(cs.fill) : null;
-		const stroke =
-			cs.stroke !== 'none' && !cs.stroke.startsWith('url') && parseFloat(cs.strokeWidth) > 0 ? rgb(cs.stroke) : null;
+		const fill = cs.fill !== 'none' && !cs.fill.startsWith('url') ? paint(cs.fill) : null;
+		const stroke = cs.stroke !== 'none' && !cs.stroke.startsWith('url') && parseFloat(cs.strokeWidth) > 0 ? paint(cs.stroke) : null;
 		const ctm = el.getScreenCTM();
 		if (!ctm) continue;
 		const m = [ctm.a, ctm.b, ctm.c, ctm.d, ctm.e - pr.left, ctm.f - pr.top];
@@ -256,9 +327,14 @@ function readLayout() {
 		if (el instanceof SVGTextContentElement) {
 			// <tspan> and <textPath> are read through their <text>.
 			if (tag !== 'text' || !fill) continue;
+			// The addressable characters are the text with its white space collapsed;
+			// when that does not line up, every character gets a bar.
+			const collapsed = /^pre/.test(cs.whiteSpace) ? el.textContent : el.textContent.replace(/\s+/g, ' ').trim();
+			const count = el.getNumberOfChars();
+			const chars = collapsed.length === count ? collapsed : null;
 			let d = '';
-			for (let i = 0; i < el.getNumberOfChars(); i++) {
-				if (!el.textContent[i]?.trim()) continue;
+			for (let i = 0; i < count; i++) {
+				if (chars && !chars[i].trim()) continue;
 				let b;
 				try {
 					b = el.getExtentOfChar(i);
@@ -267,20 +343,25 @@ function readLayout() {
 				}
 				const a = (el.getRotationOfChar(i) * Math.PI) / 180;
 				const [cx, cy, w, h] = [b.x + b.width / 2, b.y + b.height / 2, b.width * 0.8, b.height * 0.45];
-				const corners = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(
+				const points = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(
 					([x, y]) => `${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(2)} ${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(2)}`
 				);
-				d += `M${corners.join('L')}z`;
+				d += `M${points.join('L')}z`;
 			}
-			if (d) svg.push({ kind: 'svg', d, m, color: fill, op: op * parseFloat(cs.fillOpacity) });
+			if (d) svg.push({ kind: 'svg', d, m, color: fill.color, op: op * fill.a * parseFloat(cs.fillOpacity) });
 			continue;
 		}
 		const v = (k) => el[k].baseVal.value;
 		let d = null;
 		if (tag === 'path') d = el.getAttribute('d');
 		else if (tag === 'line') d = `M${v('x1')} ${v('y1')}L${v('x2')} ${v('y2')}`;
-		else if (tag === 'rect') d = `M${v('x')} ${v('y')}h${v('width')}v${v('height')}h${-v('width')}z`;
-		else if (tag === 'circle' || tag === 'ellipse') {
+		else if (tag === 'rect') {
+			const [x, y, w, h] = [v('x'), v('y'), v('width'), v('height')];
+			const rx = Math.min(el.rx.baseVal.value || el.ry.baseVal.value, w / 2, h / 2);
+			d = rx > 0
+				? `M${x + rx} ${y}h${w - 2 * rx}a${rx} ${rx} 0 0 1 ${rx} ${rx}v${h - 2 * rx}a${rx} ${rx} 0 0 1 ${-rx} ${rx}h${2 * rx - w}a${rx} ${rx} 0 0 1 ${-rx} ${-rx}v${2 * rx - h}a${rx} ${rx} 0 0 1 ${rx} ${-rx}z`
+				: `M${x} ${y}h${w}v${h}h${-w}z`;
+		} else if (tag === 'circle' || tag === 'ellipse') {
 			const [cx, cy] = [v('cx'), v('cy')];
 			const [rx, ry] = tag === 'circle' ? [v('r'), v('r')] : [v('rx'), v('ry')];
 			d = `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0z`;
@@ -288,21 +369,39 @@ function readLayout() {
 			d = 'M' + [...el.points].map((p) => `${p.x} ${p.y}`).join('L') + (tag === 'polygon' ? 'z' : '');
 		}
 		if (!d) continue;
-		if (fill && tag !== 'line' && tag !== 'polyline') svg.push({ kind: 'svg', d, m, color: fill, op: op * parseFloat(cs.fillOpacity) });
-		if (stroke) svg.push({ kind: 'svg', d, m, color: stroke, stroke: parseFloat(cs.strokeWidth), op: op * parseFloat(cs.strokeOpacity) });
+		if (fill && tag !== 'line' && tag !== 'polyline') svg.push({ kind: 'svg', d, m, color: fill.color, op: op * fill.a * parseFloat(cs.fillOpacity) });
+		if (stroke) svg.push({ kind: 'svg', d, m, color: stroke.color, stroke: parseFloat(cs.strokeWidth), op: op * stroke.a * parseFloat(cs.strokeOpacity) });
 	}
 	const texts = [];
 	const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
 	for (let n = walker.nextNode(); n; n = walker.nextNode()) {
 		if (!n.textContent.trim()) continue;
 		const el = n.parentElement;
-		const cs = getComputedStyle(el);
-		const color = rgb(cs.color);
+		const cs = css(el);
+		const color = paint(cs.color);
 		if (cs.visibility === 'hidden' || el.closest('svg') || !color) continue;
+		const clip = clipOf(el);
+		const op = opacity(el) * color.a;
 		const range = document.createRange();
 		range.selectNodeContents(n);
-		const lines = [...range.getClientRects()].filter(visible).map(rel);
-		if (lines.length) texts.push({ color, fontSize: parseFloat(cs.fontSize), op: opacity(el), lines });
+		const rects = [...range.getClientRects()].map((r) => clipRect(r, clip)).filter((r) => r && visible(r));
+		if (!rects.length) continue;
+		const fontSize = parseFloat(cs.fontSize);
+		// Turned text: one bar along the middle of its element, turned with it.
+		const box = turned(el) ? el.closest('*:not(span,a,b,i,em,strong,small,sup,sub)') : null;
+		const quad = box ? corners(box) : null;
+		if (quad) {
+			const [a, b, c, d] = quad;
+			const mid = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+			const long = Math.hypot(b[0] - a[0], b[1] - a[1]) >= Math.hypot(d[0] - a[0], d[1] - a[1]);
+			// Shrink the short side to a bar of about half a line.
+			const [p0, p1, p2, p3] = long ? [a, b, c, d] : [b, c, d, a];
+			const side = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]);
+			const t = Math.max(0, (side - fontSize * 0.55) / 2 / Math.max(side, 1e-6));
+			texts.push({ color: color.color, fontSize, op, quad: [mid(p0, p3, t), mid(p1, p2, t), mid(p1, p2, 1 - t), mid(p0, p3, 1 - t)] });
+			continue;
+		}
+		texts.push({ color: color.color, fontSize, op, lines: rects.map(rel) });
 	}
 	return { width: pr.width, height: pr.height, fills, svg, texts };
 }
@@ -331,14 +430,14 @@ function draw(layout) {
 		if (f.gradient?.length > 1) {
 			const id = `g${defs.length}`;
 			const vertical = f.h > f.w;
-			const stops = f.gradient.map((c, i) => `<stop offset="${n3(i / (f.gradient.length - 1))}" stop-color="${c}"/>`).join('');
+			const stops = f.gradient.map((c, i) => `<stop offset="${n3(i / (f.gradient.length - 1))}" stop-color="${c.color}"${c.a < 0.99 ? ` stop-opacity="${n3(c.a)}"` : ''}/>`).join('');
 			defs += `<linearGradient id="${id}" x2="${vertical ? 0 : 1}" y2="${vertical ? 1 : 0}">${stops}</linearGradient>`;
 			paint = `url(#${id})`;
 		}
 		shapes.push(
 			f.quad
 				? `<polygon points="${f.quad.map(([x, y]) => `${n1(x)},${n1(y)}`).join(' ')}" fill="${paint}"${alpha(f.op)}/>`
-				: `<rect x="${n1(f.x)}" y="${n1(f.y)}" width="${n1(f.w)}" height="${n1(f.h)}" fill="${paint}"${alpha(f.op)}/>`
+				: `<rect x="${n1(f.x)}" y="${n1(f.y)}" width="${n1(f.w)}" height="${n1(f.h)}"${f.radius > 0.5 ? ` rx="${n1(f.radius)}"` : ''} fill="${paint}"${alpha(f.op)}/>`
 		);
 	}
 	for (const s of layout.svg) {
@@ -347,6 +446,10 @@ function draw(layout) {
 	}
 	for (const t of layout.texts) {
 		const color = lighten(t.color, TEXT_TINT);
+		if (t.quad) {
+			shapes.push(`<polygon points="${t.quad.map(([x, y]) => `${n1(x)},${n1(y)}`).join(' ')}" fill="${color}"${alpha(t.op)}/>`);
+			continue;
+		}
 		for (const r of t.lines) {
 			const h = Math.max(2, Math.min(r.h, t.fontSize) * 0.55);
 			shapes.push(`<rect x="${n1(r.x)}" y="${n1(r.y + (r.h - h) / 2)}" width="${n1(r.w)}" height="${n1(h)}" rx="1" fill="${color}"${alpha(t.op)}/>`);
