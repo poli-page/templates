@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="240" height="339">
+<rect width="794" height="1123" fill="#fff"/>
+<rect x="54" y="50" width="44" height="44" rx="4" fill="#9aa3b2"/>
+<rect x="112" y="56" width="170" height="12" rx="2" fill="#b8bfcc"/>
+<rect x="112" y="78" width="120" height="8" rx="2" fill="#d5dae2"/>
+<rect x="560" y="56" width="180" height="22" rx="2" fill="#c3c9d4"/>
+<rect x="620" y="88" width="120" height="8" rx="2" fill="#d5dae2"/>
+<rect x="54" y="150" width="90" height="7" rx="2" fill="#c3c9d4"/>
+<rect x="54" y="168" width="240" height="9" rx="2" fill="#d5dae2"/>
+<rect x="54" y="186" width="200" height="9" rx="2" fill="#d5dae2"/>
+<rect x="54" y="204" width="220" height="9" rx="2" fill="#d5dae2"/>
+<rect x="420" y="150" width="90" height="7" rx="2" fill="#c3c9d4"/>
+<rect x="420" y="168" width="230" height="9" rx="2" fill="#d5dae2"/>
+<rect x="420" y="186" width="180" height="9" rx="2" fill="#d5dae2"/>
+<rect x="420" y="204" width="210" height="9" rx="2" fill="#d5dae2"/>
+<rect x="54" y="260" width="686" height="80" fill="#f3f4f6"/>
+<rect x="74" y="280" width="600" height="9" rx="2" fill="#d5dae2"/>
+<rect x="74" y="298" width="640" height="9" rx="2" fill="#d5dae2"/>
+<rect x="74" y="316" width="420" height="9" rx="2" fill="#d5dae2"/>
+<rect x="54" y="370" width="686" height="32" fill="#8e98a8"/>
+<g fill="#d5dae2">
+<rect x="74" y="383" width="160" height="7" rx="2" fill="#e9ecf1"/><rect x="460" y="383" width="60" height="7" rx="2" fill="#e9ecf1"/><rect x="560" y="383" width="60" height="7" rx="2" fill="#e9ecf1"/><rect x="660" y="383" width="60" height="7" rx="2" fill="#e9ecf1"/>
+</g>
+<g id="row"><rect x="74" y="420" width="300" height="8" rx="2" fill="#d5dae2"/><rect x="480" y="420" width="40" height="8" rx="2" fill="#d5dae2"/><rect x="570" y="420" width="50" height="8" rx="2" fill="#d5dae2"/><rect x="660" y="420" width="60" height="8" rx="2" fill="#c3c9d4"/><rect x="54" y="440" width="686" height="1" fill="#eceef2"/></g>
+<use href="#row" y="32"/><use href="#row" y="64"/><use href="#row" y="96"/><use href="#row" y="128"/><use href="#row" y="160"/><use href="#row" y="192"/><use href="#row" y="224"/><use href="#row" y="256"/><use href="#row" y="288"/>
+<rect x="480" y="745" width="100" height="9" rx="2" fill="#d5dae2"/><rect x="640" y="745" width="80" height="9" rx="2" fill="#d5dae2"/>
+<rect x="480" y="770" width="100" height="9" rx="2" fill="#d5dae2"/><rect x="640" y="770" width="80" height="9" rx="2" fill="#d5dae2"/>
+<rect x="460" y="800" width="280" height="40" rx="4" fill="#9aa3b2"/>
+<rect x="480" y="816" width="90" height="9" rx="2" fill="#e9ecf1"/><rect x="630" y="814" width="90" height="12" rx="2" fill="#e9ecf1"/>
+<rect x="54" y="880" width="120" height="7" rx="2" fill="#c3c9d4"/>
+<rect x="54" y="898" width="380" height="8" rx="2" fill="#d5dae2"/><rect x="54" y="914" width="340" height="8" rx="2" fill="#d5dae2"/>
+<rect x="0" y="1075" width="794" height="48" fill="#f3f4f6"/>
+<rect x="54" y="1095" width="140" height="7" rx="2" fill="#c3c9d4"/><rect x="620" y="1095" width="120" height="7" rx="2" fill="#c3c9d4"/>
+</svg>
