@@ -19,7 +19,9 @@
  *     per character, turned with it.
  * The drawing is rasterised to a PNG of THUMBNAIL_WIDTH pixels.
  *
- * The structures collection has no picture: the gallery draws its layouts.
+ * The structures collection is drawn as the editor's gallery draws its
+ * layouts (STRUCTURE_ZONES): an empty page with its header, sidebar and
+ * footer zones tinted, since its pages hold almost nothing to redraw.
  * Run `node tools/build-template-manifests.mjs` afterwards: index.json lists
  * the pictures that exist.
  */
@@ -34,8 +36,23 @@ const REPO = path.resolve(__dirname, '..');
 
 /** Width of a picture in pixels: above twice the width the gallery shows a page at. */
 const THUMBNAIL_WIDTH = 240;
-/** Collections the gallery draws by itself. */
-const SKIPPED_COLLECTIONS = new Set(['structures']);
+/** The collection drawn as layout diagrams. */
+const STRUCTURES = 'structures';
+/**
+ * The zones of each structure, as the editor's create-template wizard draws
+ * them on a 72 x 96 page: a header and a footer 16 high, a sidebar 16 wide,
+ * at 30% of the action, success and warning colours (light theme tokens).
+ * `sidebar` is left or right; `fullHeight` puts it beside the header and footer.
+ */
+const STRUCTURE_ZONES = {
+	blank: null,
+	'header-main-footer': {},
+	'header-sidebar-main-footer': { sidebar: 'left' },
+	'header-main-sidebar-footer': { sidebar: 'right' },
+	'sidebar-header-main-footer': { sidebar: 'left', fullHeight: true },
+	'header-main-footer-sidebar': { sidebar: 'right', fullHeight: true },
+};
+const STRUCTURE_COLOURS = { page: '#faf9f6', line: '#e4e0d8', header: '#2a5ea8', footer: '#0d7356', sidebar: '#8a5a00' };
 /** Share of white mixed into a text bar's colour. */
 const TEXT_TINT = 0.45;
 /** poli.generatedAt of every picture. */
@@ -70,14 +87,12 @@ async function loadEngine(poliPage) {
 /** Templates to draw, from index.json: [{ collection, name }]. */
 async function listTemplates(only) {
 	const index = JSON.parse(await fs.readFile(path.join(REPO, 'index.json'), 'utf-8'));
-	const all = Object.entries(index.collections)
-		.filter(([collection]) => !SKIPPED_COLLECTIONS.has(collection))
-		.flatMap(([collection, c]) => c.templates.map((t) => ({ collection, name: t.name })));
+	const all = Object.entries(index.collections).flatMap(([collection, c]) => c.templates.map((t) => ({ collection, name: t.name })));
 	if (only.length === 0) return all;
 	const wanted = new Set(only);
 	const unknown = only.filter((o) => !all.some((t) => `${t.collection}/${t.name}` === o));
 	if (unknown.length) {
-		console.error(`Unknown or skipped templates: ${unknown.join(', ')}`);
+		console.error(`Unknown templates: ${unknown.join(', ')}`);
 		process.exit(1);
 	}
 	return all.filter((t) => wanted.has(`${t.collection}/${t.name}`));
@@ -536,6 +551,29 @@ function draw(layout) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n1(W)} ${n1(H)}"><defs>${defs}</defs><rect width="100%" height="100%" fill="#fff"/>${shapes.join('')}</svg>`;
 }
 
+/** The layout diagram of a structure, on an A4 portrait page (its manifest's format). */
+function drawStructure(name) {
+	if (!(name in STRUCTURE_ZONES)) throw new Error(`No zones for structure ${name}: add it to STRUCTURE_ZONES`);
+	const zones = STRUCTURE_ZONES[name];
+	const [W, H] = [794, 1123];
+	// One unit of the editor's 72 x 96 diagram.
+	const u = W / 72;
+	const band = 16 * u;
+	const c = STRUCTURE_COLOURS;
+	const tint = (x, y, w, h, colour) =>
+		`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${colour}" fill-opacity="0.3"/>`;
+	const shapes = [];
+	if (zones) {
+		const side = zones.sidebar ? band : 0;
+		const sideX = zones.sidebar === 'right' ? W - side : 0;
+		// Header and footer span the page, or the width the sidebar leaves.
+		const [bx, bw] = zones.fullHeight ? [zones.sidebar === 'left' ? side : 0, W - side] : [0, W];
+		shapes.push(tint(bx, 0, bw, band, c.header), tint(bx, H - band, bw, band, c.footer));
+		if (zones.sidebar) shapes.push(zones.fullHeight ? tint(sideX, 0, side, H, c.sidebar) : tint(sideX, band, side, H - 2 * band, c.sidebar));
+	}
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${c.page}"/>${shapes.join('')}<rect x="${n1(u / 2)}" y="${n1(u / 2)}" width="${n1(W - u)}" height="${n1(H - u)}" fill="none" stroke="${c.line}" stroke-width="${n1(u)}"/></svg>`;
+}
+
 /** An SVG drawing as a PNG THUMBNAIL_WIDTH pixels wide. */
 async function rasterise(page, svgText) {
 	const [, vw, vh] = svgText.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
@@ -562,13 +600,18 @@ async function main() {
 			console.log(`✓ ${path.relative(REPO, UNKNOWN_TARGET)}`);
 		}
 		for (const { collection, name } of templates) {
+			const target = path.join(REPO, collection, 'templates', name, 'thumbnail.png');
+			if (collection === STRUCTURES) {
+				await fs.writeFile(target, await rasterise(page, drawStructure(name)));
+				console.log(`✓ ${path.relative(REPO, target)} (layout diagram)`);
+				continue;
+			}
 			const html = await renderTemplate(engine, collection, name);
 			await page.setViewport({ width: 1600, height: 1600, deviceScaleFactor: 1 });
 			await page.setContent(html, { waitUntil: 'load' });
 			await page.evaluate(() => document.fonts.ready);
 			const layout = await page.evaluate(readLayout);
 			const png = await rasterise(page, draw(layout));
-			const target = path.join(REPO, collection, 'templates', name, 'thumbnail.png');
 			await fs.writeFile(target, png);
 			console.log(`✓ ${path.relative(REPO, target)} (${Math.round(png.length / 1024)} KB)`);
 		}
