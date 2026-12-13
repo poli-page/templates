@@ -4,6 +4,10 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.13.2
+
+- The `.poli-page/settings.json` of each collection is no longer in the repository or the npm package: it holds the editor preferences of whoever opens the collection (zoom, indentation), and each collection's `.gitignore` now lists it. A template's default format stays in the collection's `poli-page.json`.
+
 ### 0.13.1
 
 - `showcase`: every template sets its text in a font it ships, so the editor no longer warns that a font comes from this computer. The `font-mono` text of `invoice`, `pay-slip` and `delivery-note` uses JetBrains Mono, in place of the host's monospace font (Menlo, Consolas...). `cerfa-15776` uses Arimo in place of Helvetica Neue. The comb fields of `cerfa-15776` and `form-w9` use Cousine, which has the widths of Courier New, in place of Courier New.
