@@ -312,7 +312,7 @@ const CONFIG = {
 					suggestions: [
 						'Switch the format: the dashed box on page 1 names the page it is printed on.',
 						'Switch between A3, A4 and A6: the scale in tailwind.css keeps every page in proportion.',
-						'Remove poli-landscape from part 3: the format table stays in the document orientation.',
+						'Remove poli-landscape from part 3: the format table stays in the document orientation, right after part 2.',
 						'Add a6-portrait:hidden to the COMMON USE column cells and header: the table narrows on A6.',
 						'Add rows to formats in the data: the landscape table runs onto a second page with its header.',
 					],
