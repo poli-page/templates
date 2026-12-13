@@ -20,8 +20,8 @@
  * The drawing is rasterised to a PNG of THUMBNAIL_WIDTH pixels.
  *
  * The structures collection is drawn as the editor's gallery draws its
- * layouts (STRUCTURE_ZONES): an empty page with its header, sidebar and
- * footer zones tinted, since its pages hold almost nothing to redraw.
+ * layouts (STRUCTURE_ZONES): its header, main, sidebar and footer zones as
+ * tinted blocks on a white page, since its pages hold almost nothing to redraw.
  * Run `node tools/build-template-manifests.mjs` afterwards: index.json lists
  * the pictures that exist.
  */
@@ -40,9 +40,9 @@ const THUMBNAIL_WIDTH = 240;
 const STRUCTURES = 'structures';
 /**
  * The zones of each structure, as the editor's create-template wizard draws
- * them on a 72 x 96 page: a header and a footer 16 high, a sidebar 16 wide,
- * at 30% of the action, success and warning colours (light theme tokens).
- * `sidebar` is left or right; `fullHeight` puts it beside the header and footer.
+ * them: on a white page, a header, the main area and a footer stacked inside
+ * a margin, and a sidebar beside the main area (`left` or `right`), or beside
+ * all three with `fullHeight`. `blank` is the bare page.
  */
 const STRUCTURE_ZONES = {
 	blank: null,
@@ -52,7 +52,9 @@ const STRUCTURE_ZONES = {
 	'sidebar-header-main-footer': { sidebar: 'left', fullHeight: true },
 	'header-main-footer-sidebar': { sidebar: 'right', fullHeight: true },
 };
-const STRUCTURE_COLOURS = { page: '#faf9f6', line: '#e4e0d8', header: '#2a5ea8', footer: '#0d7356', sidebar: '#8a5a00' };
+const STRUCTURE_COLOURS = { page: '#ffffff', header: '#cad6f2', main: '#f1f1ee', footer: '#d4e7d4', sidebar: '#f2e6be' };
+/** Sizes of the diagram, in parts of the page width. */
+const STRUCTURE_SIZES = { margin: 0.065, gap: 0.037, band: 0.2, sidebar: 0.21, radius: 0.012 };
 /** Share of white mixed into a text bar's colour. */
 const TEXT_TINT = 0.45;
 /** poli.generatedAt of every picture. */
@@ -556,22 +558,31 @@ function drawStructure(name) {
 	if (!(name in STRUCTURE_ZONES)) throw new Error(`No zones for structure ${name}: add it to STRUCTURE_ZONES`);
 	const zones = STRUCTURE_ZONES[name];
 	const [W, H] = [794, 1123];
-	// One unit of the editor's 72 x 96 diagram.
-	const u = W / 72;
-	const band = 16 * u;
+	const [margin, gap, band, side, rx] = ['margin', 'gap', 'band', 'sidebar', 'radius'].map((k) => STRUCTURE_SIZES[k] * W);
 	const c = STRUCTURE_COLOURS;
-	const tint = (x, y, w, h, colour) =>
-		`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${colour}" fill-opacity="0.3"/>`;
+	const zone = (x, y, w, h, colour) =>
+		`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(rx)}" fill="${colour}"/>`;
 	const shapes = [];
 	if (zones) {
-		const side = zones.sidebar ? band : 0;
-		const sideX = zones.sidebar === 'right' ? W - side : 0;
-		// Header and footer span the page, or the width the sidebar leaves.
-		const [bx, bw] = zones.fullHeight ? [zones.sidebar === 'left' ? side : 0, W - side] : [0, W];
-		shapes.push(tint(bx, 0, bw, band, c.header), tint(bx, H - band, bw, band, c.footer));
-		if (zones.sidebar) shapes.push(zones.fullHeight ? tint(sideX, 0, side, H, c.sidebar) : tint(sideX, band, side, H - 2 * band, c.sidebar));
+		const [top, bottom] = [margin, H - margin];
+		const sidebar = zones.sidebar ? side + gap : 0;
+		// The column of header, main and footer: the inner width the sidebar leaves.
+		const colX = margin + (zones.sidebar === 'left' && zones.fullHeight ? sidebar : 0);
+		const colW = W - 2 * margin - (zones.fullHeight ? sidebar : 0);
+		const mainTop = top + band + gap;
+		const mainBottom = bottom - band - gap;
+		shapes.push(zone(colX, top, colW, band, c.header), zone(colX, bottom - band, colW, band, c.footer));
+		// The main area: beside the sidebar unless the sidebar spans the page.
+		const mainX = colX + (zones.sidebar === 'left' && !zones.fullHeight ? sidebar : 0);
+		const mainW = colW - (zones.sidebar && !zones.fullHeight ? sidebar : 0);
+		shapes.push(zone(mainX, mainTop, mainW, mainBottom - mainTop, c.main));
+		if (zones.sidebar) {
+			const sideX = zones.sidebar === 'left' ? margin : W - margin - side;
+			const [sideTop, sideBottom] = zones.fullHeight ? [top, bottom] : [mainTop, mainBottom];
+			shapes.push(zone(sideX, sideTop, side, sideBottom - sideTop, c.sidebar));
+		}
 	}
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${c.page}"/>${shapes.join('')}<rect x="${n1(u / 2)}" y="${n1(u / 2)}" width="${n1(W - u)}" height="${n1(H - u)}" fill="none" stroke="${c.line}" stroke-width="${n1(u)}"/></svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${c.page}"/>${shapes.join('')}</svg>`;
 }
 
 /** An SVG drawing as a PNG THUMBNAIL_WIDTH pixels wide. */
