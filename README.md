@@ -9,7 +9,9 @@ All official Poli Page templates
 - `showcase`: every template sets its text in a font it ships, so the editor no longer warns that a font comes from this computer. The `font-mono` text of `invoice`, `pay-slip` and `delivery-note` uses JetBrains Mono, in place of the host's monospace font (Menlo, Consolas...). `cerfa-15776` uses Arimo in place of Helvetica Neue. The comb fields of `cerfa-15776` and `form-w9` use Cousine, which has the widths of Courier New, in place of Courier New.
 - `crazy/car-inspection`: the digits under the VIN barcode use IBM Plex Mono (`[&_text]:font-mono`), in place of the `monospace` the barcode SVG names.
 - `crazy/flipbook`: the arrow at the foot of the page is drawn in SVG, since IBM Plex Mono has no "→" glyph and the host font set it.
-- Adds the JetBrains Mono and Cousine fonts (SIL Open Font License) to `showcase/assets/fonts`, with their copyright lines in `OFL.txt`.
+- `getting-started`: the `code` and `pre` of lessons 01 to 03 use JetBrains Mono, in place of the host's monospace font.
+- Adds the JetBrains Mono and Cousine fonts (SIL Open Font License) to `showcase/assets/fonts`, and JetBrains Mono to `getting-started/assets/fonts`, with their copyright lines in `OFL.txt`.
+- `tools/build-template-manifests.mjs`: a template with `code`, `kbd`, `samp` or `pre` uses `font-mono`, which Tailwind's preflight gives them, so its manifest declares the collection's mono font.
 
 ### 0.13.0
 

@@ -652,6 +652,9 @@ function collectFontTokens(text) {
 	for (const m of text.matchAll(/\bfont-[a-z0-9-]+\b/g)) {
 		found.add(m[0]);
 	}
+	// Tailwind's preflight sets code, kbd, samp and pre in the theme's
+	// --font-mono, with no class in the template.
+	if (/<(code|kbd|samp|pre)\b/i.test(text)) found.add('font-mono');
 	return found;
 }
 
