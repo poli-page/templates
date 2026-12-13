@@ -32,6 +32,11 @@
       "family": "DM Serif Display",
       "src": "fonts/dm-serif-display-latin.woff2",
       "weight": 400
+    },
+    {
+      "family": "JetBrains Mono",
+      "src": "fonts/jetbrains-mono-latin.woff2",
+      "weight": 400
     }
   ]
 }

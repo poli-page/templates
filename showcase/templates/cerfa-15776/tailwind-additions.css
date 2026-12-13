@@ -1,6 +1,6 @@
 @theme {
-  --font-cerfa: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
-  --font-cerfa-mono: "Courier New", "Courier", monospace;
+  --font-cerfa: "Arimo", sans-serif;
+  --font-cerfa-mono: "Cousine", monospace;
   --font-ephesis: "Ephesis", cursive;
 
   --color-cerfa: #0b3683;

@@ -17,6 +17,9 @@
   --font-body: 'Work Sans', sans-serif;
   --font-display: 'Sora', sans-serif;
 
+  /* Account numbers, SKUs, tracking numbers (invoice, pay slip, delivery note) */
+  --font-mono: 'JetBrains Mono', monospace;
+
   /* Invoice palette */
   --color-navy: #0f2b46;
   --color-navy-light: #1a3d5c;
@@ -56,13 +59,13 @@
   --color-pencil: #0f2b46;
 
   /* Cerfa fonts */
-  --font-cerfa: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
-  --font-cerfa-mono: 'Courier New', 'Courier', monospace;
+  --font-cerfa: 'Arimo', sans-serif;
+  --font-cerfa-mono: 'Cousine', monospace;
   --font-ephesis: 'Ephesis', cursive;
 
   /* W-9 fonts */
-  --font-w9: 'Arimo', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
-  --font-w9-mono: 'Courier New', 'Courier', monospace;
+  --font-w9: 'Arimo', sans-serif;
+  --font-w9-mono: 'Cousine', monospace;
 }
 
 @layer components {

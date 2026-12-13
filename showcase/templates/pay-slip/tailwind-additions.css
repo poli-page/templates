@@ -1,6 +1,7 @@
 @theme {
 	--font-sans: 'DM Sans', sans-serif;
 	--font-display: 'Sora', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
 
 	--color-forest: #1b4332;
 	--color-emerald: #059669;

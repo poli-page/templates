@@ -4,6 +4,11 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.13.1
+
+- `showcase`: every template sets its text in a font it ships, so the editor no longer warns that a font comes from this computer. The `font-mono` text of `invoice`, `pay-slip` and `delivery-note` uses JetBrains Mono, in place of the host's monospace font (Menlo, Consolas...). `cerfa-15776` uses Arimo in place of Helvetica Neue. The comb fields of `cerfa-15776` and `form-w9` use Cousine, which has the widths of Courier New, in place of Courier New.
+- Adds the JetBrains Mono and Cousine fonts (SIL Open Font License) to `showcase/assets/fonts`, with their copyright lines in `OFL.txt`.
+
 ### 0.13.0
 
 - `index.json`: each template gives its gallery picture as `thumbnail`, the path of `<collection>/templates/<template>/thumbnail.png` (240 px wide). `unknownThumbnail` (`thumbnails/unknown.png`) is the picture of a template the gallery cannot identify.

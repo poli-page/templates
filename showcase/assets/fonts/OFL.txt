@@ -2,9 +2,11 @@ The fonts in this folder are licensed under the SIL Open Font License, Version 1
 
 Copyright 2026 The Arimo Project Authors (https://github.com/googlefonts/arimo)
 Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
+Copyright 2026 The Cousine Project Authors (https://github.com/googlefonts/cousine)
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. Copyright 2019 Google LLC.
 Copyright 2004-2021 The Ephesis Project Authors (https://github.com/googlefonts/ephesis)
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
 Copyright 2019 The Work Sans Project Authors (https://github.com/weiweihuanghuang/Work-Sans)
 

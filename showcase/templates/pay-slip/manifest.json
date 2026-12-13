@@ -54,6 +54,11 @@
       "family": "Sora",
       "src": "fonts/sora-latin.woff2",
       "weight": 800
+    },
+    {
+      "family": "JetBrains Mono",
+      "src": "fonts/jetbrains-mono-latin.woff2",
+      "weight": 400
     }
   ]
 }

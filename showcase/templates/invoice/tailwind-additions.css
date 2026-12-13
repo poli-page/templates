@@ -1,6 +1,7 @@
 @theme {
 	--font-sans: 'DM Sans', sans-serif;
 	--font-serif: 'DM Serif Display', serif;
+	--font-mono: 'JetBrains Mono', monospace;
 
 	--color-navy: #0f2b46;
 	--color-accent: #e2725b;
