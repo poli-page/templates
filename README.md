@@ -4,6 +4,11 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.13.0
+
+- `index.json`: each template of `showcase`, `playground`, `getting-started` and `crazy` gives its gallery picture as `thumbnail`, the path of `<collection>/templates/<template>/thumbnail.png` (240 px wide). `unknownThumbnail` (`thumbnails/unknown.png`) is the picture of a template the gallery cannot identify. `structures` has none: the editor draws its layouts.
+- A picture redraws page 1 as flat shapes in the template's colours (backgrounds, one bar per line of text, SVG shapes), from the page the rendering engine lays out. `tools/build-thumbnails.mjs` draws them from a poli-page checkout; `npm test` fails when a listed picture is over 200 KB, which the editor skips.
+
 ### 0.12.2
 
 - `playground/invoice`: the mock gives the tax label the template reads (`"taxLabel": "Sales Tax"`), so the totals read "Sales Tax (8.0%)" instead of " (8.0%)".

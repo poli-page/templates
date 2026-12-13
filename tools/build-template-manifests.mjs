@@ -24,12 +24,17 @@
  * The collection-level poli-page.json and tailwind.css remain the source
  * of truth; this script derives the per-template files from them.
  *
+ * index.json gives a template's picture as `thumbnail` when
+ * <coll>/templates/<tpl>/thumbnail.png exists, and the picture of a template
+ * it cannot identify as `unknownThumbnail` (thumbnails/unknown.png).
+ * tools/build-thumbnails.mjs draws them.
+ *
  * A CONFIG template entry is its description, or { description, suggestions }:
  * `suggestions` are short things to try in the template (the editor and the
  * playground show them to guide a first experiment).
  */
 
-import { promises as fs } from 'node:fs';
+import { promises as fs, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -423,6 +428,13 @@ const CONFIG = {
 	},
 };
 
+/** A template's picture in the gallery, next to its HTML. */
+const THUMBNAIL_FILE = 'thumbnail.png';
+/** The picture of a template the gallery cannot identify. */
+const UNKNOWN_THUMBNAIL = 'thumbnails/unknown.png';
+/** Largest picture the editor downloads (MAX_THUMBNAIL_BYTES in its template fetcher). */
+const MAX_THUMBNAIL_BYTES = 200 * 1024;
+
 const IMAGE_EXT = /\.(png|jpe?g|gif|svg|webp)$/i;
 
 const warnings = [];
@@ -465,6 +477,14 @@ async function check() {
 			}
 		}
 	}
+	const index = buildIndex();
+	const pictures = [index.unknownThumbnail, ...Object.values(index.collections).flatMap((c) => c.templates.map((t) => t.thumbnail))];
+	for (const picture of pictures.filter(Boolean)) {
+		const size = statSync(path.join(REPO, picture)).size;
+		if (size > MAX_THUMBNAIL_BYTES) {
+			problems.push(`${picture}: ${size} bytes, the editor skips a picture over ${MAX_THUMBNAIL_BYTES}`);
+		}
+	}
 	if (problems.length > 0) {
 		console.error('✗ Templates out of sync:');
 		for (const p of problems) console.error('  - ' + p);
@@ -481,12 +501,19 @@ function buildIndex() {
 			description: coll.description,
 			templates: Object.entries(coll.templates).map(([tName, entry]) => {
 				const { description, suggestions } = typeof entry === 'string' ? { description: entry } : entry;
-				return { name: tName, description, ...(suggestions && { suggestions }) };
+				const thumbnail = `${name}/templates/${tName}/${THUMBNAIL_FILE}`;
+				return {
+					name: tName,
+					description,
+					...(suggestions && { suggestions }),
+					...(existsSync(path.join(REPO, thumbnail)) && { thumbnail }),
+				};
 			}),
 		};
 	}
 	return {
 		$schema: 'poli-page/templates/v1',
+		...(existsSync(path.join(REPO, UNKNOWN_THUMBNAIL)) && { unknownThumbnail: UNKNOWN_THUMBNAIL }),
 		collections,
 	};
 }

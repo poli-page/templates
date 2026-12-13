@@ -1,0 +1,410 @@
+#!/usr/bin/env node
+/**
+ * Draws the gallery picture of every template: <coll>/templates/<tpl>/thumbnail.png,
+ * and thumbnails/unknown.png, the picture of a template the gallery cannot identify.
+ *
+ *   node tools/build-thumbnails.mjs --poli-page <path to a poli-page checkout> [collection/template ...]
+ *
+ * The checkout must have its rendering engine built (`pnpm build:engine`):
+ * the script renders page 1 of each template with
+ * packages/rendering-engine/dist and drives Chromium with the puppeteer the
+ * engine depends on. Set PUPPETEER_EXECUTABLE_PATH to use another Chromium.
+ *
+ * A picture is not a screenshot. It redraws page 1 as flat shapes, read from
+ * the page Chromium laid out:
+ *   - each background, border and image is a box of its colour (an image
+ *     takes its average colour);
+ *   - each line of text is a bar of its colour, lightened, centred on the glyphs;
+ *   - each SVG shape keeps its geometry and colour, SVG text becomes one bar
+ *     per character, turned with it.
+ * The drawing is rasterised to a PNG of THUMBNAIL_WIDTH pixels.
+ *
+ * The structures collection has no picture: the gallery draws its layouts.
+ * Run `node tools/build-template-manifests.mjs` afterwards: index.json lists
+ * the pictures that exist.
+ */
+
+import { promises as fs, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(__dirname, '..');
+
+/** Width of a picture in pixels: above twice the width the gallery shows a page at. */
+const THUMBNAIL_WIDTH = 240;
+/** Collections the gallery draws by itself. */
+const SKIPPED_COLLECTIONS = new Set(['structures']);
+/** Share of white mixed into a text bar's colour. */
+const TEXT_TINT = 0.45;
+const UNKNOWN_SOURCE = path.join(__dirname, 'thumbnail-unknown.svg');
+const UNKNOWN_TARGET = path.join(REPO, 'thumbnails', 'unknown.png');
+
+function parseArgs(argv) {
+	const at = argv.indexOf('--poli-page');
+	if (at === -1 || !argv[at + 1]) {
+		console.error('Usage: node tools/build-thumbnails.mjs --poli-page <poli-page checkout> [collection/template ...]');
+		process.exit(1);
+	}
+	const only = argv.filter((a, i) => i !== at && i !== at + 1 && !a.startsWith('--'));
+	return { poliPage: path.resolve(argv[at + 1]), only };
+}
+
+async function loadEngine(poliPage) {
+	const engineDir = path.join(poliPage, 'packages', 'rendering-engine');
+	const entry = path.join(engineDir, 'dist', 'index.js');
+	try {
+		await fs.access(entry);
+	} catch {
+		console.error(`${entry} is missing: run \`pnpm build:engine\` in ${poliPage}`);
+		process.exit(1);
+	}
+	const engine = await import(pathToFileURL(entry).href);
+	const puppeteer = createRequire(path.join(engineDir, 'package.json'))('puppeteer');
+	return { engine, puppeteer };
+}
+
+/** Templates to draw, from index.json: [{ collection, name }]. */
+async function listTemplates(only) {
+	const index = JSON.parse(await fs.readFile(path.join(REPO, 'index.json'), 'utf-8'));
+	const all = Object.entries(index.collections)
+		.filter(([collection]) => !SKIPPED_COLLECTIONS.has(collection))
+		.flatMap(([collection, c]) => c.templates.map((t) => ({ collection, name: t.name })));
+	if (only.length === 0) return all;
+	const wanted = new Set(only);
+	const unknown = only.filter((o) => !all.some((t) => `${t.collection}/${t.name}` === o));
+	if (unknown.length) {
+		console.error(`Unknown or skipped templates: ${unknown.join(', ')}`);
+		process.exit(1);
+	}
+	return all.filter((t) => wanted.has(`${t.collection}/${t.name}`));
+}
+
+/** Page format of a manifest entry, as the engine's constant (A4_PORTRAIT…). */
+function pageFormat(engine, entry) {
+	const key = `${(entry.format ?? 'A4').toUpperCase()}_${(entry.orientation ?? 'portrait').toUpperCase()}`;
+	const format = engine[key];
+	if (!format) throw new Error(`No page format ${key}`);
+	return format;
+}
+
+/** The paginated HTML of a template, as the CLI renders it with its sample data. */
+async function renderTemplate(engine, collection, name) {
+	const projectDir = path.join(REPO, collection);
+	const manifest = JSON.parse(await fs.readFile(path.join(projectDir, 'poli-page.json'), 'utf-8'));
+	const entry = manifest.templates.find((t) => t.name === name);
+	if (!entry) throw new Error(`${collection}/poli-page.json does not list ${name}`);
+	const format = pageFormat(engine, entry);
+	const templateDir = path.join(projectDir, 'templates', name);
+	const themeCss = (await readOrEmpty(path.join(projectDir, 'tailwind.css'))).trim() || undefined;
+	const assetsDir = path.join(projectDir, 'assets');
+	const assets = (src) => {
+		const resolved = path.resolve(assetsDir, src);
+		if (!resolved.startsWith(assetsDir + path.sep)) throw new Error(`Asset outside assets/: ${src}`);
+		return readFileSync(resolved);
+	};
+	const mock = JSON.parse(await fs.readFile(path.join(templateDir, entry.mock), 'utf-8'));
+	const wrapped = typeof mock.data === 'object' && mock.data !== null;
+	const html = new engine.TemplateCompiler().compile(
+		await fs.readFile(path.join(templateDir, entry.template), 'utf-8'),
+		wrapped ? mock.data : mock,
+		{
+			locale: (wrapped && mock.locale) || engine.DEFAULT_LOCALE,
+			environment: wrapped ? mock.environment : undefined,
+			organization: wrapped ? mock.organization : undefined,
+			partialsResolver: (src) => readFileSync(path.resolve(projectDir, src), 'utf-8'),
+			assetsResolver: assets,
+		}
+	);
+	const fontCss = new engine.FontResolver(assets).resolve(manifest.fonts ?? []) || undefined;
+	const measurer = new engine.PuppeteerMeasurer();
+	let measured;
+	let flipped;
+	try {
+		measured = await measurer.measure(html, format, fontCss, themeCss);
+		if (html.includes('poli-landscape') || html.includes('poli-portrait')) {
+			flipped = (await measurer.measure(html, engine.getFlippedFormat(format), fontCss, themeCss)).dimensions;
+		}
+	} finally {
+		await measurer.close();
+	}
+	const plan = new engine.Paginator().paginate(html, measured.dimensions, format, undefined, flipped);
+	const paginated = new engine.HTMLGenerator().generate(plan, format, 'pdf', fontCss, measured.compiledCss, themeCss);
+	return new engine.PageNumberInjector().inject(paginated, plan.totalPages);
+}
+
+/**
+ * Runs in the page: the shapes of page 1, in page pixels.
+ * Fills: { kind: 'bg' | 'border' | 'img', x, y, w, h, color, gradient?, op }.
+ * SVG: { kind: 'svg', d, m (matrix to the page), color, stroke?, op }.
+ * Text: { color, fontSize, op, lines: [{ x, y, w, h }] }.
+ */
+function readLayout() {
+	const page = document.querySelector('div[data-page-number="1"]') ?? document.querySelector('div[data-page-number]');
+	const pr = page.getBoundingClientRect();
+	const rel = (r) => ({ x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height });
+	const visible = (r) =>
+		r.width > 0.5 && r.height > 0.5 && r.right > pr.left && r.left < pr.right && r.bottom > pr.top && r.top < pr.bottom;
+	const canvas = document.createElement('canvas');
+	canvas.width = canvas.height = 1;
+	const ctx = canvas.getContext('2d', { willReadFrequently: true });
+	// Any CSS colour (oklch…) to rgb(), or null when transparent.
+	const rgb = (c) => {
+		ctx.clearRect(0, 0, 1, 1);
+		ctx.fillStyle = '#000';
+		ctx.fillStyle = c;
+		ctx.fillRect(0, 0, 1, 1);
+		const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+		return a < 5 ? null : `rgb(${r},${g},${b})`;
+	};
+	const colorsIn = (s) =>
+		(s.match(/(rgba?|oklch|oklab|lab|lch|hsla?|color)\([^()]*\)/g) ?? []).map(rgb).filter(Boolean);
+	const opacity = (el) => {
+		let o = 1;
+		for (let e = el; e && e !== page.parentElement; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+		return o;
+	};
+	// A transform other than a translation turns the box: its corners are read
+	// with four probes placed in the element's own coordinates.
+	const turned = (el) => {
+		for (let e = el; e && e !== page; e = e.parentElement) {
+			const t = getComputedStyle(e).transform;
+			if (t !== 'none' && !/^matrix\(1, 0, 0, 1,/.test(t)) return true;
+		}
+		return false;
+	};
+	const corners = (el) => {
+		const cs = getComputedStyle(el);
+		const [bl, bt] = [parseFloat(cs.borderLeftWidth), parseFloat(cs.borderTopWidth)];
+		const [w, h] = [el.offsetWidth, el.offsetHeight];
+		const position = el.style.position;
+		if (cs.position === 'static') el.style.position = 'relative';
+		const points = [[0, 0], [w, 0], [w, h], [0, h]].map(([x, y]) => {
+			const probe = document.createElement('div');
+			probe.style.cssText = `position:absolute;left:${x - bl}px;top:${y - bt}px;width:0;height:0;margin:0;padding:0;border:0`;
+			el.appendChild(probe);
+			const r = probe.getBoundingClientRect();
+			probe.remove();
+			return [r.left - pr.left, r.top - pr.top];
+		});
+		el.style.position = position;
+		return points;
+	};
+	// Average colour of the drawn pixels, and the share of the box they cover.
+	const averageColor = (el) => {
+		try {
+			const c = document.createElement('canvas');
+			c.width = c.height = 8;
+			const x = c.getContext('2d');
+			x.drawImage(el, 0, 0, 8, 8);
+			const px = x.getImageData(0, 0, 8, 8).data;
+			let r = 0, g = 0, b = 0, a = 0;
+			for (let i = 0; i < px.length; i += 4) {
+				const w = px[i + 3] / 255;
+				r += px[i] * w;
+				g += px[i + 1] * w;
+				b += px[i + 2] * w;
+				a += w;
+			}
+			if (a === 0) return null;
+			return { color: `rgb(${Math.round(r / a)},${Math.round(g / a)},${Math.round(b / a)})`, coverage: a / (px.length / 4) };
+		} catch {
+			return { color: 'rgb(200,200,200)', coverage: 1 };
+		}
+	};
+	const fills = [];
+	const svg = [];
+	for (const el of page.querySelectorAll('*')) {
+		const cs = getComputedStyle(el);
+		if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+		const r = el.getBoundingClientRect();
+		if (!visible(r)) continue;
+		const op = opacity(el);
+		if (op < 0.02) continue;
+		const box = turned(el) ? { ...rel(r), quad: corners(el) } : rel(r);
+		const bg = rgb(cs.backgroundColor);
+		if (bg) fills.push({ kind: 'bg', ...box, color: bg, op });
+		if (cs.backgroundImage.includes('gradient')) {
+			const stops = colorsIn(cs.backgroundImage);
+			if (stops.length) fills.push({ kind: 'bg', ...box, color: stops[0], gradient: stops, op });
+		}
+		for (const side of box.quad ? [] : ['Top', 'Bottom', 'Left', 'Right']) {
+			const bw = parseFloat(cs[`border${side}Width`]);
+			const color = rgb(cs[`border${side}Color`]);
+			if (bw < 1 || cs[`border${side}Style`] === 'none' || !color) continue;
+			const edge =
+				side === 'Top' ? { ...box, h: bw }
+				: side === 'Bottom' ? { ...box, y: box.y + box.h - bw, h: bw }
+				: side === 'Left' ? { ...box, w: bw }
+				: { ...box, x: box.x + box.w - bw, w: bw };
+			fills.push({ kind: 'border', ...edge, color, op });
+		}
+		if (el.tagName === 'IMG' || el.tagName === 'CANVAS') {
+			const average = averageColor(el);
+			if (average) fills.push({ kind: 'img', ...box, color: average.color, op: op * average.coverage });
+		}
+		if (!(el instanceof SVGGeometryElement || el instanceof SVGTextContentElement)) continue;
+		if (el.closest('defs,clipPath,mask,pattern,symbol,marker')) continue;
+		const fill = cs.fill !== 'none' && !cs.fill.startsWith('url') ? rgb(cs.fill) : null;
+		const stroke =
+			cs.stroke !== 'none' && !cs.stroke.startsWith('url') && parseFloat(cs.strokeWidth) > 0 ? rgb(cs.stroke) : null;
+		const ctm = el.getScreenCTM();
+		if (!ctm) continue;
+		const m = [ctm.a, ctm.b, ctm.c, ctm.d, ctm.e - pr.left, ctm.f - pr.top];
+		const tag = el.tagName.toLowerCase();
+		if (el instanceof SVGTextContentElement) {
+			// <tspan> and <textPath> are read through their <text>.
+			if (tag !== 'text' || !fill) continue;
+			let d = '';
+			for (let i = 0; i < el.getNumberOfChars(); i++) {
+				if (!el.textContent[i]?.trim()) continue;
+				let b;
+				try {
+					b = el.getExtentOfChar(i);
+				} catch {
+					continue;
+				}
+				const a = (el.getRotationOfChar(i) * Math.PI) / 180;
+				const [cx, cy, w, h] = [b.x + b.width / 2, b.y + b.height / 2, b.width * 0.8, b.height * 0.45];
+				const corners = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(
+					([x, y]) => `${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(2)} ${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(2)}`
+				);
+				d += `M${corners.join('L')}z`;
+			}
+			if (d) svg.push({ kind: 'svg', d, m, color: fill, op: op * parseFloat(cs.fillOpacity) });
+			continue;
+		}
+		const v = (k) => el[k].baseVal.value;
+		let d = null;
+		if (tag === 'path') d = el.getAttribute('d');
+		else if (tag === 'line') d = `M${v('x1')} ${v('y1')}L${v('x2')} ${v('y2')}`;
+		else if (tag === 'rect') d = `M${v('x')} ${v('y')}h${v('width')}v${v('height')}h${-v('width')}z`;
+		else if (tag === 'circle' || tag === 'ellipse') {
+			const [cx, cy] = [v('cx'), v('cy')];
+			const [rx, ry] = tag === 'circle' ? [v('r'), v('r')] : [v('rx'), v('ry')];
+			d = `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0z`;
+		} else if (tag === 'polygon' || tag === 'polyline') {
+			d = 'M' + [...el.points].map((p) => `${p.x} ${p.y}`).join('L') + (tag === 'polygon' ? 'z' : '');
+		}
+		if (!d) continue;
+		if (fill && tag !== 'line' && tag !== 'polyline') svg.push({ kind: 'svg', d, m, color: fill, op: op * parseFloat(cs.fillOpacity) });
+		if (stroke) svg.push({ kind: 'svg', d, m, color: stroke, stroke: parseFloat(cs.strokeWidth), op: op * parseFloat(cs.strokeOpacity) });
+	}
+	const texts = [];
+	const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+	for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+		if (!n.textContent.trim()) continue;
+		const el = n.parentElement;
+		const cs = getComputedStyle(el);
+		const color = rgb(cs.color);
+		if (cs.visibility === 'hidden' || el.closest('svg') || !color) continue;
+		const range = document.createRange();
+		range.selectNodeContents(n);
+		const lines = [...range.getClientRects()].filter(visible).map(rel);
+		if (lines.length) texts.push({ color, fontSize: parseFloat(cs.fontSize), op: opacity(el), lines });
+	}
+	return { width: pr.width, height: pr.height, fills, svg, texts };
+}
+
+const n1 = (v) => +v.toFixed(1);
+const n3 = (v) => +v.toFixed(3);
+const alpha = (op) => (op < 0.99 ? ` opacity="${+op.toFixed(2)}"` : '');
+const lighten = (color, t) => {
+	const [r, g, b] = color.match(/\d+/g).map(Number);
+	const m = (v) => Math.round(v + (255 - v) * t);
+	return `rgb(${m(r)},${m(g)},${m(b)})`;
+};
+
+/** The SVG drawing of a layout. */
+function draw(layout) {
+	const { width: W, height: H } = layout;
+	let defs = '';
+	const shapes = [];
+	// Paint order: backgrounds from the largest (borders after them), then images and drawings in document order.
+	const rank = { bg: 0, border: 1, img: 2 };
+	const fills = layout.fills
+		.map((f, i) => ({ ...f, i }))
+		.sort((a, b) => rank[a.kind] - rank[b.kind] || (a.kind === 'bg' && b.kind === 'bg' ? b.w * b.h - a.w * a.h : a.i - b.i));
+	for (const f of fills) {
+		let paint = f.color;
+		if (f.gradient?.length > 1) {
+			const id = `g${defs.length}`;
+			const vertical = f.h > f.w;
+			const stops = f.gradient.map((c, i) => `<stop offset="${n3(i / (f.gradient.length - 1))}" stop-color="${c}"/>`).join('');
+			defs += `<linearGradient id="${id}" x2="${vertical ? 0 : 1}" y2="${vertical ? 1 : 0}">${stops}</linearGradient>`;
+			paint = `url(#${id})`;
+		}
+		shapes.push(
+			f.quad
+				? `<polygon points="${f.quad.map(([x, y]) => `${n1(x)},${n1(y)}`).join(' ')}" fill="${paint}"${alpha(f.op)}/>`
+				: `<rect x="${n1(f.x)}" y="${n1(f.y)}" width="${n1(f.w)}" height="${n1(f.h)}" fill="${paint}"${alpha(f.op)}/>`
+		);
+	}
+	for (const s of layout.svg) {
+		const paint = s.stroke ? `fill="none" stroke="${s.color}" stroke-width="${n3(s.stroke)}"` : `fill="${s.color}"`;
+		shapes.push(`<path d="${s.d}" transform="matrix(${s.m.map(n3).join(' ')})" ${paint}${alpha(s.op)}/>`);
+	}
+	for (const t of layout.texts) {
+		const color = lighten(t.color, TEXT_TINT);
+		for (const r of t.lines) {
+			const h = Math.max(2, Math.min(r.h, t.fontSize) * 0.55);
+			shapes.push(`<rect x="${n1(r.x)}" y="${n1(r.y + (r.h - h) / 2)}" width="${n1(r.w)}" height="${n1(h)}" rx="1" fill="${color}"${alpha(t.op)}/>`);
+		}
+	}
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n1(W)} ${n1(H)}"><defs>${defs}</defs><rect width="100%" height="100%" fill="#fff"/>${shapes.join('')}</svg>`;
+}
+
+/** An SVG drawing as a PNG THUMBNAIL_WIDTH pixels wide. */
+async function rasterise(page, svgText) {
+	const [, vw, vh] = svgText.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+	const width = THUMBNAIL_WIDTH;
+	const height = Math.round((width * vh) / vw);
+	await page.setViewport({ width, height, deviceScaleFactor: 1 });
+	const src = `data:image/svg+xml;base64,${Buffer.from(svgText).toString('base64')}`;
+	await page.setContent(`<body style="margin:0"><img src="${src}" style="display:block;width:${width}px;height:${height}px"></body>`, {
+		waitUntil: 'load',
+	});
+	return page.screenshot({ type: 'png', clip: { x: 0, y: 0, width, height } });
+}
+
+async function main() {
+	const { poliPage, only } = parseArgs(process.argv.slice(2));
+	const { engine, puppeteer } = await loadEngine(poliPage);
+	const templates = await listTemplates(only);
+	const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+	try {
+		const page = await browser.newPage();
+		if (only.length === 0) {
+			await fs.mkdir(path.dirname(UNKNOWN_TARGET), { recursive: true });
+			await fs.writeFile(UNKNOWN_TARGET, await rasterise(page, await fs.readFile(UNKNOWN_SOURCE, 'utf-8')));
+			console.log(`✓ ${path.relative(REPO, UNKNOWN_TARGET)}`);
+		}
+		for (const { collection, name } of templates) {
+			const html = await renderTemplate(engine, collection, name);
+			await page.setViewport({ width: 1600, height: 1600, deviceScaleFactor: 1 });
+			await page.setContent(html, { waitUntil: 'load' });
+			await page.evaluate(() => document.fonts.ready);
+			const layout = await page.evaluate(readLayout);
+			const png = await rasterise(page, draw(layout));
+			const target = path.join(REPO, collection, 'templates', name, 'thumbnail.png');
+			await fs.writeFile(target, png);
+			console.log(`✓ ${path.relative(REPO, target)} (${Math.round(png.length / 1024)} KB)`);
+		}
+	} finally {
+		await browser.close();
+	}
+}
+
+async function readOrEmpty(file) {
+	try {
+		return await fs.readFile(file, 'utf-8');
+	} catch {
+		return '';
+	}
+}
+
+main().catch((err) => {
+	console.error(err);
+	process.exit(1);
+});

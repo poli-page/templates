@@ -1,5 +1,6 @@
 {
   "$schema": "poli-page/templates/v1",
+  "unknownThumbnail": "thumbnails/unknown.png",
   "collections": {
     "showcase": {
       "title": "Showcase",
@@ -14,7 +15,8 @@
             "Change taxRate to 0.2: the tax and the total due are recomputed from the lines.",
             "Give a line a new group name: a group heading appears above it and never stays alone at the bottom of a page.",
             "Set the locale to fr-FR and the currency to EUR: dates and amounts follow the French conventions."
-          ]
+          ],
+          "thumbnail": "showcase/templates/invoice/thumbnail.png"
         },
         {
           "name": "contract",
@@ -25,7 +27,8 @@
             "Switch to A6 portrait: the header, the party cards and the signature blocks stack in one column.",
             "Change contract.date: the effective date is written out in full in the document language.",
             "Rename a party in provider or client: the party card, the signature block and the footer all follow."
-          ]
+          ],
+          "thumbnail": "showcase/templates/contract/thumbnail.png"
         },
         {
           "name": "report",
@@ -36,7 +39,8 @@
             "Lower a product's q2 below its q1: its bars turn red and its change turns negative.",
             "Switch to A6 portrait: the KPI cards go two by two and the regional table keeps its key columns.",
             "Add a region to report.regions: the table grows and its header row repeats if it runs onto a new page."
-          ]
+          ],
+          "thumbnail": "showcase/templates/report/thumbnail.png"
         },
         {
           "name": "certificate",
@@ -47,7 +51,8 @@
             "Change a certificate's color: its title and both frames follow.",
             "Pick another icon name from Material Symbols for a certificate: it shows faintly behind the signature.",
             "Put a line break (\\n) in a subtitle to choose where the title wraps."
-          ]
+          ],
+          "thumbnail": "showcase/templates/certificate/thumbnail.png"
         },
         {
           "name": "delivery-note",
@@ -58,7 +63,8 @@
             "Add a term to delivery.terms: the dark side column flows on its own, apart from the table.",
             "Switch to A6 portrait: the terms move under the signatures and the SKU goes under each description.",
             "Remove recipient.contact: the \"Attn\" line disappears from the ship-to block."
-          ]
+          ],
+          "thumbnail": "showcase/templates/delivery-note/thumbnail.png"
         },
         {
           "name": "pay-slip",
@@ -69,7 +75,8 @@
             "Switch to A6 portrait: the cards stack and the hours and rate move under each earning.",
             "Compare A4 and Letter: the statement keeps to one page in both.",
             "Set the locale to fr-FR: a watermark warns that this US statement expects en-US."
-          ]
+          ],
+          "thumbnail": "showcase/templates/pay-slip/thumbnail.png"
         },
         {
           "name": "bulletin-de-paie",
@@ -80,7 +87,8 @@
             "Change impot.taux: the withholding tax and the net paid are computed again.",
             "Switch to A6 portrait: bases and rates fold away, the amounts stay readable.",
             "Set the locale to en-US: a watermark warns that this French pay slip expects fr-FR."
-          ]
+          ],
+          "thumbnail": "showcase/templates/bulletin-de-paie/thumbnail.png"
         },
         {
           "name": "cerfa-15776",
@@ -91,7 +99,8 @@
             "Change the seller’s name and address: both copies follow.",
             "Switch to Letter: a watermark warns that the form is drawn for A4 portrait.",
             "Set the locale to en-US: the watermark appears on every format."
-          ]
+          ],
+          "thumbnail": "showcase/templates/cerfa-15776/thumbnail.png"
         },
         {
           "name": "form-w9",
@@ -102,7 +111,8 @@
             "Scroll to pages 2 to 6: the IRS instructions follow the form, as on the official PDF.",
             "Switch to A4: a watermark warns that the form is drawn for US Letter portrait.",
             "Set the locale to fr-FR: the watermark appears on every format."
-          ]
+          ],
+          "thumbnail": "showcase/templates/form-w9/thumbnail.png"
         }
       ]
     },
@@ -191,7 +201,8 @@
             "Duplicate the paragraph twenty times: the text flows onto a second page on its own.",
             "Wrap the heading in <header class=\"poli-header\">: it repeats at the top of every page.",
             "Write {{ formatDate('2026-04-15', 'long') }}, then set the locale to fr-FR."
-          ]
+          ],
+          "thumbnail": "playground/templates/empty/thumbnail.png"
         },
         {
           "name": "invoice",
@@ -202,7 +213,8 @@
             "Change taxRate to 0.2: the tax and the total due are recomputed from the lines.",
             "Give a line a new group name: a group heading appears above it and never stays alone at the bottom of a page.",
             "Set the locale to fr-FR and the currency to EUR: dates and amounts follow the French conventions."
-          ]
+          ],
+          "thumbnail": "playground/templates/invoice/thumbnail.png"
         },
         {
           "name": "report",
@@ -213,7 +225,8 @@
             "Lower a product's q2 below its q1: its bars turn red and its change turns negative.",
             "Switch to A6 portrait: the KPI cards go two by two and the regional table keeps its key columns.",
             "Add a region to report.regions: the table grows and its header row repeats if it runs onto a new page."
-          ]
+          ],
+          "thumbnail": "playground/templates/report/thumbnail.png"
         },
         {
           "name": "certificate",
@@ -224,7 +237,8 @@
             "Change a certificate's color: its title and both frames follow.",
             "Pick another icon name from Material Symbols for a certificate: it shows faintly behind the signature.",
             "Put a line break (\\n) in a subtitle to choose where the title wraps."
-          ]
+          ],
+          "thumbnail": "playground/templates/certificate/thumbnail.png"
         },
         {
           "name": "header-sidebar-main-footer",
@@ -235,7 +249,8 @@
             "Add an item to sidebarItems: the Quick Stats panel lists it on every page.",
             "Change the sidebar's bg-sky-50 to bg-amber-50: the new colour repeats on every page.",
             "Change report.date: the year in the footer and the date follow."
-          ]
+          ],
+          "thumbnail": "playground/templates/header-sidebar-main-footer/thumbnail.png"
         },
         {
           "name": "lesson",
@@ -246,7 +261,8 @@
             "Add an item to a group in invoice.groups: a new row appears in the table.",
             "Switch to Letter: the invoice keeps its layout.",
             "Set paid to true in the data: a PAID stamp appears on the first page."
-          ]
+          ],
+          "thumbnail": "playground/templates/lesson/thumbnail.png"
         }
       ]
     },
@@ -263,7 +279,8 @@
             "Switch to A6 portrait: the page stays on one sheet, every size scaled down.",
             "Switch to A5 landscape: the welcome text and the QR code sit side by side.",
             "Change the value of <poli-qr> to your own URL: the QR code follows."
-          ]
+          ],
+          "thumbnail": "getting-started/templates/welcome/thumbnail.png"
         },
         {
           "name": "01-layout-essentials",
@@ -274,7 +291,8 @@
             "Change the name of a <poli-icon>, for example to rocket_launch.",
             "Remove poli-break from section D: it follows section C on the same page when there is room.",
             "Switch to A6 landscape: the parts take more pages, the headers and the sidebar follow."
-          ]
+          ],
+          "thumbnail": "getting-started/templates/01-layout-essentials/thumbnail.png"
         },
         {
           "name": "02-data-and-content",
@@ -285,7 +303,8 @@
             "Set \"discount\": 0.15 on an item: it gets a badge in the conditions example and in the table.",
             "Set status to \"paid\", then \"overdue\": the badge changes colour and label.",
             "Set the locale to fr-FR: every amount, date and percentage switches to French formatting."
-          ]
+          ],
+          "thumbnail": "getting-started/templates/02-data-and-content/thumbnail.png"
         },
         {
           "name": "03-multi-format-and-flow",
@@ -296,7 +315,8 @@
             "Remove poli-landscape from part 3: the format table stays in the document orientation.",
             "Add a6-portrait:hidden to the COMMON USE column cells and header: the table narrows on A6.",
             "Add rows to formats in the data: the landscape table runs onto a second page with its header."
-          ]
+          ],
+          "thumbnail": "getting-started/templates/03-multi-format-and-flow/thumbnail.png"
         }
       ]
     },
@@ -313,7 +333,8 @@
             "Switch to landscape: the caption moves beside the flower.",
             "Switch to A6, then A3: the flower fills the page in both.",
             "Change 0.27 in the seed colour: the rainbow tightens or spreads out."
-          ]
+          ],
+          "thumbnail": "crazy/templates/pg-tournesol/thumbnail.png"
         },
         {
           "name": "pg-cardioides",
@@ -324,7 +345,8 @@
             "Switch to landscape: the grid turns from 3 x 4 to 4 x 3.",
             "Switch to A6 portrait: the drawings flow onto more pages, one row at a time.",
             "Change the 31 in the hue: the colour sequence changes."
-          ]
+          ],
+          "thumbnail": "crazy/templates/pg-cardioides/thumbnail.png"
         },
         {
           "name": "pg-sierpinski",
@@ -335,7 +357,8 @@
             "Switch to A6, then A3: the composition fills the page in both.",
             "Change 250 in the cell colour: the fractal changes hue.",
             "Read the rule under the triangle: carry-free binary sums draw the fractal."
-          ]
+          ],
+          "thumbnail": "crazy/templates/pg-sierpinski/thumbnail.png"
         },
         {
           "name": "pg-vortex",
@@ -346,7 +369,8 @@
             "Switch to landscape: the vortex stays centred on the page.",
             "Change 0.84 to 0.9 in radius: the rings come closer together.",
             "Change 22 in the ring colour: the hues spread differently from ring to ring."
-          ]
+          ],
+          "thumbnail": "crazy/templates/pg-vortex/thumbnail.png"
         },
         {
           "name": "pg-vasarely",
@@ -357,7 +381,8 @@
             "Change 6.8 to 10: the bulge grows.",
             "Switch to landscape: the caption moves beside the board.",
             "Switch to A6, then A3: the board scales with the page."
-          ]
+          ],
+          "thumbnail": "crazy/templates/pg-vasarely/thumbnail.png"
         },
         {
           "name": "car-inspection",
@@ -368,7 +393,8 @@
             "Set options.xray to false, then options.callouts to false: the drawing gets simpler.",
             "Add a line to notes: it shows under the table.",
             "Switch to A6 portrait: the car and the table split over the pages."
-          ]
+          ],
+          "thumbnail": "crazy/templates/car-inspection/thumbnail.png"
         },
         {
           "name": "radial-year",
@@ -379,7 +405,8 @@
             "Render the PDF today: an arrow points at today on the wheel.",
             "Switch to landscape: the wheel moves left and the legend right.",
             "Switch to A6 portrait: the legend and notes move to a second page."
-          ]
+          ],
+          "thumbnail": "crazy/templates/radial-year/thumbnail.png"
         },
         {
           "name": "flipbook",
@@ -390,7 +417,8 @@
             "Change ball and sky: the colours of every card follow.",
             "Switch to A3 landscape: 8 cards per sheet.",
             "Switch to A6 portrait: one card per page, ready to print."
-          ]
+          ],
+          "thumbnail": "crazy/templates/flipbook/thumbnail.png"
         },
         {
           "name": "synesthesia",
@@ -401,7 +429,8 @@
             "Add a piece to pieces: it starts on a new page.",
             "Switch to A6 portrait: two measures per row, the notes stay readable.",
             "Switch to landscape: six measures per row."
-          ]
+          ],
+          "thumbnail": "crazy/templates/synesthesia/thumbnail.png"
         },
         {
           "name": "code-city",
@@ -412,7 +441,8 @@
             "Change moon to your own URL: the QR code moon follows.",
             "Change stars: the sky gets more crowded or emptier.",
             "Switch to portrait, then A6: the city fills the page in every format."
-          ]
+          ],
+          "thumbnail": "crazy/templates/code-city/thumbnail.png"
         }
       ]
     }
