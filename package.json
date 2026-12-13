@@ -21,7 +21,8 @@
     "showcase/**",
     "structures/**",
     "thumbnails/**",
-    "test/**"
+    "test/**",
+    "!**/.poli-page/settings.json"
   ],
   "scripts": {
     "test": "node tools/build-template-manifests.mjs --check"
