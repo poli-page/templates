@@ -163,6 +163,7 @@ async function renderTemplate(engine, collection, name) {
  * Runs in the page: the shapes of page 1, in page pixels.
  * Fills: { kind: 'bg' | 'border' | 'img', x, y, w, h, quad? (turned box), radius, color, gradient?, op }.
  * SVG: { kind: 'svg', d, m (matrix to the page), color, stroke?, op }.
+ * Fills and SVG carry `order`, their place in the document.
  * Text: { color, fontSize, op, lines: [{ x, y, w, h }] } or, turned, { color, fontSize, op, quad }.
  */
 function readLayout() {
@@ -183,8 +184,13 @@ function readLayout() {
 		const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
 		return a < 5 ? null : { color: `rgb(${r},${g},${b})`, a: a / 255 };
 	};
-	const paintsIn = (s) =>
-		(s.match(/(rgba?|oklch|oklab|lab|lch|hsla?|color)\([^()]*\)/g) ?? []).map(paint).filter(Boolean);
+	// The stops of a gradient, a transparent one taking its neighbour's colour at alpha 0.
+	const paintsIn = (s) => {
+		const stops = (s.match(/(rgba?|oklch|oklab|lab|lch|hsla?|color)\([^()]*\)|\btransparent\b/g) ?? []).map(paint);
+		const solid = stops.find(Boolean);
+		if (!solid) return [];
+		return stops.map((p, i) => p ?? { color: (stops[i - 1] ?? stops.slice(i).find(Boolean) ?? solid).color, a: 0 });
+	};
 	const style = new Map();
 	const css = (el) => {
 		if (!style.has(el)) style.set(el, getComputedStyle(el));
@@ -230,25 +236,48 @@ function readLayout() {
 		turnedCache.set(el, result);
 		return result;
 	};
-	const corners = (el) => {
-		// A probe takes no box in a replaced element: it stays upright.
-		if (!(el instanceof HTMLElement) || ['IMG', 'CANVAS', 'VIDEO', 'IFRAME', 'INPUT', 'SVG'].includes(el.tagName.toUpperCase())) return null;
-		const cs = css(el);
+	// Page positions of points given in a box's border-box coordinates, read
+	// with probes absolutely positioned in `host` at that box's offset.
+	const probe = (host, dx, dy, points) => {
+		const cs = css(host);
 		const [bl, bt] = [parseFloat(cs.borderLeftWidth), parseFloat(cs.borderTopWidth)];
-		const [w, h] = [el.offsetWidth, el.offsetHeight];
-		const position = el.style.position;
-		if (cs.position === 'static') el.style.position = 'relative';
-		const points = [[0, 0], [w, 0], [w, h], [0, h]].map(([x, y]) => {
-			const probe = document.createElement('div');
-			probe.style.cssText = `position:absolute;left:${x - bl}px;top:${y - bt}px;width:0;height:0;margin:0;padding:0;border:0`;
-			el.appendChild(probe);
-			const r = probe.getBoundingClientRect();
-			probe.remove();
+		const position = host.style.position;
+		if (cs.position === 'static') host.style.position = 'relative';
+		const read = points.map(([x, y]) => {
+			const p = document.createElement('div');
+			p.style.cssText = `position:absolute;left:${dx + x - bl}px;top:${dy + y - bt}px;width:0;height:0;margin:0;padding:0;border:0`;
+			host.appendChild(p);
+			const r = p.getBoundingClientRect();
+			p.remove();
 			return [r.left - pr.left, r.top - pr.top];
 		});
-		el.style.position = position;
-		return points.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y)) ? points : null;
+		host.style.position = position;
+		return read.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y)) ? read : null;
 	};
+	const REPLACED = new Set(['IMG', 'CANVAS', 'VIDEO', 'IFRAME', 'INPUT', 'OBJECT', 'EMBED']);
+	// The corners of a turned box, or null when they cannot be read.
+	const corners = (el) => {
+		if (el instanceof SVGSVGElement) {
+			// The outer <svg>: its viewport through its CTM, which holds the CSS transforms around it.
+			const m = el.getScreenCTM();
+			const vb = el.viewBox.baseVal;
+			const [x, y, w, h] = vb && vb.width > 0 ? [vb.x, vb.y, vb.width, vb.height] : [0, 0, el.width.baseVal.value, el.height.baseVal.value];
+			if (!m) return null;
+			return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(([u, v]) => [m.a * u + m.c * v + m.e - pr.left, m.b * u + m.d * v + m.f - pr.top]);
+		}
+		if (!(el instanceof HTMLElement)) return null;
+		const [w, h] = [el.offsetWidth, el.offsetHeight];
+		const box = [[0, 0], [w, 0], [w, h], [0, h]];
+		if (!REPLACED.has(el.tagName)) return probe(el, 0, 0, box);
+		// A probe takes no box in a replaced element: place it in the offset
+		// parent, which carries every turn but the element's own.
+		const cs = css(el);
+		const own = (cs.transform !== 'none' && !/^matrix\(1, 0, 0, 1,/.test(cs.transform)) || cs.rotate !== 'none' || cs.scale !== 'none';
+		if (own || !el.offsetParent) return null;
+		return probe(el.offsetParent, el.offsetLeft, el.offsetTop, box);
+	};
+	// A length of border-radius in pixels (a percentage is of the box).
+	const radiusOf = (value, w, h) => Math.min(value.endsWith('%') ? (parseFloat(value) / 100) * Math.min(w, h) : parseFloat(value) || 0, w / 2, h / 2);
 	// Average colour of the drawn pixels, and the share of the box they cover.
 	const averageColor = (el) => {
 		try {
@@ -271,29 +300,59 @@ function readLayout() {
 			return { color: 'rgb(200,200,200)', a: 1 };
 		}
 	};
+	// An SVG paint: a colour, or a gradient's middle stop for url(#gradient); a pattern is left out.
+	const svgPaint = (value) => {
+		if (value === 'none') return null;
+		const ref = value.match(/^url\("?#([^")]+)"?\)/);
+		if (!ref) return paint(value);
+		const target = document.getElementById(ref[1]);
+		if (!(target instanceof SVGGradientElement)) return null;
+		const stops = [...target.querySelectorAll('stop')];
+		const stop = stops[Math.floor(stops.length / 2)];
+		if (!stop) return null;
+		const sc = getComputedStyle(stop);
+		const p = paint(sc.stopColor);
+		return p && { color: p.color, a: p.a * parseFloat(sc.stopOpacity) };
+	};
 	const fills = [];
 	const svg = [];
+	let order = 0;
 	for (const el of page.querySelectorAll('*')) {
 		const cs = css(el);
-		if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+		// Also false under an ancestor with display: none, or content-visibility: hidden.
+		if (!el.checkVisibility({ visibilityProperty: true })) continue;
 		const op = opacity(el);
 		if (op < 0.02) continue;
 		const r = el.getBoundingClientRect();
 		const isSvgShape = el instanceof SVGGeometryElement || el instanceof SVGTextContentElement;
 		if (!isSvgShape) {
-			const quad = turned(el) ? corners(el) : null;
+			const isTurned = turned(el);
+			const quad = isTurned ? corners(el) : null;
+			// A turned box whose corners cannot be read is left out, not drawn upright.
+			if (isTurned && !quad) continue;
 			// An upright box is cut to its clip; a turned one is kept whole unless clipped away.
 			const shown = quad ? (clipRect(r, parentClip(el)) && r) : clipRect(r, parentClip(el));
 			if (!shown || !visible(shown)) continue;
 			const box = { ...rel(shown), ...(quad && { quad }) };
-			const radius = quad ? 0 : Math.min(parseFloat(cs.borderTopLeftRadius) || 0, box.w / 2, box.h / 2);
+			const radius = quad ? 0 : radiusOf(cs.borderTopLeftRadius, box.w, box.h);
 			const bg = paint(cs.backgroundColor);
-			if (bg) fills.push({ kind: 'bg', ...box, radius, color: bg.color, op: op * bg.a });
+			if (bg) fills.push({ kind: 'bg', order: order++, ...box, radius, color: bg.color, op: op * bg.a });
 			if (cs.backgroundImage.includes('gradient')) {
 				const stops = paintsIn(cs.backgroundImage);
-				if (stops.length) fills.push({ kind: 'bg', ...box, radius, color: stops[0].color, gradient: stops, op });
+				if (stops.length === 1) fills.push({ kind: 'bg', order: order++, ...box, radius, color: stops[0].color, op: op * stops[0].a });
+				if (stops.length > 1) fills.push({ kind: 'bg', order: order++, ...box, radius, color: stops[0].color, gradient: stops, op });
 			}
-			for (const side of quad ? [] : ['Top', 'Bottom', 'Left', 'Right']) {
+			// Four equal borders of one colour on a rounded box: one outline that follows the rounding.
+			const sides = ['Top', 'Bottom', 'Left', 'Right'];
+			const ring = sides.map((side) => `${cs[`border${side}Width`]} ${cs[`border${side}Style`]} ${cs[`border${side}Color`]}`);
+			const ringColor = paint(cs.borderTopColor);
+			const ringWidth = parseFloat(cs.borderTopWidth);
+			// A turned box's borders are drawn that way too, as the outline of its corners.
+			const uniform = (quad || radius > 0.5) && ring.every((r) => r === ring[0]) && cs.borderTopStyle !== 'none' && ringWidth >= 1 && ringColor;
+			if (uniform) {
+				fills.push({ kind: 'border', order: order++, ...box, radius, outline: ringWidth, color: ringColor.color, op: op * ringColor.a });
+			}
+			for (const side of quad || uniform ? [] : sides) {
 				const bw = parseFloat(cs[`border${side}Width`]);
 				const color = paint(cs[`border${side}Color`]);
 				if (bw < 1 || cs[`border${side}Style`] === 'none' || !color) continue;
@@ -302,11 +361,11 @@ function readLayout() {
 					: side === 'Bottom' ? { ...box, y: box.y + box.h - bw, h: bw }
 					: side === 'Left' ? { ...box, w: bw }
 					: { ...box, x: box.x + box.w - bw, w: bw };
-				fills.push({ kind: 'border', ...edge, radius: 0, color: color.color, op: op * color.a });
+				fills.push({ kind: 'border', order: order++, ...edge, radius: 0, color: color.color, op: op * color.a });
 			}
 			if (el.tagName === 'IMG' || el.tagName === 'CANVAS') {
 				const average = averageColor(el);
-				if (average) fills.push({ kind: 'img', ...box, radius, color: average.color, op: op * average.a });
+				if (average) fills.push({ kind: 'img', order: order++, ...box, radius, color: average.color, op: op * average.a });
 			}
 			continue;
 		}
@@ -318,8 +377,8 @@ function readLayout() {
 		const overlaps = (a, b) => a.right >= b.left && a.left <= b.right && a.bottom >= b.top && a.top <= b.bottom;
 		if (!viewport || !onPage(r) || !overlaps(r, viewport)) continue;
 		if (el.closest('defs,clipPath,mask,pattern,symbol,marker')) continue;
-		const fill = cs.fill !== 'none' && !cs.fill.startsWith('url') ? paint(cs.fill) : null;
-		const stroke = cs.stroke !== 'none' && !cs.stroke.startsWith('url') && parseFloat(cs.strokeWidth) > 0 ? paint(cs.stroke) : null;
+		const fill = svgPaint(cs.fill);
+		const stroke = parseFloat(cs.strokeWidth) > 0 ? svgPaint(cs.stroke) : null;
 		const ctm = el.getScreenCTM();
 		if (!ctm) continue;
 		const m = [ctm.a, ctm.b, ctm.c, ctm.d, ctm.e - pr.left, ctm.f - pr.top];
@@ -348,7 +407,7 @@ function readLayout() {
 				);
 				d += `M${points.join('L')}z`;
 			}
-			if (d) svg.push({ kind: 'svg', d, m, color: fill.color, op: op * fill.a * parseFloat(cs.fillOpacity) });
+			if (d) svg.push({ kind: 'svg', order: order++, d, m, color: fill.color, op: op * fill.a * parseFloat(cs.fillOpacity) });
 			continue;
 		}
 		const v = (k) => el[k].baseVal.value;
@@ -369,17 +428,18 @@ function readLayout() {
 			d = 'M' + [...el.points].map((p) => `${p.x} ${p.y}`).join('L') + (tag === 'polygon' ? 'z' : '');
 		}
 		if (!d) continue;
-		if (fill && tag !== 'line' && tag !== 'polyline') svg.push({ kind: 'svg', d, m, color: fill.color, op: op * fill.a * parseFloat(cs.fillOpacity) });
-		if (stroke) svg.push({ kind: 'svg', d, m, color: stroke.color, stroke: parseFloat(cs.strokeWidth), op: op * stroke.a * parseFloat(cs.strokeOpacity) });
+		if (fill && tag !== 'line' && tag !== 'polyline') svg.push({ kind: 'svg', order: order++, d, m, color: fill.color, op: op * fill.a * parseFloat(cs.fillOpacity) });
+		if (stroke) svg.push({ kind: 'svg', order: order++, d, m, color: stroke.color, stroke: parseFloat(cs.strokeWidth), op: op * stroke.a * parseFloat(cs.strokeOpacity) });
 	}
 	const texts = [];
+	const barred = new Set();
 	const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
 	for (let n = walker.nextNode(); n; n = walker.nextNode()) {
 		if (!n.textContent.trim()) continue;
 		const el = n.parentElement;
 		const cs = css(el);
 		const color = paint(cs.color);
-		if (cs.visibility === 'hidden' || el.closest('svg') || !color) continue;
+		if (!el.checkVisibility({ visibilityProperty: true }) || el.closest('svg') || !color) continue;
 		const clip = clipOf(el);
 		const op = opacity(el) * color.a;
 		const range = document.createRange();
@@ -387,18 +447,23 @@ function readLayout() {
 		const rects = [...range.getClientRects()].map((r) => clipRect(r, clip)).filter((r) => r && visible(r));
 		if (!rects.length) continue;
 		const fontSize = parseFloat(cs.fontSize);
-		// Turned text: one bar along the middle of its element, turned with it.
-		const box = turned(el) ? el.closest('*:not(span,a,b,i,em,strong,small,sup,sub)') : null;
-		const quad = box ? corners(box) : null;
-		if (quad) {
-			const [a, b, c, d] = quad;
+		if (turned(el)) {
+			// Turned text: one bar per box that holds it, along the middle of
+			// the box's inline axis, turned with it. The box is the nearest
+			// one laid out as a block (an inline-block counts), never past the
+			// element that turns.
+			let box = el;
+			while (box !== page && css(box).display === 'inline' && turned(box.parentElement)) box = box.parentElement;
+			if (barred.has(box)) continue;
+			barred.add(box);
+			const quad = corners(box);
+			if (!quad) continue;
+			const vertical = /^vertical|^sideways/.test(css(box).writingMode);
+			const [a, b, c, d] = vertical ? [quad[1], quad[2], quad[3], quad[0]] : quad;
 			const mid = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-			const long = Math.hypot(b[0] - a[0], b[1] - a[1]) >= Math.hypot(d[0] - a[0], d[1] - a[1]);
-			// Shrink the short side to a bar of about half a line.
-			const [p0, p1, p2, p3] = long ? [a, b, c, d] : [b, c, d, a];
-			const side = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]);
+			const side = Math.hypot(d[0] - a[0], d[1] - a[1]);
 			const t = Math.max(0, (side - fontSize * 0.55) / 2 / Math.max(side, 1e-6));
-			texts.push({ color: color.color, fontSize, op, quad: [mid(p0, p3, t), mid(p1, p2, t), mid(p1, p2, 1 - t), mid(p0, p3, 1 - t)] });
+			texts.push({ color: color.color, fontSize, op, quad: [mid(a, d, t), mid(b, c, t), mid(b, c, 1 - t), mid(a, d, 1 - t)] });
 			continue;
 		}
 		texts.push({ color: color.color, fontSize, op, lines: rects.map(rel) });
@@ -420,12 +485,29 @@ function draw(layout) {
 	const { width: W, height: H } = layout;
 	let defs = '';
 	const shapes = [];
-	// Paint order: backgrounds from the largest (borders after them), then images and drawings in document order.
-	const rank = { bg: 0, border: 1, img: 2 };
-	const fills = layout.fills
-		.map((f, i) => ({ ...f, i }))
-		.sort((a, b) => rank[a.kind] - rank[b.kind] || (a.kind === 'bg' && b.kind === 'bg' ? b.w * b.h - a.w * a.h : a.i - b.i));
-	for (const f of fills) {
+	// Paint order: backgrounds of a quarter of the page or more first, from the
+	// largest (a watermark behind the flow comes after it in the document), then
+	// every other box and shape in document order, then the text.
+	const large = (f) => f.kind === 'bg' && !f.quad && f.w * f.h >= (W * H) / 4;
+	const shapesInOrder = [
+		...layout.fills.filter(large).sort((a, b) => b.w * b.h - a.w * a.h),
+		...[...layout.fills.filter((f) => !large(f)), ...layout.svg].sort((a, b) => a.order - b.order),
+	];
+	for (const f of shapesInOrder) {
+		if (f.kind === 'svg') {
+			const paint = f.stroke ? `fill="none" stroke="${f.color}" stroke-width="${n3(f.stroke)}"` : `fill="${f.color}"`;
+			shapes.push(`<path d="${f.d}" transform="matrix(${f.m.map(n3).join(' ')})" ${paint}${alpha(f.op)}/>`);
+			continue;
+		}
+		if (f.outline && f.quad) {
+			shapes.push(`<polygon points="${f.quad.map(([x, y]) => `${n1(x)},${n1(y)}`).join(' ')}" fill="none" stroke="${f.color}" stroke-width="${n1(f.outline)}"${alpha(f.op)}/>`);
+			continue;
+		}
+		if (f.outline) {
+			const inset = f.outline / 2;
+			shapes.push(`<rect x="${n1(f.x + inset)}" y="${n1(f.y + inset)}" width="${n1(f.w - f.outline)}" height="${n1(f.h - f.outline)}" rx="${n1(Math.max(0, f.radius - inset))}" fill="none" stroke="${f.color}" stroke-width="${n1(f.outline)}"${alpha(f.op)}/>`);
+			continue;
+		}
 		let paint = f.color;
 		if (f.gradient?.length > 1) {
 			const id = `g${defs.length}`;
@@ -439,10 +521,6 @@ function draw(layout) {
 				? `<polygon points="${f.quad.map(([x, y]) => `${n1(x)},${n1(y)}`).join(' ')}" fill="${paint}"${alpha(f.op)}/>`
 				: `<rect x="${n1(f.x)}" y="${n1(f.y)}" width="${n1(f.w)}" height="${n1(f.h)}"${f.radius > 0.5 ? ` rx="${n1(f.radius)}"` : ''} fill="${paint}"${alpha(f.op)}/>`
 		);
-	}
-	for (const s of layout.svg) {
-		const paint = s.stroke ? `fill="none" stroke="${s.color}" stroke-width="${n3(s.stroke)}"` : `fill="${s.color}"`;
-		shapes.push(`<path d="${s.d}" transform="matrix(${s.m.map(n3).join(' ')})" ${paint}${alpha(s.op)}/>`);
 	}
 	for (const t of layout.texts) {
 		const color = lighten(t.color, TEXT_TINT);
