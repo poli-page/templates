@@ -67,11 +67,11 @@
 		</section>
 
 		<!-- Part 2: landscape -->
-		<section class="poli-break poli-landscape flex flex-col gap-3">
+		<section class="poli-landscape flex flex-col gap-3">
 			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">3</span> Landscape, then portrait again</h2>
-			<p>This part starts with <code>poli-break poli-landscape</code>: a new page, turned to landscape, for a table that needs the width. Part 3 turns back with <code>poli-portrait</code>, in the same document and the same render.</p>
-			<pre class="{{ _codeBox }}"><code>&lt;section class="poli-break poli-landscape"&gt;…&lt;/section&gt;
-&lt;section class="poli-break poli-portrait"&gt;…&lt;/section&gt;</code></pre>
+			<p>This part starts with <code>poli-landscape</code>: a new page, turned to landscape, for a table that needs the width. An orientation class always starts a new page, no <code>poli-break</code> needed. Part 3 turns back with <code>poli-portrait</code>, in the same document and the same render.</p>
+			<pre class="{{ _codeBox }}"><code>&lt;section class="poli-landscape"&gt;…&lt;/section&gt;
+&lt;section class="poli-portrait"&gt;…&lt;/section&gt;</code></pre>
 			<table class="w-full text-sm">
 				<thead class="poli-table-header bg-primary text-xs tracking-widest text-white">
 					<tr>
@@ -97,7 +97,7 @@
 		</section>
 
 		<!-- Part 3: portrait again, page breaks, recap -->
-		<section class="poli-break poli-portrait flex flex-col gap-3">
+		<section class="poli-portrait flex flex-col gap-3">
 			<h2 class="{{ _h2 }}"><span class="{{ _chip }}">4</span> Page breaks</h2>
 			<p>The engine cuts the content into pages on its own. Three classes steer the cuts:</p>
 			<pre class="{{ _codeBox }}"><code>&lt;section class="poli-break"&gt;    always starts a new page
