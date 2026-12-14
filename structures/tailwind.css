@@ -6,4 +6,14 @@
 @theme {
   /* The body font of every structure: Tailwind's preflight sets html in --font-sans. */
   --font-sans: "Inter", sans-serif;
+
+  /* Zone colours: the Light values of the Poli Page design system roles. */
+  --color-ink: #1c1917;
+  --color-muted: #5a6472;
+  --color-info: #2a5ea8;
+  --color-info-subtle: #eaf1fa;
+  --color-warning: #8a5a00;
+  --color-warning-subtle: #fbf1dc;
+  --color-success: #0d7356;
+  --color-success-subtle: #e6f4ef;
 }
