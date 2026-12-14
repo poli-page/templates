@@ -1,14 +1,22 @@
-<div class="flex flex-col text-base a3:text-lg a5:text-sm a6:text-xs">
+<!-- Page: header on top, main in the middle, footer at the bottom -->
+<div class="flex flex-col text-base a3:text-lg a5:text-sm a6:text-xs text-ink">
+
+	<!-- Header (blue): repeats at the top of every page -->
 	<header class="poli-header">
-		<div class="px-4 py-3 a6:px-3 a6:py-2 bg-blue-200">
-			<h1 class="text-lg a3:text-2xl a6:text-base font-bold">{{ title }}</h1>
+		<div class="flex items-center justify-between px-8 py-5 a6:px-4 a6:py-3 bg-info-subtle border-b-2 border-info">
+			<h1 class="text-xl a3:text-2xl a6:text-base font-semibold">{{ title }}</h1>
+			<span class="px-2 py-1 rounded-full border border-info bg-white text-xs font-medium text-info">Header</span>
 		</div>
 	</header>
-	<main class="flex-1 flex flex-col gap-4 p-4 a6:gap-3 a6:p-3">
+
+	<!-- Main: your content, flowing onto as many pages as it needs -->
+	<main class="flex-1 flex flex-col gap-4 px-8 py-6 a6:gap-3 a6:px-4 a6:py-3">
 		<p>Content goes here.</p>
 	</main>
+
+	<!-- Footer (green): repeats at the bottom of every page -->
 	<footer class="poli-footer">
-		<div class="flex justify-between gap-4 px-4 py-3 a6:px-3 a6:py-2 bg-green-200 text-xs a3:text-sm">
+		<div class="flex items-center justify-between gap-4 px-8 py-3 a6:px-4 a6:py-2 bg-success-subtle border-t-2 border-success text-xs a3:text-sm text-muted">
 			<span>{{ formatDateTime(poli.generatedAt, 'medium', 'short') }}</span>
 			<poli-page-numbers class="shrink-0" />
 		</div>
