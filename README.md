@@ -4,6 +4,15 @@ All official Poli Page templates
 
 ## Release notes
 
+### 0.14.0
+
+- `structures`: the starter layouts are colour-coded with the roles of the Poli Page design system. The header is blue (`info`), the sidebar amber (`warning`) and the footer green (`success`), each a pale tint with an accent edge and a pill that names it. The colours are theme tokens in `structures/tailwind.css` and in each structure's `tailwind-additions.css`, so a template created from a structure gets them with it.
+- `structures`: an HTML comment above each zone, `blank` included, says what the zone is and how it behaves across pages. The engine leaves comments out of the PDF.
+- `structures`: the sample title is "JSON title" in place of "Untitled", which shows that it comes from the JSON data.
+- `showcase/cerfa-15776`: the privacy opt-out box is drawn checked when `privacyOptOut` is true.
+- `showcase/form-w9`: the mock SSN is `000000000`, in place of a realistic-looking number.
+- `report` (`showcase` and `playground`) and lesson 03 of `getting-started`: `poli-landscape` and `poli-portrait` are used without `poli-break`, since an orientation class starts a new page on its own.
+
 ### 0.13.2
 
 - The `.poli-page/settings.json` of each collection is no longer in the repository or the npm package: it holds the editor preferences of whoever opens the collection (zoom, indentation), and each collection's `.gitignore` now lists it. A template's default format stays in the collection's `poli-page.json`.
