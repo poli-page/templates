@@ -26,7 +26,7 @@
 	fr: { kicker: 'Folioscope', images: 'images', bounces: 'rebonds', howTo: 'Découpez · empilez · agrafez à gauche · feuilletez', staple: 'agrafer ici' }
 };
 @let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
-<div class="relative z-10 font-mono text-[#1f1a17]">
+<div class="relative z-10 font-flipbook-mono text-[#1f1a17]">
 	@let _total = (frames < 10 ? '0' : '') + frames;
 
 	<!-- Paper, on every page. -->
@@ -58,11 +58,11 @@
 		the same sizes; landscape puts the ring beside the title.
 	-->
 	<div
-		class="poli-watermark poli-first absolute inset-0 grid gap-x-8 gap-y-4 p-8 [--u:1mm] a5:[--u:1.414mm] a4:[--u:2mm] a3:[--u:2.828mm] [--spacing:var(--u)] a3-landscape:p-6 a4-landscape:p-6 a5-landscape:p-6 a6-landscape:p-6 [grid-template-rows:auto_1fr_auto] [grid-template-areas:'head'_'ring'_'foot'] a3-landscape:[grid-template-columns:1fr_auto] a3-landscape:[grid-template-rows:1fr_auto] a3-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a4-landscape:[grid-template-columns:1fr_auto] a4-landscape:[grid-template-rows:1fr_auto] a4-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a5-landscape:[grid-template-columns:1fr_auto] a5-landscape:[grid-template-rows:1fr_auto] a5-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a6-landscape:[grid-template-columns:1fr_auto] a6-landscape:[grid-template-rows:1fr_auto] a6-landscape:[grid-template-areas:'head_ring'_'foot_ring']"
+		class="poli-watermark poli-first absolute inset-0 grid font-flipbook gap-x-8 gap-y-4 p-8 [--u:1mm] a5:[--u:1.414mm] a4:[--u:2mm] a3:[--u:2.828mm] [--spacing:var(--u)] a3-landscape:p-6 a4-landscape:p-6 a5-landscape:p-6 a6-landscape:p-6 [grid-template-rows:auto_1fr_auto] [grid-template-areas:'head'_'ring'_'foot'] a3-landscape:[grid-template-columns:1fr_auto] a3-landscape:[grid-template-rows:1fr_auto] a3-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a4-landscape:[grid-template-columns:1fr_auto] a4-landscape:[grid-template-rows:1fr_auto] a4-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a5-landscape:[grid-template-columns:1fr_auto] a5-landscape:[grid-template-rows:1fr_auto] a5-landscape:[grid-template-areas:'head_ring'_'foot_ring'] a6-landscape:[grid-template-columns:1fr_auto] a6-landscape:[grid-template-rows:1fr_auto] a6-landscape:[grid-template-areas:'head_ring'_'foot_ring']"
 	>
 		<div class="[grid-area:head] self-end text-center a3-landscape:text-left a4-landscape:text-left a5-landscape:text-left a6-landscape:text-left">
 			<div class="text-[length:--spacing(2.4)] tracking-[0.5em] text-[#1f1a17]/55 uppercase">{{ _.kicker }}</div>
-			<div class="mt-1 font-stencil text-[length:--spacing(24)] leading-[0.85] a3-landscape:text-[length:--spacing(13)] a4-landscape:text-[length:--spacing(13)] a5-landscape:text-[length:--spacing(13)] a6-landscape:text-[length:--spacing(13)]">{{ title }}</div>
+			<div class="mt-1 font-flipbook-stencil text-[length:--spacing(24)] leading-[0.85] a3-landscape:text-[length:--spacing(13)] a4-landscape:text-[length:--spacing(13)] a5-landscape:text-[length:--spacing(13)] a6-landscape:text-[length:--spacing(13)]">{{ title }}</div>
 			<div class="mt-2 text-[length:--spacing(2.6)] tracking-[0.3em] text-[#1f1a17]/60 uppercase">
 				{{ frames }} {{ _.images }} · {{ bounces }} {{ _.bounces }} · 0 JavaScript
 			</div>
@@ -126,7 +126,7 @@
 					<div class="absolute top-1/2 left-6 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[length:--spacing(2)] tracking-[0.4em] whitespace-nowrap text-[#1f1a17]/40 uppercase">{{ _.staple }}</div>
 				</div>
 
-				<div class="[grid-area:num] font-stencil text-[length:--spacing(30)] leading-[0.8] a6-landscape:text-[length:--spacing(20)]">{{ (f < 9 ? '0' : '') + (f + 1) }}</div>
+				<div class="[grid-area:num] font-flipbook-stencil text-[length:--spacing(30)] leading-[0.8] a6-landscape:text-[length:--spacing(20)]">{{ (f < 9 ? '0' : '') + (f + 1) }}</div>
 				<div class="[grid-area:info] self-end text-right text-[length:--spacing(2.4)] leading-relaxed text-[#1f1a17]/60 a6-landscape:mt-3 a6-landscape:self-start a6-landscape:text-left">
 					t = {{ formatNumber(_tt, 3) }}<br />
 					h = {{ formatNumber(_hh * 100, 0) }} %<br />

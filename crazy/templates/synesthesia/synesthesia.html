@@ -18,7 +18,7 @@
 };
 @let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div
-	class="relative z-10 flex flex-col font-sans text-[#1b1b22] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
+	class="relative z-10 flex flex-col font-synesthesia text-[#1b1b22] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
 	<!-- Paper, on every page. -->
 	<div class="poli-watermark absolute inset-0 bg-[#fdfcf8]" aria-hidden="true"></div>
@@ -38,13 +38,13 @@
 			<section class="{{ $first ? 'pt-10 a6:pt-7' : 'poli-break pt-6' }}">
 				<div class="poli-avoid-break">
 					<div
-						class="font-script text-[length:--spacing(13)] leading-tight a6:text-[length:--spacing(11)] a3-landscape:text-[length:--spacing(10)] a4-landscape:text-[length:--spacing(10)] a5-landscape:text-[length:--spacing(10)]"
+						class="font-synesthesia-script text-[length:--spacing(13)] leading-tight a6:text-[length:--spacing(11)] a3-landscape:text-[length:--spacing(10)] a4-landscape:text-[length:--spacing(10)] a5-landscape:text-[length:--spacing(10)]"
 					>
 						{{ piece.title }}
 					</div>
 					<div class="flex flex-wrap justify-between gap-x-4 text-[length:--spacing(2.8)] text-[#1b1b22]/60">
 						<span class="italic">{{ piece.composer }}</span>
-						<span class="font-mono">{{ piece.tempo }} · {{ piece.measures.length }} {{ _.measures }}</span>
+						<span class="font-synesthesia-mono">{{ piece.tempo }} · {{ piece.measures.length }} {{ _.measures }}</span>
 					</div>
 					<div class="mt-3 flex gap-1.2">
 						@for (k of ['C', 'D', 'E', 'F', 'G', 'A', 'B']; track k) {
@@ -92,15 +92,15 @@
 										<circle cx="-1.6" cy="12.2" r="1.5" fill="#1b1b22" />
 									</g>
 									@if (row === 0) {
-										<text x="2" y="29" class="fill-[#1b1b22] font-serif text-[10px]">4</text>
-										<text x="2" y="39.5" class="fill-[#1b1b22] font-serif text-[10px]">4</text>
+										<text x="2" y="29" class="fill-[#1b1b22] font-synesthesia-serif text-[10px]">4</text>
+										<text x="2" y="39.5" class="fill-[#1b1b22] font-synesthesia-serif text-[10px]">4</text>
 									}
 									@for (j of range(_perRow); track j) {
 										@let _mi = row * _perRow + j;
 										@if (_mi < piece.measures.length) {
 											@let _m = piece.measures[_mi];
 											@let _mx = 12 + j * 82;
-											<text x="{{ _mx + 1 }}" y="15" class="fill-[#1b1b22]/40 font-mono text-[3.4px]">{{ _mi + 1 }}</text>
+											<text x="{{ _mx + 1 }}" y="15" class="fill-[#1b1b22]/40 font-synesthesia-mono text-[3.4px]">{{ _mi + 1 }}</text>
 											@for (note of _m.notes; track $index) {
 												@let _beat = sum(_m.notes.slice(0, $index), 'd');
 												@let _letter = note.n[0];

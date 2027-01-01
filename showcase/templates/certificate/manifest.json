@@ -7,8 +7,8 @@
     "orientation": "landscape"
   },
   "images": [
-    "laurel-wreath-sample.svg",
-    "signature-sample.png"
+    "certificate/laurel-wreath-sample.svg",
+    "certificate/signature-sample.png"
   ],
   "fonts": [
     {
@@ -41,5 +41,8 @@
       "src": "fonts/dancing-script-latin.woff2",
       "weight": 700
     }
+  ],
+  "styles": [
+    "certificate.css"
   ]
 }

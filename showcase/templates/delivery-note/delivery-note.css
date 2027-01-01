@@ -1,0 +1,9 @@
+@theme {
+	--font-delivery-note: 'Work Sans', sans-serif;
+	--font-delivery-note-display: 'Sora', sans-serif;
+	--font-delivery-note-mono: 'JetBrains Mono', monospace;
+
+	--color-graphite: #1e1e2e;
+	--color-sky: #0ea5e9;
+	--color-cloud: #f5f5f8;
+}

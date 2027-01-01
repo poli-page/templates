@@ -1,28 +1,20 @@
 #!/usr/bin/env node
 /**
- * Generates the CLI-import surface of the templates repo:
+ * Generates what the editor, the CLI and the API read to import a template:
  *   - <repo>/index.json (root discovery, always regenerated)
- *   - <coll>/templates/<tpl>/manifest.json (per-template manifest)
- *   - <coll>/templates/<tpl>/tailwind-additions.css (per-template tailwind block)
+ *   - <coll>/templates/<tpl>/manifest.json (its files, fonts, images and styles)
  *
- *   node tools/build-template-manifests.mjs           # bootstrap-friendly:
- *                                                    # skips manifest.json
- *                                                    # and tailwind-additions.css
- *                                                    # if they already exist
- *   node tools/build-template-manifests.mjs --force   # overwrite everything
- *                                                    # (use to re-bootstrap)
- *   node tools/build-template-manifests.mjs --check   # write nothing; exit 1
- *                                                    # when index.json or a
- *                                                    # template's files are
- *                                                    # out of sync (npm test, CI)
+ *   node tools/build-template-manifests.mjs           # writes index.json and
+ *                                                    # the missing manifests
+ *   node tools/build-template-manifests.mjs --force   # rewrites every manifest
+ *   node tools/build-template-manifests.mjs --check   # writes nothing; exits 1
+ *                                                    # when a file is out of
+ *                                                    # sync (npm test, CI)
  *
- * The default behavior preserves manual refines: once a contributor has
- * trimmed fonts to the actually-used set or scoped a tailwind-additions
- * block to template-specific tokens, future runs will not clobber that
- * work. Add --force to regenerate from scratch.
- *
- * The collection-level poli-page.json and tailwind.css remain the source
- * of truth; this script derives the per-template files from them.
+ * A manifest is derived from the template's folder: its fonts are those of
+ * <coll>/poli-page.json its .css names in a --font-* token, its images
+ * those of <coll>/assets/images/<tpl>/ it names, its styles the .css files of
+ * its folder (an import reads files by URL and cannot list a folder).
  *
  * index.json gives a template's picture as `thumbnail` when
  * <coll>/templates/<tpl>/thumbnail.png exists, and the picture of a template
@@ -466,16 +458,27 @@ async function check() {
 		problems.push('index.json differs from CONFIG: add the template to CONFIG in this script, then run it');
 	}
 	for (const [collName, coll] of Object.entries(CONFIG.collections)) {
+		const collManifest = JSON.parse(
+			await fs.readFile(path.join(REPO, collName, 'poli-page.json'), 'utf-8')
+		);
 		for (const tName of Object.keys(coll.templates)) {
 			const dir = path.join(REPO, collName, 'templates', tName);
-			for (const file of ['manifest.json', 'tailwind-additions.css', `${tName}.html`, `${tName}.json`]) {
-				try {
-					await fs.access(path.join(dir, file));
-				} catch {
-					problems.push(`${collName}/${tName}: ${file} is missing`);
-				}
+			if (!existsSync(path.join(dir, `${tName}.json`))) {
+				problems.push(`${collName}/${tName}: ${tName}.json is missing`);
+			}
+			const manifest = await buildManifest(collName, collManifest, tName);
+			const committed = await readOrEmpty(path.join(dir, 'manifest.json'));
+			if (manifest && committed !== JSON.stringify(manifest, null, 2) + '\n') {
+				problems.push(`${collName}/${tName}: manifest.json differs from its files: run this script with --force`);
 			}
 		}
+	}
+	problems.push(...warnings);
+	// The lessons share the styles of their project: each one's copy is for a project that imports it alone.
+	const shared = await readOrEmpty(path.join(REPO, 'getting-started/tailwind.css'));
+	for (const tName of Object.keys(CONFIG.collections['getting-started'].templates)) {
+		const own = await readOrEmpty(path.join(REPO, 'getting-started/templates', tName, `${tName}.css`));
+		if (own !== shared) problems.push(`getting-started/${tName}: ${tName}.css differs from getting-started/tailwind.css`);
 	}
 	const index = buildIndex();
 	const pictures = [index.unknownThumbnail, ...Object.values(index.collections).flatMap((c) => c.templates.map((t) => t.thumbnail))];
@@ -527,93 +530,63 @@ async function writeIndex() {
 
 async function processCollection(collName, coll) {
 	const collDir = path.join(REPO, collName);
-	const collManifestPath = path.join(collDir, 'poli-page.json');
-	const collTailwindPath = path.join(collDir, 'tailwind.css');
-
-	const collManifest = JSON.parse(await fs.readFile(collManifestPath, 'utf-8'));
-	const collTailwind = await readOrEmpty(collTailwindPath);
-	const fontTokenToFamily = parseFontTokens(collTailwind);
-	const availableImages = await listAssetsIn(collDir, 'images');
+	const collManifest = JSON.parse(await fs.readFile(path.join(collDir, 'poli-page.json'), 'utf-8'));
 
 	for (const tplName of Object.keys(coll.templates)) {
-		const tplDir = path.join(collDir, 'templates', tplName);
-		const htmlPath = path.join(tplDir, `${tplName}.html`);
-
-		let html;
-		try {
-			html = await fs.readFile(htmlPath, 'utf-8');
-		} catch {
-			warnings.push(`${collName}/${tplName}: ${tplName}.html not found — skipping`);
-			continue;
-		}
-
-		const entry = collManifest.templates?.find((t) => t.name === tplName);
-		if (!entry) {
-			warnings.push(`${collName}/${tplName}: not declared in <coll>/poli-page.json — skipping`);
-			continue;
-		}
-
-		// Match font-<name> tokens used in the template against the
-		// collection's @theme mapping; declare every matching family in
-		// the manifest, regardless of whether the .woff2 file is on disk
-		// (the contributor may add it later, or the user may rely on a
-		// system font with that name).
-		const tplTailwind = await readOrEmpty(path.join(tplDir, 'tailwind-additions.css'));
-		const usedTokens = collectFontTokens(html + '\n' + tplTailwind);
-		const usedFamilies = new Set();
-		for (const tok of usedTokens) {
-			const family = fontTokenToFamily.get(tok);
-			if (family) usedFamilies.add(family);
-		}
-		const fonts = (collManifest.fonts ?? []).filter((f) =>
-			usedFamilies.has(f.family)
-		);
-
-		const images = extractImageBasenames(html).filter((img) => {
-			if (availableImages.has(img)) return true;
-			warnings.push(
-				`${collName}/${tplName}: referenced image "${img}" is missing on disk — excluded from manifest`
-			);
-			return false;
-		});
-
-		const manifest = {
-			template: {
-				name: entry.name,
-				template: entry.template,
-				mock: entry.mock,
-				...(entry.format && { format: entry.format }),
-				...(entry.orientation && { orientation: entry.orientation }),
-			},
-			images,
-			fonts,
-		};
-
-		const manifestPath = path.join(tplDir, 'manifest.json');
-		const tailwindPath = path.join(tplDir, 'tailwind-additions.css');
-		const tailwindBootstrap =
-			collTailwind ||
-			'/* No collection-level tailwind tokens. Add template-specific @theme directives here if needed. */\n';
-
-		// manifest.json is rewritten on --force (it is mechanically derivable
-		// from the HTML + collection manifest + tailwind-additions, so a
-		// regen is safe). tailwind-additions.css is bootstrap-only: once it
-		// exists, contributors hand-tune it down to template-only tokens, and
-		// the script must never clobber that work — even with --force.
+		const manifest = await buildManifest(collName, collManifest, tplName);
+		if (!manifest) continue;
 		const wroteManifest = await writeIfForced(
-			manifestPath,
+			path.join(collDir, 'templates', tplName, 'manifest.json'),
 			JSON.stringify(manifest, null, 2) + '\n'
 		);
-		const wroteTailwind = await writeIfMissing(tailwindPath, tailwindBootstrap);
-
-		const flags = [
-			wroteManifest ? 'manifest' : 'manifest skipped (exists)',
-			wroteTailwind ? 'tailwind-additions bootstrapped' : 'tailwind-additions left intact',
-		];
+		const { images, fonts, styles } = manifest;
 		console.log(
-			`✓ ${collName}/${tplName} (${images.length} image(s), ${fonts.length} font(s)) — ${flags.join(', ')}`
+			`✓ ${collName}/${tplName} (${images.length} image(s), ${fonts.length} font(s), ${styles.length} style sheet(s)) — ` +
+				(wroteManifest ? 'manifest' : 'manifest skipped (exists)')
 		);
 	}
+}
+
+/** The manifest of a template, derived from its folder; null, with a warning, when it has none. */
+async function buildManifest(collName, collManifest, tplName) {
+	const collDir = path.join(REPO, collName);
+	const tplDir = path.join(collDir, 'templates', tplName);
+	const html = await readOrEmpty(path.join(tplDir, `${tplName}.html`));
+	const entry = collManifest.templates?.find((t) => t.name === tplName);
+	if (!html || !entry) {
+		warnings.push(
+			`${collName}/${tplName}: ${html ? 'not declared in <coll>/poli-page.json' : `${tplName}.html not found`}`
+		);
+		return null;
+	}
+
+	const styles = (await fs.readdir(tplDir)).filter((file) => file.endsWith('.css')).sort();
+	const css = (
+		await Promise.all(styles.map((file) => fs.readFile(path.join(tplDir, file), 'utf-8')))
+	).join('\n');
+	const families = fontFamilies(css);
+	const fonts = (collManifest.fonts ?? []).filter((f) => families.has(f.family));
+
+	const images = extractImages(html).filter((img) => {
+		if (existsSync(path.join(collDir, 'assets', 'images', img))) return true;
+		warnings.push(
+			`${collName}/${tplName}: referenced image "${img}" is missing on disk — excluded from manifest`
+		);
+		return false;
+	});
+
+	return {
+		template: {
+			name: entry.name,
+			template: entry.template,
+			mock: entry.mock,
+			...(entry.format && { format: entry.format }),
+			...(entry.orientation && { orientation: entry.orientation }),
+		},
+		images,
+		fonts,
+		styles,
+	};
 }
 
 async function writeIfForced(filePath, content) {
@@ -629,47 +602,13 @@ async function writeIfForced(filePath, content) {
 	return true;
 }
 
-async function writeIfMissing(filePath, content) {
-	try {
-		await fs.access(filePath);
-		return false;
-	} catch {
-		await fs.writeFile(filePath, content, 'utf-8');
-		return true;
-	}
+/** The families the font tokens (`--font-<name>`) of a template's styles name. */
+function fontFamilies(css) {
+	return new Set(Array.from(css.matchAll(/--font-[a-z0-9-]+\s*:\s*['"]([^'"]+)['"]/g), (m) => m[1]));
 }
 
-function parseFontTokens(css) {
-	const map = new Map();
-	for (const m of css.matchAll(/--font-([a-z0-9-]+)\s*:\s*['"]([^'"]+)['"]/g)) {
-		map.set(`font-${m[1]}`, m[2]);
-	}
-	return map;
-}
-
-function collectFontTokens(text) {
-	const found = new Set();
-	for (const m of text.matchAll(/\bfont-[a-z0-9-]+\b/g)) {
-		found.add(m[0]);
-	}
-	// Tailwind's preflight sets html in the theme's --font-sans, and code,
-	// kbd, samp and pre in its --font-mono, with no class in the template.
-	found.add('font-sans');
-	if (/<(code|kbd|samp|pre)\b/i.test(text)) found.add('font-mono');
-	return found;
-}
-
-async function listAssetsIn(collDir, subdir) {
-	const dir = path.join(collDir, 'assets', subdir);
-	try {
-		const entries = await fs.readdir(dir);
-		return new Set(entries);
-	} catch {
-		return new Set();
-	}
-}
-
-function extractImageBasenames(html) {
+/** The images of the project `html` names, by their path in assets/images/. */
+function extractImages(html) {
 	const found = new Set();
 	const patterns = [
 		/poli-asset=["']([^"']+)["']/g,
@@ -682,10 +621,7 @@ function extractImageBasenames(html) {
 		for (const m of html.matchAll(re)) {
 			const src = m[1];
 			if (!src || src.startsWith('data:') || /^https?:\/\//.test(src)) continue;
-			const basename = path.basename(src);
-			if (IMAGE_EXT.test(basename)) {
-				found.add(basename);
-			}
+			if (src.startsWith('images/') && IMAGE_EXT.test(src)) found.add(src.slice('images/'.length));
 		}
 	}
 	return [...found].sort();

@@ -13,7 +13,7 @@
   la racine, et les tailles de texte la suivent (`text-[length:--spacing(2.25)]`).
   Petits formats : la part patronale perd sa base et son taux en A5 portrait,
   la part salariale aussi en A6 portrait (colonnes repliées avec
-  `cell-dropped`, voir le tailwind.css de la collection).
+  `cell-dropped`, voir le fichier .css de ce modèle).
 -->
 @let _brut = sum(remuneration, 'aPayer') - sum(remuneration, 'aDeduire');
 @let _totalSalarial = sum(cotisations, 'aDeduire');
@@ -24,18 +24,18 @@
 @let _netPaye = _netAvantImpot - _impotPreleve;
 @let _coutGlobal = _brut + _totalPatronal;
 @let _num = 'text-right tabular-nums whitespace-nowrap';
-@let _th = 'font-display font-semibold text-[length:--spacing(2)] uppercase tracking-wide whitespace-nowrap';
+@let _th = 'font-bulletin-de-paie-display font-semibold text-[length:--spacing(2)] uppercase tracking-wide whitespace-nowrap';
 @let _small = 'a5-portrait:cell-dropped a6:cell-dropped';
 @let _tiny = 'a6-portrait:cell-dropped';
 
 <div
-  class="flex flex-col font-sans text-neutral-900 text-[length:--spacing(2.5)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+  class="flex flex-col font-bulletin-de-paie text-neutral-900 text-[length:--spacing(2.5)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
   @if (poli.locale !== 'fr-FR') {
     <div class="poli-watermark absolute inset-0 flex items-center justify-center">
       <div class="-rotate-30 flex flex-col items-center gap-1 text-red-600/30">
-        <span class="font-display font-extrabold text-[length:--spacing(9)]">Locale attendue : fr-FR</span>
-        <span class="font-display font-semibold text-[length:--spacing(3.5)]">Montants et dates formatés pour {{ poli.locale }}</span>
+        <span class="font-bulletin-de-paie-display font-extrabold text-[length:--spacing(9)]">Locale attendue : fr-FR</span>
+        <span class="font-bulletin-de-paie-display font-semibold text-[length:--spacing(3.5)]">Montants et dates formatés pour {{ poli.locale }}</span>
       </div>
     </div>
   }
@@ -44,13 +44,13 @@
   <header class="poli-header poli-first">
     <div class="flex items-start justify-between gap-6 px-8 pt-5 pb-3 a6:px-5 a6:pt-4 border-b border-neutral-900">
       <div class="flex flex-col gap-0.5">
-        <span class="font-display font-bold text-[length:--spacing(4)]">{{ employeur.nom }}</span>
+        <span class="font-bulletin-de-paie-display font-bold text-[length:--spacing(4)]">{{ employeur.nom }}</span>
         <span>{{ employeur.adresse }}, {{ employeur.ville }}</span>
         <span class="text-neutral-600">SIRET {{ employeur.siret }} · NAF {{ employeur.naf }}</span>
         <span class="text-neutral-600">URSSAF {{ employeur.urssaf }}</span>
       </div>
       <div class="flex flex-col items-end gap-0.5 text-right">
-        <span class="font-display font-bold uppercase tracking-wide text-[length:--spacing(4.5)]">Bulletin de paie</span>
+        <span class="font-bulletin-de-paie-display font-bold uppercase tracking-wide text-[length:--spacing(4.5)]">Bulletin de paie</span>
         <span class="font-medium text-[length:--spacing(3.25)] capitalize">{{ formatDate(periode.debut, 'MMMM yyyy') }}</span>
         <span class="text-neutral-600">du {{ formatDate(periode.debut, 'dd/MM/yyyy') }} au {{ formatDate(periode.fin, 'dd/MM/yyyy') }}</span>
       </div>
@@ -60,7 +60,7 @@
   <!-- En-tête des pages suivantes -->
   <header class="poli-header poli-not-first">
     <div class="flex items-center justify-between gap-4 px-8 py-1.5 a6:px-5 border-b border-neutral-400 text-[length:--spacing(2.25)]">
-      <span class="font-display font-bold truncate">{{ employeur.nom }}</span>
+      <span class="font-bulletin-de-paie-display font-bold truncate">{{ employeur.nom }}</span>
       <span class="a6-portrait:hidden">{{ salarie.civilite }} {{ salarie.nom }}</span>
       <span class="whitespace-nowrap capitalize">{{ formatDate(periode.debut, 'MMMM yyyy') }}</span>
     </div>
@@ -88,7 +88,7 @@
         <dd class="col-span-3 a5-portrait:col-span-1 a6-portrait:col-span-1 font-medium">{{ employeur.convention }}</dd>
       </dl>
       <address class="not-italic self-start min-w-52 a6-portrait:min-w-0 px-5 py-3 rounded-lg bg-ledger-soft text-[length:--spacing(2.75)]">
-        <span class="block font-display font-semibold">{{ salarie.civilite }} {{ salarie.nom }}</span>
+        <span class="block font-bulletin-de-paie-display font-semibold">{{ salarie.civilite }} {{ salarie.nom }}</span>
         <span class="block">{{ salarie.adresse }}</span>
         <span class="block">{{ salarie.ville }}</span>
       </address>
@@ -120,7 +120,7 @@
             <td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
           </tr>
         }
-        <tr class="font-display font-bold text-[length:--spacing(2.5)]">
+        <tr class="font-bulletin-de-paie-display font-bold text-[length:--spacing(2.5)]">
           <td>Salaire brut</td>
           <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td><td></td>
           <td class="{{ _num }}">{{ formatNumber(_brut, 2) }}</td>
@@ -149,7 +149,7 @@
             <td class="{{ _num }} text-neutral-600">{{ ligne.chargePatronale ? formatNumber(ligne.chargePatronale, 2) : '' }}</td>
           </tr>
         }
-        <tr class="font-display font-bold text-[length:--spacing(2.5)]">
+        <tr class="font-bulletin-de-paie-display font-bold text-[length:--spacing(2.5)]">
           <td>Total des cotisations et contributions</td>
           <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td>
           <td class="{{ _num }}">{{ formatNumber(_totalSalarial, 2) }}</td>
@@ -182,7 +182,7 @@
           <td class="{{ _num }}">{{ formatNumber(acompte.montant, 2) }}</td>
           <td></td><td class="{{ _small }}"></td><td class="{{ _small }}"></td><td></td>
         </tr>
-        <tr class="poli-avoid-break font-display font-bold text-[length:--spacing(3)]">
+        <tr class="poli-avoid-break font-bulletin-de-paie-display font-bold text-[length:--spacing(3)]">
           <td class="py-1!">Net à payer avant impôt sur le revenu</td>
           <td class="{{ _tiny }}"></td><td class="{{ _tiny }}"></td><td></td>
           <td class="{{ _num }} py-1!">{{ formatNumber(_netAvantImpot, 2) }}</td>
@@ -242,7 +242,7 @@
           { label: 'Annuel', heures: _annuel.heures, heuresSup: _annuel.heuresSup, brut: _annuel.brut, plafond: _annuel.plafondSecu, netImposable: _annuel.netImposable, charges: _annuel.chargesPatronales, cout: _annuel.coutGlobal, allegements: _annuel.allegements },
         ]; track row.label) {
           <tr class="border-b border-neutral-300">
-            <td class="font-display font-semibold">{{ row.label }}</td>
+            <td class="font-bulletin-de-paie-display font-semibold">{{ row.label }}</td>
             <td class="{{ _num }}">{{ formatNumber(row.heures, 2) }}</td>
             <td class="{{ _num }} {{ _tiny }}">{{ formatNumber(row.heuresSup, 2) }}</td>
             <td class="{{ _num }}">{{ formatNumber(row.brut, 2) }}</td>
@@ -283,7 +283,7 @@
         </tbody>
       </table>
       <div class="self-end flex items-baseline justify-between gap-x-4 flex-wrap px-4 py-2 border border-neutral-900">
-        <span class="font-display font-bold text-[length:--spacing(4.5)] tabular-nums">Net payé : {{ formatMoney(_netPaye, 'EUR') }}</span>
+        <span class="font-bulletin-de-paie-display font-bold text-[length:--spacing(4.5)] tabular-nums">Net payé : {{ formatMoney(_netPaye, 'EUR') }}</span>
         <span class="text-[length:--spacing(2.25)] text-neutral-500">Paiement le {{ formatDate(paiement.date, 'dd/MM/yyyy') }} par {{ paiement.mode.toLowerCase() }}</span>
       </div>
     </section>

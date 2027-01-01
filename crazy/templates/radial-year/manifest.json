@@ -38,5 +38,8 @@
       "src": "fonts/dm-serif-display-latin.woff2",
       "weight": 400
     }
+  ],
+  "styles": [
+    "radial-year.css"
   ]
 }

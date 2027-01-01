@@ -46,7 +46,7 @@
 	}
 };
 @let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
-<div class="relative z-10 font-sans text-[#22201c] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
+<div class="relative z-10 font-radial-year text-[#22201c] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]">
 	@let _Y = year;
 	@let _leap = (_Y % 4 === 0 && _Y % 100 !== 0) || _Y % 400 === 0;
 	@let _total = _leap ? 366 : 365;
@@ -66,7 +66,7 @@
 	<!-- Page 2 (A6 only): a reminder of the title, which also keeps the top margin. -->
 	<div class="poli-header poli-not-first mx-8 flex items-baseline justify-between border-b border-[#22201c]/15 pt-7 pb-2">
 		<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
-		<div class="font-serif text-[length:--spacing(4.5)]">{{ _Y }}</div>
+		<div class="font-radial-year-serif text-[length:--spacing(4.5)]">{{ _Y }}</div>
 	</div>
 
 	<main class="px-12 pt-12 pb-8 a6:px-8 a6:pt-8 a6:pb-6 a3-landscape:flex a4-landscape:flex a5-landscape:flex a3-landscape:items-start a4-landscape:items-start a5-landscape:items-start a3-landscape:gap-10 a4-landscape:gap-10 a5-landscape:gap-8 a5-landscape:pt-10 a5-landscape:pb-10 a3-landscape:pt-12 a4-landscape:pt-12">
@@ -74,7 +74,7 @@
 		<div class="a3-landscape:hidden a4-landscape:hidden a5-landscape:hidden">
 			<div class="flex flex-wrap items-baseline justify-between gap-x-4">
 				<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
-				<div class="font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ _total }} {{ _.days }} · {{ events.length }} {{ _.marks }}</div>
+				<div class="font-radial-year-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ _total }} {{ _.days }} · {{ events.length }} {{ _.marks }}</div>
 			</div>
 		</div>
 
@@ -85,7 +85,7 @@
 			@let _mid = (_start + _dims[m] / 2) / _total * 360 - 90;
 			@let _label = formatDate(_Y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-15T12:00:00Z', 'MMMM');
 			@let _flip = _mid > 0 && _mid < 180;
-			<text x="0" y="0" text-anchor="middle" dominant-baseline="middle" class="fill-[oklch(0.45_0.12_{{ _hues[m] }})] font-serif text-[6.2px] capitalize [transform:rotate({{ _mid }}deg)_translateX(57px)_rotate({{ _flip ? -90 : 90 }}deg)]">{{ _label }}</text>
+			<text x="0" y="0" text-anchor="middle" dominant-baseline="middle" class="fill-[oklch(0.45_0.12_{{ _hues[m] }})] font-radial-year-serif text-[6.2px] capitalize [transform:rotate({{ _mid }}deg)_translateX(57px)_rotate({{ _flip ? -90 : 90 }}deg)]">{{ _label }}</text>
 			@for (d of range(_dims[m]); track d) {
 			@let _i = _start + d;
 			@let _a = (_i + 0.5) / _total * 360 - 90;
@@ -96,7 +96,7 @@
 			@let _phase = ((_epoch + _i - 5.76) % 29.5306 + 29.5306) % 29.5306 / 29.5306;
 			<circle r="0.75" class="[transform:rotate({{ _a }}deg)_translateX(48px)] fill-[#22201c] [fill-opacity:calc((1_-_cos({{ _phase * 360 }}deg))/2)]" />
 			@if (d === 0 || (d + 1) % 10 === 0) {
-			<text x="0" y="0" dominant-baseline="middle" text-anchor="middle" class="fill-[#22201c]/60 font-mono text-[2.2px] [transform:rotate({{ _a }}deg)_translateX(99px)_rotate(90deg)]">{{ d + 1 }}</text>
+			<text x="0" y="0" dominant-baseline="middle" text-anchor="middle" class="fill-[#22201c]/60 font-radial-year-mono text-[2.2px] [transform:rotate({{ _a }}deg)_translateX(99px)_rotate(90deg)]">{{ d + 1 }}</text>
 			}
 			}
 			}
@@ -119,7 +119,7 @@
 			<polygon points="100,0 96,-2 96,2" fill="#22201c" />
 			</g>
 			}
-			<text x="0" y="6" text-anchor="middle" class="fill-[#22201c] font-serif text-[22px]">{{ _Y }}</text>
+			<text x="0" y="6" text-anchor="middle" class="fill-[#22201c] font-radial-year-serif text-[22px]">{{ _Y }}</text>
 			<text x="0" y="14" text-anchor="middle" class="fill-[#22201c]/50 text-[2.6px] uppercase tracking-[0.4em]">{{ _leap ? _.leap : _.common }}</text>
 			</svg>
 		</div>
@@ -127,8 +127,8 @@
 		<div class="a3-landscape:min-w-0 a4-landscape:min-w-0 a5-landscape:min-w-0 a3-landscape:flex-1 a4-landscape:flex-1 a5-landscape:flex-1">
 			<div class="hidden a3-landscape:block a4-landscape:block a5-landscape:block">
 				<div class="text-[length:--spacing(2.6)] tracking-[0.5em] text-[#22201c]/50 uppercase">{{ title }}</div>
-				<div class="mt-2 font-serif text-[length:--spacing(12)] leading-none">{{ _Y }}</div>
-				<div class="mt-2 font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ _total }} {{ _.days }} · {{ events.length }} {{ _.marks }}</div>
+				<div class="mt-2 font-radial-year-serif text-[length:--spacing(12)] leading-none">{{ _Y }}</div>
+				<div class="mt-2 font-radial-year-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ _total }} {{ _.days }} · {{ events.length }} {{ _.marks }}</div>
 			</div>
 
 			<!-- Legend and notes: one block, never split (in A6 it moves whole to page 2). -->
@@ -138,7 +138,7 @@
 					<div class="flex items-center gap-2">
 					<span class="flex size-[length:--spacing(4.6)] shrink-0 items-center justify-center rounded-full bg-[{{ e.color }}] text-[length:--spacing(2.4)] font-extrabold text-white">{{ $index + 1 }}</span>
 					<span class="font-semibold">{{ e.label }}</span>
-					<span class="ml-auto font-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ formatDate(e.date + 'T12:00:00Z', 'd MMM') }}</span>
+					<span class="ml-auto font-radial-year-mono text-[length:--spacing(2.4)] text-[#22201c]/50">{{ formatDate(e.date + 'T12:00:00Z', 'd MMM') }}</span>
 					</div>
 					}
 				</div>

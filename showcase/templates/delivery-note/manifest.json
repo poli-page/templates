@@ -7,7 +7,7 @@
     "orientation": "portrait"
   },
   "images": [
-    "pacific-hardware-logo.svg"
+    "delivery-note/pacific-hardware-logo.svg"
   ],
   "fonts": [
     {
@@ -55,5 +55,8 @@
       "src": "fonts/jetbrains-mono-latin.woff2",
       "weight": 400
     }
+  ],
+  "styles": [
+    "delivery-note.css"
   ]
 }

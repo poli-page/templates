@@ -13,7 +13,7 @@
   Every size below, borders aside, is in spacing units.
 -->
 <div
-  class="flex flex-col p-0.5 gap-0.5 font-serif [--spacing:0.25rem] a4-landscape:[--spacing:0.354rem] letter-landscape:[--spacing:0.354rem] a3-portrait:[--spacing:0.354rem] a3-landscape:[--spacing:0.5rem] a6:[--spacing:0.177rem]"
+  class="flex flex-col p-0.5 gap-0.5 font-certificate-serif [--spacing:0.25rem] a4-landscape:[--spacing:0.354rem] letter-landscape:[--spacing:0.354rem] a3-portrait:[--spacing:0.354rem] a3-landscape:[--spacing:0.5rem] a6:[--spacing:0.177rem]"
 >
   @for (cert of certificates; track $index) {
     <div class="poli-avoid-break flex-1 flex bg-[#f5f0e1] p-5">
@@ -23,15 +23,15 @@
         <div class="flex-1 relative overflow-hidden flex flex-col border border-[{{ cert.color }}]/40 px-8 py-4">
           <!-- Laurel wreath, centred behind the text -->
           <img
-            poli-asset="images/laurel-wreath-sample.svg"
+            poli-asset="images/certificate/laurel-wreath-sample.svg"
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-72 object-contain opacity-[0.07]"
           />
 
           <div class="relative flex-1 flex flex-col items-center text-center">
-            <div class="tracking-[0.3em] text-[length:--spacing(2.5)] text-[#555] uppercase font-sans">
+            <div class="tracking-[0.3em] text-[length:--spacing(2.5)] text-[#555] uppercase font-certificate">
               {{ institution }}
             </div>
-            <div class="tracking-[0.25em] text-[length:--spacing(2)] text-[#888] uppercase mt-0.5 font-sans">
+            <div class="tracking-[0.25em] text-[length:--spacing(2)] text-[#888] uppercase mt-0.5 font-certificate">
               {{ academy }}
             </div>
 
@@ -47,13 +47,13 @@
             <div class="flex-[0.95]"></div>
 
             <div>
-              <span class="text-[length:--spacing(2.75)] text-[#777] italic font-sans">est décerné à</span>
-              <div class="mt-2 text-[length:--spacing(7)] font-bold text-[#333] font-cursive">
+              <span class="text-[length:--spacing(2.75)] text-[#777] italic font-certificate">est décerné à</span>
+              <div class="mt-2 text-[length:--spacing(7)] font-bold text-[#333] font-certificate-cursive">
                 {{ cert.recipientName }}
               </div>
             </div>
 
-            <p class="text-[length:--spacing(3.25)] text-[#555] mt-4 max-w-150 leading-snug italic font-sans">
+            <p class="text-[length:--spacing(3.25)] text-[#555] mt-4 max-w-150 leading-snug italic font-certificate">
               {{ cert.description }}
             </p>
 
@@ -68,14 +68,14 @@
                   style="color: {{ cert.color }}1a"
                 />
                 <div class="relative w-full h-20 mb-0.5 flex items-center justify-center">
-                  <img poli-asset="images/signature-sample.png" class="h-17.5 object-contain opacity-80" />
+                  <img poli-asset="images/certificate/signature-sample.png" class="h-17.5 object-contain opacity-80" />
                 </div>
                 <div class="w-24 mx-auto border-t border-[#999] mb-0.5"></div>
-                <div class="text-[length:--spacing(2.25)] text-[#777] italic font-sans">{{ signerTitle }}</div>
+                <div class="text-[length:--spacing(2.25)] text-[#777] italic font-certificate">{{ signerTitle }}</div>
               </div>
 
               <div
-                class="flex flex-wrap justify-end items-baseline gap-x-6 gap-y-1 text-[length:--spacing(2.75)] text-[#666] font-sans"
+                class="flex flex-wrap justify-end items-baseline gap-x-6 gap-y-1 text-[length:--spacing(2.75)] text-[#666] font-certificate"
               >
                 <div>
                   <span class="italic">Fait à</span>

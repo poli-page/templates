@@ -7,5 +7,8 @@
     "orientation": "landscape"
   },
   "images": [],
-  "fonts": []
+  "fonts": [],
+  "styles": [
+    "certificate.css"
+  ]
 }

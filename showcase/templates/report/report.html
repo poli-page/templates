@@ -10,7 +10,7 @@
 
   Small formats: the KPI cards go two by two in A5 and A6 portrait; the
   regional table drops its secondary columns in A5 and A6 (collapsed with
-  `cell-dropped`, see the collection's tailwind.css).
+  `cell-dropped`, see this template's .css file).
 
   The chart scale is the largest quarterly revenue of the products, so the
   longest bar always fills the row.
@@ -18,7 +18,7 @@
 @let _chartMax = max(sortBy(report.products, 'q1', 'desc')[0].q1, sortBy(report.products, 'q2', 'desc')[0].q2);
 
 <div
-  class="flex flex-col font-sans text-gray-800 text-[length:--spacing(3.5)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+  class="flex flex-col font-report text-gray-800 text-[length:--spacing(3.5)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
   <!-- Running header, pages 2+ -->
   <header class="poli-header poli-not-first">

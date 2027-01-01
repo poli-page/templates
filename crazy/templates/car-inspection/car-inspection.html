@@ -18,7 +18,7 @@
 	gives its height, chosen so it fits page 1 whole.
 -->
 <div
-	class="relative z-10 flex flex-col font-sans text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
+	class="relative z-10 flex flex-col font-car-inspection text-[length:--spacing(2.7)] text-[#16181d] [--spacing:1mm] a3:[--spacing:1.414mm] a5:[--spacing:0.86mm] a6:[--spacing:0.74mm]"
 >
 	@let _palette = { ok: '#2f9e6b', watch: '#e7a321', repair: '#d94a3d', replaced: '#3d6fd9', unknown: '#9aa0a6' };
 	<!-- Labels in English and French, picked by the document locale (English otherwise). The data gives the mileage in kilometres: English shows it in miles. -->
@@ -214,7 +214,7 @@
 	<!-- Pages 2 and after: a slim reminder of the vehicle and the page number. -->
 	<div class="poli-header poli-not-first flex items-center justify-between bg-[#16181d] px-12 py-3 text-white a6:px-8">
 		<div class="font-bold">{{ vehicle.model }}</div>
-		<div class="font-mono text-white/70">{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}</div>
+		<div class="font-car-inspection-mono text-white/70">{{ vehicle.plate }} · {{ poli.currentPage }}/{{ poli.totalPages }}</div>
 	</div>
 
 	<header
@@ -227,7 +227,7 @@
 			<div class="mt-1 text-[length:--spacing(8)] leading-none font-extrabold">{{ vehicle.model }}</div>
 		</div>
 		<div
-			class="text-right font-mono text-[length:--spacing(3)] leading-relaxed text-white/80 a5-portrait:flex a5-portrait:items-center a5-portrait:gap-3 a6-portrait:flex a6-portrait:items-center a6-portrait:gap-3"
+			class="text-right font-car-inspection-mono text-[length:--spacing(3)] leading-relaxed text-white/80 a5-portrait:flex a5-portrait:items-center a5-portrait:gap-3 a6-portrait:flex a6-portrait:items-center a6-portrait:gap-3"
 		>
 			<div
 				class="inline-block rounded-[--spacing(1)] border-[length:--spacing(0.4)] border-white px-2 text-[length:--spacing(4.4)] font-semibold text-white"
@@ -291,7 +291,7 @@
 							<line x1="28" y1="97" x2="172" y2="97" />
 							<line x1="28" y1="325" x2="172" y2="325" />
 						</g>
-						<text x="100" y="224" text-anchor="middle" fill="#3d6fd9" font-size="6.5" class="font-mono">
+						<text x="100" y="224" text-anchor="middle" fill="#3d6fd9" font-size="6.5" class="font-car-inspection-mono">
 							{{ _.battery }}
 						</text>
 					}
@@ -381,7 +381,7 @@
 									></div>
 								</div>
 							</td>
-							<td class="text-right font-mono">{{ _p.wear }} %</td>
+							<td class="text-right font-car-inspection-mono">{{ _p.wear }} %</td>
 						</tr>
 					}
 				</tbody>
@@ -393,7 +393,7 @@
 				>
 					@for (n of notes; track $index) {
 						<div>
-							<span class="font-mono text-[#d94a3d]">{{ $index + 1 }}.</span>
+							<span class="font-car-inspection-mono text-[#d94a3d]">{{ $index + 1 }}.</span>
 							{{ n }}
 						</div>
 					}
@@ -405,7 +405,7 @@
 	<footer
 		class="poli-footer poli-last mx-12 flex items-center justify-between gap-4 border-t border-[#16181d]/20 py-5 a3-landscape:py-3 a4-landscape:py-3 a5:py-3 a6:mx-8 a6:py-3"
 	>
-		<poli-barcode value="{{ vehicle.vin }}" format="code128" class="[&_text]:font-mono h-13 w-70 a5:h-11 a6:h-11 a6:w-50" />
+		<poli-barcode value="{{ vehicle.vin }}" format="code128" class="[&_text]:font-car-inspection-mono h-13 w-70 a5:h-11 a6:h-11 a6:w-50" />
 		<div class="text-center text-[length:--spacing(2.4)] text-[#16181d]/60">
 			{{ _.inspectedBy }} {{ vehicle.inspector }}
 			<br />

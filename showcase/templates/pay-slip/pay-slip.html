@@ -10,7 +10,7 @@
   Small formats: the info cards and the year-to-date tiles wrap onto more
   rows; A6 portrait drops the hours and rate columns of the earnings (moved
   under the description) and the base and rate columns of the deductions
-  (collapsed with `cell-dropped`, see the collection's tailwind.css).
+  (collapsed with `cell-dropped`, see this template's .css file).
 
   Gross pay, the deduction totals and net pay are computed from the lines.
 
@@ -23,16 +23,16 @@
 @let _employerTotal = sum(payslip.deductions, 'employerAmount');
 @let _netPay = _grossPay - _employeeTotal;
 @let _label = 'text-[length:--spacing(2)] uppercase tracking-[0.22em] font-semibold flex items-center gap-1';
-@let _th = 'font-display font-semibold text-[length:--spacing(2.25)] uppercase tracking-wider';
+@let _th = 'font-pay-slip-display font-semibold text-[length:--spacing(2.25)] uppercase tracking-wider';
 
 <div
-  class="flex flex-col font-sans text-slate-700 text-[length:--spacing(2.75)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+  class="flex flex-col font-pay-slip text-slate-700 text-[length:--spacing(2.75)] [--spacing:0.25rem] letter:[--spacing:0.235rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
   @if (poli.locale !== 'en-US') {
     <div class="poli-watermark absolute inset-0 flex items-center justify-center">
       <div class="-rotate-30 flex flex-col items-center gap-1 text-red-600/30">
-        <span class="font-display font-extrabold text-[length:--spacing(9)]">Expected locale: en-US</span>
-        <span class="font-display font-semibold text-[length:--spacing(3.5)]">Amounts and dates formatted for {{ poli.locale }}</span>
+        <span class="font-pay-slip-display font-extrabold text-[length:--spacing(9)]">Expected locale: en-US</span>
+        <span class="font-pay-slip-display font-semibold text-[length:--spacing(3.5)]">Amounts and dates formatted for {{ poli.locale }}</span>
       </div>
     </div>
   }
@@ -40,16 +40,16 @@
   <!-- First-page header: company banner -->
   <header class="poli-header poli-first">
     <div class="bg-forest flex items-stretch justify-between gap-4">
-      <img poli-asset="images/logo-meridian-technologies.png" class="h-16 shrink-0" />
+      <img poli-asset="images/pay-slip/logo-meridian-technologies.png" class="h-16 shrink-0" />
       <div class="text-right pr-8 py-3 a6:pr-5">
-        <div class="font-display text-[length:--spacing(4)] font-bold text-white tracking-tight">{{ payslip.period }}</div>
+        <div class="font-pay-slip-display text-[length:--spacing(4)] font-bold text-white tracking-tight">{{ payslip.period }}</div>
         <p class="text-[length:--spacing(2.25)] text-white/50">
           {{ payslip.checkNumber }} &middot; paid {{ formatDate(payslip.paymentDate, 'long') }}
         </p>
       </div>
     </div>
     <div class="bg-emerald py-1.5 text-center">
-      <span class="font-display text-[length:--spacing(3.5)] font-extrabold text-white tracking-widest uppercase">
+      <span class="font-pay-slip-display text-[length:--spacing(3.5)] font-extrabold text-white tracking-widest uppercase">
         Pay Statement
       </span>
     </div>
@@ -61,7 +61,7 @@
       class="bg-emerald text-white px-8 py-1.5 a6:px-5 flex items-center justify-between gap-4 text-[length:--spacing(2.5)]"
     >
       <div class="flex items-center gap-3 min-w-0">
-        <span class="font-display text-[length:--spacing(3)] font-bold truncate">{{ company.name }}</span>
+        <span class="font-pay-slip-display text-[length:--spacing(3)] font-bold truncate">{{ company.name }}</span>
         <span class="text-white/40 a6-portrait:hidden">|</span>
         <span class="text-white/70 a6-portrait:hidden">{{ employee.name }}</span>
       </div>
@@ -76,7 +76,7 @@
     <span class="text-slate-400 italic">
       Keep this statement. Questions about it go to HR within 3 years of issue.
     </span>
-    <span class="font-display font-semibold text-emerald whitespace-nowrap"><poli-page-numbers /></span>
+    <span class="font-pay-slip-display font-semibold text-emerald whitespace-nowrap"><poli-page-numbers /></span>
   </footer>
 
   <main class="flex-1 flex flex-col px-8 py-3 gap-3 a6:px-5 a6:py-2.5">
@@ -94,7 +94,7 @@
             <poli-icon name="{{ card.icon }}" class="size-3" />
             {{ card.title }}
           </div>
-          <p class="font-display font-bold text-forest text-[length:--spacing(3)]">{{ card.heading }}</p>
+          <p class="font-pay-slip-display font-bold text-forest text-[length:--spacing(3)]">{{ card.heading }}</p>
           <div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 mt-1 text-[length:--spacing(2.25)]">
             @for (row of card.rows; track row[0]) {
               <span class="text-slate-400">{{ row[0] }}</span>
@@ -125,7 +125,7 @@
 
     <!-- Earnings -->
     <section>
-      <div class="poli-title {{ _label }} text-forest font-display font-bold mb-1">
+      <div class="poli-title {{ _label }} text-forest font-pay-slip-display font-bold mb-1">
         <poli-icon name="trending_up" class="size-3.5 text-emerald" />
         Earnings
       </div>
@@ -144,21 +144,21 @@
               <td class="pl-0!">
                 {{ item.description }}
                 @if (item.hours) {
-                  <div class="hidden a6-portrait:block text-slate-400 font-mono">
+                  <div class="hidden a6-portrait:block text-slate-400 font-pay-slip-mono">
                     {{ formatNumber(item.hours, 1) }} h &times; {{ formatMoney(item.rate, _currency) }}
                   </div>
                 }
               </td>
-              <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
+              <td class="text-right text-slate-400 font-pay-slip-mono a6-portrait:cell-dropped">
                 {{ item.hours ? formatNumber(item.hours, 1) : '' }}
               </td>
-              <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
+              <td class="text-right text-slate-400 font-pay-slip-mono a6-portrait:cell-dropped">
                 {{ item.rate ? formatMoney(item.rate, _currency) : '' }}
               </td>
               <td class="text-right font-semibold text-forest pr-0!">{{ formatMoney(item.amount, _currency) }}</td>
             </tr>
           }
-          <tr class="border-t-2 border-forest font-display font-bold text-forest text-[length:--spacing(2.75)]">
+          <tr class="border-t-2 border-forest font-pay-slip-display font-bold text-forest text-[length:--spacing(2.75)]">
             <td colspan="3" class="py-1.5 pr-2 text-right">Gross pay</td>
             <td class="py-1.5 text-right">{{ formatMoney(_grossPay, _currency) }}</td>
           </tr>
@@ -168,7 +168,7 @@
 
     <!-- Deductions and employer contributions -->
     <section>
-      <div class="poli-title {{ _label }} text-forest font-display font-bold mb-1">
+      <div class="poli-title {{ _label }} text-forest font-pay-slip-display font-bold mb-1">
         <poli-icon name="receipt_long" class="size-3.5 text-emerald" />
         Deductions &amp; Employer Contributions
       </div>
@@ -187,7 +187,7 @@
           @for (item of payslip.deductions; track $index) {
             @if ($index === 0 || item.category !== payslip.deductions[$index - 1].category) {
               <tr class="poli-title bg-mint">
-                <td colspan="6" class="py-0.5 px-2 font-display font-semibold text-forest">
+                <td colspan="6" class="py-0.5 px-2 font-pay-slip-display font-semibold text-forest">
                   <div class="flex items-center gap-1">
                     <poli-icon name="{{ payslip.deductionCategories[item.category] }}" class="size-3 text-emerald" />
                     {{ item.category }}
@@ -197,10 +197,10 @@
             }
             <tr class="border-b border-slate-100 [&>td]:py-0.5 [&>td]:px-1">
               <td class="pl-4!">{{ item.description }}</td>
-              <td class="text-right text-slate-400 font-mono a6-portrait:cell-dropped">
+              <td class="text-right text-slate-400 font-pay-slip-mono a6-portrait:cell-dropped">
                 {{ item.base ? formatMoney(item.base, _currency) : '' }}
               </td>
-              <td class="text-center text-slate-400 font-mono a6-portrait:cell-dropped">
+              <td class="text-center text-slate-400 font-pay-slip-mono a6-portrait:cell-dropped">
                 {{ item.employeeRate ? formatPercent(item.employeeRate, 2) : '' }}
               </td>
               <td class="text-right font-medium whitespace-nowrap">
@@ -210,7 +210,7 @@
                   <span class="text-slate-300">&middot;</span>
                 }
               </td>
-              <td class="text-center text-slate-400 font-mono a6-portrait:cell-dropped">
+              <td class="text-center text-slate-400 font-pay-slip-mono a6-portrait:cell-dropped">
                 {{ item.employerRate ? formatPercent(item.employerRate, 2) : '' }}
               </td>
               <td class="text-right font-medium text-slate-400 whitespace-nowrap pr-0!">
@@ -222,7 +222,7 @@
               </td>
             </tr>
           }
-          <tr class="border-t-2 border-forest font-display font-bold text-[length:--spacing(2.75)] [&>td]:py-1 [&>td]:px-1">
+          <tr class="border-t-2 border-forest font-pay-slip-display font-bold text-[length:--spacing(2.75)] [&>td]:py-1 [&>td]:px-1">
             <td colspan="3" class="text-right text-forest">Totals</td>
             <td class="text-right text-red-600 whitespace-nowrap">&minus;{{ formatMoney(_employeeTotal, _currency) }}</td>
             <td></td>
@@ -236,7 +236,7 @@
     <div class="poli-avoid-break bg-forest rounded-xl p-3 flex items-center justify-between gap-4">
       <div>
         <div class="text-[length:--spacing(2.25)] uppercase tracking-[0.22em] text-emerald font-semibold mb-0.5">Net pay</div>
-        <div class="font-display text-[length:--spacing(5)] font-extrabold text-white">{{ formatMoney(_netPay, _currency) }}</div>
+        <div class="font-pay-slip-display text-[length:--spacing(5)] font-extrabold text-white">{{ formatMoney(_netPay, _currency) }}</div>
         <p class="text-[length:--spacing(2.25)] text-white/50 mt-1 flex items-center gap-1">
           <poli-icon name="account_balance_wallet" class="size-3" />
           {{ payslip.paymentMethod }}
@@ -244,9 +244,9 @@
       </div>
       <div class="text-right space-y-0.5 text-[length:--spacing(2.25)] text-white/50">
         <div>Gross</div>
-        <div class="font-display font-bold text-white text-[length:--spacing(3.5)]">{{ formatMoney(_grossPay, _currency) }}</div>
+        <div class="font-pay-slip-display font-bold text-white text-[length:--spacing(3.5)]">{{ formatMoney(_grossPay, _currency) }}</div>
         <div class="mt-1">Deductions</div>
-        <div class="font-display font-bold text-red-400 text-[length:--spacing(3.5)]">
+        <div class="font-pay-slip-display font-bold text-red-400 text-[length:--spacing(3.5)]">
           &minus;{{ formatMoney(_employeeTotal, _currency) }}
         </div>
       </div>
@@ -254,7 +254,7 @@
 
     <!-- Year to date -->
     <section class="poli-avoid-break">
-      <div class="{{ _label }} text-forest font-display font-bold mb-1">
+      <div class="{{ _label }} text-forest font-pay-slip-display font-bold mb-1">
         <poli-icon name="calendar_month" class="size-3.5 text-emerald" />
         Year-to-Date Summary
       </div>
@@ -268,12 +268,12 @@
         @for (tile of _ytd; track tile[0]) {
           <div class="bg-white p-2 text-center">
             <p class="text-slate-400 mb-0.5">{{ tile[0] }}</p>
-            <p class="font-display font-bold text-forest">{{ formatMoney(tile[1], _currency) }}</p>
+            <p class="font-pay-slip-display font-bold text-forest">{{ formatMoney(tile[1], _currency) }}</p>
           </div>
         }
         <div class="bg-mint p-2 text-center a5-portrait:col-span-2 a6:col-span-2">
           <p class="text-emerald mb-0.5 font-semibold">Net pay</p>
-          <p class="font-display font-bold text-forest">{{ formatMoney(payslip.ytd.netPay, _currency) }}</p>
+          <p class="font-pay-slip-display font-bold text-forest">{{ formatMoney(payslip.ytd.netPay, _currency) }}</p>
         </div>
       </div>
     </section>

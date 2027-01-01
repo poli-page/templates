@@ -28,5 +28,8 @@
       "src": "fonts/dm-sans-latin.woff2",
       "weight": 700
     }
+  ],
+  "styles": [
+    "report.css"
   ]
 }

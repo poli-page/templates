@@ -7,16 +7,10 @@
     "orientation": "portrait"
   },
   "images": [
-    "logo-cerfa.png",
-    "logo-ministere-interieur.svg"
+    "cerfa-15776/logo-cerfa.png",
+    "cerfa-15776/logo-ministere-interieur.svg"
   ],
   "fonts": [
-    {
-      "family": "Ephesis",
-      "src": "fonts/ephesis-400.woff2",
-      "weight": 400,
-      "style": "normal"
-    },
     {
       "family": "Arimo",
       "src": "fonts/arimo-latin.woff2",
@@ -53,5 +47,8 @@
       "weight": 700,
       "style": "normal"
     }
+  ],
+  "styles": [
+    "cerfa-15776.css"
   ]
 }
