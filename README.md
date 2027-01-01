@@ -2,7 +2,27 @@
 
 All official Poli Page templates
 
+## A template's files
+
+`<collection>/templates/<name>/` holds the template's HTML, its JSON data, its styles and its `manifest.json`. To keep a template from clashing with the project it is imported into:
+
+- its CSS is in `<name>.css`, which applies to this template alone. The import copies it beside the HTML and never touches the project's `tailwind.css`;
+- its font tokens carry its name (`--font-invoice`, `--font-invoice-mono`), and its root element sets its text font (`font-invoice`), since text without one takes the font of the project. `playground` is the exception: its templates are the plain examples of the editor's playground and use Tailwind's own `font-sans`, `font-serif` and `font-mono`, so they take the fonts of the project that imports them;
+- its images are in `<collection>/assets/images/<name>/`.
+
+`getting-started` is one project whose lessons share their styles: they are in its `tailwind.css`, and each lesson's `.css` is the same file, for a project that imports the lesson alone.
+
+After a change, run `node tools/build-template-manifests.mjs --force`: it lists the template's fonts, images and styles in its `manifest.json`. `npm test` checks it.
+
 ## Release notes
+
+### 0.15.0
+
+- Every template has its styles in a `.css` file named like its HTML, in place of `tailwind-additions.css`. It applies to this template alone, so an import no longer changes the project's `tailwind.css`. The `manifest.json` lists it in `styles`. Needs the Poli Page editor, API and CLI versions that read `styles`: older ones import the template without its styles, and the CLI up to 0.19.0 refuses it.
+- The font tokens of each template carry its name (`--font-invoice`, `--font-cerfa`), and its root element sets its text font (`playground` keeps Tailwind's default fonts).
+- The images are in a folder named like the template (`assets/images/pay-slip/`), which an import keeps.
+- `crazy/flipbook`: a project that imports it gets the font of its cover (Sora), which the manifest left out.
+- `showcase/cerfa-15776`: an import no longer brings Ephesis, which the form does not use.
 
 ### 0.14.0
 

@@ -16,5 +16,8 @@
       "src": "fonts/ibm-plex-mono-600-latin.woff2",
       "weight": 600
     }
+  ],
+  "styles": [
+    "pg-sierpinski.css"
   ]
 }

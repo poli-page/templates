@@ -11,7 +11,7 @@
   A6 they move under the signatures, in the main flow.
 
   A6 portrait drops the SKU and ordered columns (collapsed with
-  `cell-dropped`, see the collection's tailwind.css): the SKU goes under the
+  `cell-dropped`, see this template's .css file): the SKU goes under the
   description, and ordered = shipped + backordered.
 
   The totals under the table are computed from the lines.
@@ -21,7 +21,7 @@
 @let _backorderUnits = sum(delivery.items, 'backorder');
 
 <div
-  class="flex flex-col font-body text-slate-600 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+  class="flex flex-col font-delivery-note text-slate-600 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
   <!-- First-page header: dark banner and sky ribbon -->
   <header class="poli-header poli-first">
@@ -29,20 +29,20 @@
       <div class="flex items-center justify-between gap-6 a6-portrait:flex-col a6-portrait:items-start a6-portrait:gap-3">
         <div class="flex items-center gap-4">
           <div class="size-14 shrink-0 rounded-xl bg-sky flex items-center justify-center">
-            <img poli-asset="images/pacific-hardware-logo.svg" class="size-8" />
+            <img poli-asset="images/delivery-note/pacific-hardware-logo.svg" class="size-8" />
           </div>
           <div>
-            <h1 class="font-display text-[length:--spacing(5)] leading-tight font-bold text-white tracking-tight">
+            <h1 class="font-delivery-note-display text-[length:--spacing(5)] leading-tight font-bold text-white tracking-tight">
               {{ company.name }}
             </h1>
             <p class="text-[length:--spacing(2.75)] text-white/50 mt-0.5">{{ company.tagline }}</p>
           </div>
         </div>
         <div class="text-right a6-portrait:text-left">
-          <div class="font-display text-[length:--spacing(7.5)] font-extrabold text-white tracking-tight leading-none">
+          <div class="font-delivery-note-display text-[length:--spacing(7.5)] font-extrabold text-white tracking-tight leading-none">
             DELIVERY <span class="text-sky">NOTE</span>
           </div>
-          <div class="font-display text-[length:--spacing(3.5)] text-white/60 mt-1 tracking-wide">#{{ delivery.number }}</div>
+          <div class="font-delivery-note-display text-[length:--spacing(3.5)] text-white/60 mt-1 tracking-wide">#{{ delivery.number }}</div>
         </div>
       </div>
     </div>
@@ -61,7 +61,7 @@
         <span class="flex items-center gap-1.5">
           <poli-icon name="local_shipping" class="size-4 text-white/70" />
           {{ delivery.carrier }}
-          <span class="font-mono text-[length:--spacing(2.5)]">{{ delivery.trackingNumber }}</span>
+          <span class="font-delivery-note-mono text-[length:--spacing(2.5)]">{{ delivery.trackingNumber }}</span>
         </span>
       </div>
       <div class="flex items-center gap-2 font-semibold whitespace-nowrap">
@@ -79,9 +79,9 @@
     >
       <div class="flex items-center gap-3 min-w-0">
         <div class="size-6 shrink-0 rounded bg-white/20 flex items-center justify-center">
-          <img poli-asset="images/pacific-hardware-logo.svg" class="size-3.5" />
+          <img poli-asset="images/delivery-note/pacific-hardware-logo.svg" class="size-3.5" />
         </div>
-        <span class="font-display text-[length:--spacing(3)] font-bold tracking-tight truncate">{{ company.name }}</span>
+        <span class="font-delivery-note-display text-[length:--spacing(3)] font-bold tracking-tight truncate">{{ company.name }}</span>
         <span class="text-white/40 a6-portrait:hidden">|</span>
         <span class="text-white/70 text-[length:--spacing(2.5)] a6-portrait:hidden">{{ delivery.number }}</span>
       </div>
@@ -97,7 +97,7 @@
       <span class="font-semibold text-graphite/60">{{ company.name }}</span>
       <span class="a6-portrait:hidden"> &middot; {{ company.address }}, {{ company.city }} &middot; {{ company.phone }}</span>
     </span>
-    <span class="font-display font-semibold text-graphite/60 whitespace-nowrap"><poli-page-numbers /></span>
+    <span class="font-delivery-note-display font-semibold text-graphite/60 whitespace-nowrap"><poli-page-numbers /></span>
   </footer>
 
   <div class="flex-1 flex">
@@ -131,7 +131,7 @@
       <table class="w-full border-collapse">
         <thead class="poli-table-header">
           <tr
-            class="border-b-2 border-graphite font-display text-[length:--spacing(2.5)] uppercase tracking-wider text-graphite [&>th]:py-2 [&>th]:px-3 [&>th]:font-semibold a6:[&>th]:px-2"
+            class="border-b-2 border-graphite font-delivery-note-display text-[length:--spacing(2.5)] uppercase tracking-wider text-graphite [&>th]:py-2 [&>th]:px-3 [&>th]:font-semibold a6:[&>th]:px-2"
           >
             <th class="text-left w-24 a6-portrait:cell-dropped">SKU</th>
             <th class="text-left">Description</th>
@@ -143,12 +143,12 @@
         <tbody>
           @for (item of delivery.items; track item.sku) {
             <tr class="border-b border-slate-100 {{ $even ? 'bg-cloud/60' : '' }} [&>td]:py-1.5 [&>td]:px-3 a6:[&>td]:px-2">
-              <td class="font-mono text-[length:--spacing(2.5)] text-slate-400 whitespace-nowrap a6-portrait:cell-dropped">
+              <td class="font-delivery-note-mono text-[length:--spacing(2.5)] text-slate-400 whitespace-nowrap a6-portrait:cell-dropped">
                 {{ item.sku }}
               </td>
               <td>
                 {{ item.description }}
-                <div class="hidden a6-portrait:block font-mono text-[length:--spacing(2.5)] text-slate-400">{{ item.sku }}</div>
+                <div class="hidden a6-portrait:block font-delivery-note-mono text-[length:--spacing(2.5)] text-slate-400">{{ item.sku }}</div>
               </td>
               <td class="text-center text-slate-400 a6-portrait:cell-dropped">{{ item.ordered }}</td>
               <td class="text-center font-semibold text-graphite">{{ item.shipped }}</td>
@@ -171,7 +171,7 @@
       <!-- Totals, computed from the lines -->
       <div class="poli-avoid-break -mt-2 pt-3 border-t-2 border-graphite flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[length:--spacing(2.5)]">
         <span class="flex items-baseline gap-1.5">
-          <span class="font-display font-bold text-graphite text-[length:--spacing(3.5)]">{{ _lineCount }}</span>
+          <span class="font-delivery-note-display font-bold text-graphite text-[length:--spacing(3.5)]">{{ _lineCount }}</span>
           <span class="text-slate-400">lines</span>
         </span>
         <span class="flex items-center gap-1.5 text-slate-500">
@@ -205,7 +205,7 @@
           @for (term of delivery.terms; track $index) {
             <div class="poli-avoid-break break-inside-avoid mb-2.5">
               <p class="text-[length:--spacing(2.25)] font-semibold text-white">
-                <span class="text-sky font-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+                <span class="text-sky font-delivery-note-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
                 {{ term.title }}
               </p>
               <p class="text-[length:--spacing(2)] text-white/55 leading-relaxed mt-0.5">{{ term.text }}</p>
@@ -222,7 +222,7 @@
         @for (term of delivery.terms; track $index) {
           <div class="mb-3">
             <p class="text-[length:--spacing(2.25)] font-semibold text-white flex items-center gap-1">
-              <span class="text-sky font-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+              <span class="text-sky font-delivery-note-display font-bold">{{ ($index + 1).toString().padStart(2, '0') }}</span>
               {{ term.title }}
             </p>
             <p class="text-[length:--spacing(2)] text-white/50 leading-relaxed mt-0.5">{{ term.text }}</p>

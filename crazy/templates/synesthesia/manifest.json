@@ -43,5 +43,8 @@
       "src": "fonts/dancing-script-latin.woff2",
       "weight": 400
     }
+  ],
+  "styles": [
+    "synesthesia.css"
   ]
 }

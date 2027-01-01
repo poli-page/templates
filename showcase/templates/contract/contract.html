@@ -18,7 +18,7 @@
 ];
 
 <div
-	class="flex flex-col font-sans text-slate-700 text-[length:--spacing(3.25)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+	class="flex flex-col font-contract text-slate-700 text-[length:--spacing(3.25)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
 	<!-- Top band, on every page -->
 	<aside class="poli-aside flex flex-col">
@@ -43,7 +43,7 @@
 					<circle cx="28" cy="43" r="2.5" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.5" />
 				</svg>
 				<div>
-					<h1 class="font-serif text-[length:--spacing(5)] leading-tight text-plum tracking-tight font-bold">
+					<h1 class="font-contract-serif text-[length:--spacing(5)] leading-tight text-plum tracking-tight font-bold">
 						{{ provider.name }}
 					</h1>
 					<p class="text-[length:--spacing(2.5)] text-slate-400 tracking-widest uppercase mt-0.5">
@@ -53,7 +53,7 @@
 			</div>
 			<div class="shrink-0 bg-plum/5 border border-plum/15 rounded-lg px-4 py-2.5 text-right a6-portrait:text-left">
 				<div class="text-[length:--spacing(2.25)] uppercase tracking-[0.3em] text-plum/50 font-medium">Agreement</div>
-				<div class="font-serif text-[length:--spacing(4.5)] text-plum font-bold tracking-tight mt-0.5">
+				<div class="font-contract-serif text-[length:--spacing(4.5)] text-plum font-bold tracking-tight mt-0.5">
 					{{ contract.reference }}
 				</div>
 			</div>
@@ -61,7 +61,7 @@
 
 		<div class="mt-8 a6:mt-5">
 			<div class="w-10 border-t-2 border-gold mb-4"></div>
-			<h2 class="font-serif text-[length:--spacing(7.5)] text-plum font-bold tracking-tight leading-tight">
+			<h2 class="font-contract-serif text-[length:--spacing(7.5)] text-plum font-bold tracking-tight leading-tight">
 				{{ contract.title }}
 			</h2>
 			<p class="text-[length:--spacing(3.5)] text-slate-400 mt-2">Effective {{ formatDate(contract.date, 'long') }}</p>
@@ -135,11 +135,11 @@
 			<section>
 				<div class="poli-title flex items-baseline gap-3 mb-2.5">
 					<span
-						class="shrink-0 size-8 rounded-lg bg-plum/[0.07] flex items-center justify-center text-plum font-serif font-bold text-[length:--spacing(3.5)]"
+						class="shrink-0 size-8 rounded-lg bg-plum/[0.07] flex items-center justify-center text-plum font-contract-serif font-bold text-[length:--spacing(3.5)]"
 					>
 						{{ $index + 1 }}
 					</span>
-					<h2 class="font-serif text-[length:--spacing(4)] font-bold text-plum tracking-tight">{{ article.title }}</h2>
+					<h2 class="font-contract-serif text-[length:--spacing(4)] font-bold text-plum tracking-tight">{{ article.title }}</h2>
 				</div>
 				@for (paragraph of article.paragraphs; track $index) {
 					<p class="poli-avoid-break mb-2 ml-11 a6-portrait:ml-0 text-slate-600 leading-relaxed">{{ paragraph }}</p>
@@ -152,7 +152,7 @@
 			<section class="poli-break">
 				<div class="poli-title flex items-center gap-4 mb-6">
 					<div class="w-10 border-t border-gold"></div>
-					<h2 class="font-serif text-[length:--spacing(5)] font-bold text-plum tracking-tight">Annexes</h2>
+					<h2 class="font-contract-serif text-[length:--spacing(5)] font-bold text-plum tracking-tight">Annexes</h2>
 					<div class="flex-1 border-t border-gold/30"></div>
 				</div>
 
@@ -164,7 +164,7 @@
 							>
 								Annex {{ $index + 1 }}
 							</span>
-							<h3 class="font-serif text-[length:--spacing(3.5)] font-bold text-plum">{{ annex.title }}</h3>
+							<h3 class="font-contract-serif text-[length:--spacing(3.5)] font-bold text-plum">{{ annex.title }}</h3>
 						</div>
 						@for (paragraph of annex.paragraphs; track $index) {
 							<p class="poli-avoid-break mb-2 text-slate-600 leading-relaxed text-[length:--spacing(3)]">{{ paragraph }}</p>

@@ -23,5 +23,8 @@
       "src": "fonts/stardos-stencil-400.woff2",
       "weight": 400
     }
+  ],
+  "styles": [
+    "code-city.css"
   ]
 }

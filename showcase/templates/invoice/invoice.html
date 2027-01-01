@@ -11,7 +11,7 @@
   portrait keeps only the description and the amount, with the quantity and
   unit price on a second line. The table header row repeats on every page.
   A dropped column is collapsed to zero width (`cell-dropped`, defined in
-  tailwind-additions.css), not hidden: a split table locks its column widths,
+  invoice.css), not hidden: a split table locks its column widths,
   and a `display: none` cell shifts them (poli-page/poli-page#2228).
 
   Totals are computed from the lines: subtotal = sum of the line amounts.
@@ -21,7 +21,7 @@
 @let _totalDue = _subtotal + _taxAmount;
 
 <div
-  class="flex font-sans text-slate-700 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
+  class="flex font-invoice text-slate-700 text-[length:--spacing(3)] [--spacing:0.25rem] a3:[--spacing:0.354rem] a5:[--spacing:0.22rem] a6:[--spacing:0.19rem]"
 >
   <!-- Left accent stripe, on every page -->
   <aside class="poli-aside flex w-1.5 shrink-0">
@@ -35,12 +35,12 @@
     >
       <div class="flex items-center gap-3.5">
         <div
-          class="size-11 shrink-0 bg-navy rounded-xl flex items-center justify-center text-white font-serif text-[length:--spacing(5)]"
+          class="size-11 shrink-0 bg-navy rounded-xl flex items-center justify-center text-white font-invoice-serif text-[length:--spacing(5)]"
         >
           {{ issuer.name.slice(0, 1) }}
         </div>
         <div>
-          <h1 class="font-serif text-[length:--spacing(5.5)] leading-tight text-navy tracking-tight">{{ issuer.name }}</h1>
+          <h1 class="font-invoice-serif text-[length:--spacing(5.5)] leading-tight text-navy tracking-tight">{{ issuer.name }}</h1>
           <p class="text-[length:--spacing(2.75)] text-slate-400 mt-0.5 tracking-[0.18em] uppercase">
             {{ issuer.tagline }}
           </p>
@@ -48,7 +48,7 @@
       </div>
       <div class="text-right a6-portrait:text-left">
         <div class="text-[length:--spacing(2.75)] uppercase tracking-[0.3em] text-slate-400 font-medium">Invoice</div>
-        <div class="font-serif text-[length:--spacing(9)] a5:text-[length:--spacing(6.5)] a6:text-[length:--spacing(6)] text-accent leading-tight tracking-tight whitespace-nowrap mt-0.5">
+        <div class="font-invoice-serif text-[length:--spacing(9)] a5:text-[length:--spacing(6.5)] a6:text-[length:--spacing(6)] text-accent leading-tight tracking-tight whitespace-nowrap mt-0.5">
           #{{ invoice.number }}
         </div>
         <div class="text-[length:--spacing(2.75)] text-slate-500 mt-1.5">
@@ -250,9 +250,9 @@
             <span class="text-slate-400">Bank</span>
             <span class="text-slate-700">{{ issuer.bank.name }}</span>
             <span class="text-slate-400">Account</span>
-            <span class="text-slate-700 font-mono">{{ issuer.bank.account }}</span>
+            <span class="text-slate-700 font-invoice-mono">{{ issuer.bank.account }}</span>
             <span class="text-slate-400">Routing</span>
-            <span class="text-slate-700 font-mono">{{ issuer.bank.routing }}</span>
+            <span class="text-slate-700 font-invoice-mono">{{ issuer.bank.routing }}</span>
             <span class="text-slate-400">Reference</span>
             <span class="text-slate-700 font-medium">#{{ invoice.number }}</span>
           </div>
@@ -262,7 +262,7 @@
       <!-- Thank you -->
       <div class="poli-last mt-auto pt-4 flex items-center gap-2">
         <poli-icon name="favorite" fill class="size-5 text-red-500" />
-        <span class="font-serif text-[length:--spacing(4)] text-navy/70 italic">Thank you for your business.</span>
+        <span class="font-invoice-serif text-[length:--spacing(4)] text-navy/70 italic">Thank you for your business.</span>
       </div>
     </main>
   </div>

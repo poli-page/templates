@@ -26,7 +26,7 @@
 };
 @let _ = _labels[poli.locale.slice(0, 2)] ?? _labels.en;
 <div class="relative">
-<div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#050818_0%,#0d1638_45%,#2a2456_78%,#3d2d5e_100%)] font-mono text-white [--spacing:1mm] [--t:1mm] a3:[--spacing:1.414mm] a3:[--t:1.414mm] a5:[--spacing:0.707mm] a5:[--t:0.86mm] a6:[--spacing:0.5mm] a6:[--t:0.74mm]">
+<div class="poli-watermark poli-first absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#050818_0%,#0d1638_45%,#2a2456_78%,#3d2d5e_100%)] font-code-city-mono text-white [--spacing:1mm] [--t:1mm] a3:[--spacing:1.414mm] a3:[--t:1.414mm] a5:[--spacing:0.707mm] a5:[--t:0.86mm] a6:[--spacing:0.5mm] a6:[--t:0.74mm]">
 	<!-- Stars, by modulo, over the whole page. -->
 	<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 block size-full" aria-hidden="true">
 		@for (i of range(stars); track i) {
@@ -50,7 +50,7 @@
 	<div class="absolute inset-0 grid px-10 pt-10 pb-8 [grid-template-rows:auto_minmax(0,1fr)_auto] a3-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a4-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a5-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a6-landscape:[grid-template-rows:auto_minmax(0,1fr)_auto] a3-landscape:[grid-template-columns:minmax(0,1fr)_auto] a4-landscape:[grid-template-columns:minmax(0,1fr)_auto] a5-landscape:[grid-template-columns:minmax(0,1fr)_auto] a6-landscape:[grid-template-columns:minmax(0,1fr)_auto] a3-landscape:gap-x-6 a4-landscape:gap-x-6 a5-landscape:gap-x-6 a6-landscape:gap-x-6 a3-landscape:pt-9 a4-landscape:pt-9 a5-landscape:pt-9 a6-landscape:pt-9">
 		<!-- Title. -->
 		<div class="max-w-[calc(var(--t)*118)] pr-[calc(var(--t)*36)] a5-portrait:pr-[calc(var(--t)*30)] a6-portrait:pr-[calc(var(--t)*30)] a3-landscape:pr-0 a4-landscape:pr-0 a5-landscape:pr-0 a6-landscape:pr-0">
-			<div class="font-stencil text-[length:calc(var(--t)*15)] leading-none tracking-[0.06em]">{{ title }}</div>
+			<div class="font-code-city-stencil text-[length:calc(var(--t)*15)] leading-none tracking-[0.06em]">{{ title }}</div>
 			<div class="mt-2 text-[length:calc(var(--t)*2.5)] leading-relaxed text-white/60 a6-portrait:hidden">{{ subtitle }}</div>
 		</div>
 

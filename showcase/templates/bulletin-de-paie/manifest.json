@@ -53,5 +53,8 @@
       "src": "fonts/sora-latin.woff2",
       "weight": 800
     }
+  ],
+  "styles": [
+    "bulletin-de-paie.css"
   ]
 }

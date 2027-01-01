@@ -1,11 +1,4 @@
 /*
- * Project fonts: declared in poli-page.json (files under assets/fonts/),
- * exposed here as Tailwind tokens (font-sans, font-mono, font-serif, ...).
+ * Styles of every template of this project go here. Each of these templates
+ * keeps its own in templates/<name>/<name>.css, which applies to it alone.
  */
-@theme {
-	--font-sans: 'Sora', sans-serif;
-	--font-mono: 'IBM Plex Mono', monospace;
-	--font-serif: 'DM Serif Display', serif;
-	--font-script: 'Dancing Script', cursive;
-	--font-stencil: 'Stardos Stencil', serif;
-}
